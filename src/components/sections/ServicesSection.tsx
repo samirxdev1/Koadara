@@ -486,15 +486,15 @@ export default function ServicesSection() {
             </div>
           </div>
 
-          {/* ── CARD 3 · SaaS Products (DARK) ────────────────────────── */}
+          {/* ── CARD 3 · SaaS Products ─────────────────────────────────── */}
           <div
             ref={(el) => { cardRefs.current[2] = el; }}
             className="service-card"
             style={{
               gridColumn: "10 / 13",
               gridRow: "1",
-              background: "#0d0f12",
-              border: "1px solid #1a1d24",
+              background: "#FFFFFF",
+              border: "1px solid #E0DED6",
               borderRadius: 20,
               padding: 32,
               position: "relative",
@@ -527,7 +527,7 @@ export default function ServicesSection() {
               style={{
                 fontFamily: "var(--font-body), Inter, sans-serif",
                 fontSize: 11,
-                color: "rgba(255,255,255,0.35)",
+                color: "#A8A8A0",
                 letterSpacing: "0.08em",
                 textTransform: "uppercase" as const,
                 margin: "20px 0 0",
@@ -541,7 +541,7 @@ export default function ServicesSection() {
                   "var(--font-heading), 'Space Grotesk', sans-serif",
                 fontSize: 22,
                 fontWeight: 700,
-                color: "#FFFFFF",
+                color: "#0d0f12",
                 margin: "8px 0 0",
               }}
             >
@@ -551,7 +551,7 @@ export default function ServicesSection() {
               style={{
                 fontFamily: "var(--font-body), Inter, sans-serif",
                 fontSize: 14,
-                color: "rgba(255,255,255,0.5)",
+                color: "#6B6A65",
                 lineHeight: 1.6,
                 margin: "12px 0 0",
               }}
@@ -569,7 +569,7 @@ export default function ServicesSection() {
               }}
             >
               {["SaaS", "Supabase", "Stripe", "Auth"].map((t) => (
-                <TagPill key={t} label={t} dark />
+                <TagPill key={t} label={t} />
               ))}
             </div>
           </div>

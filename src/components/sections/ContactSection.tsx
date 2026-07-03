@@ -145,7 +145,7 @@ export default function ContactSection() {
       id="contact"
       ref={sectionRef}
       style={{
-        background: "#0d0f12",
+        background: "#F5F4EF",
         padding: "140px 24px 100px",
         position: "relative",
         overflow: "hidden",
@@ -170,24 +170,9 @@ export default function ContactSection() {
       <div
         style={{
           position: "absolute",
-          top: -200,
-          right: -200,
-          width: 600,
-          height: 600,
-          background: "#5B3FE4",
-          opacity: 0.05,
-          filter: "blur(140px)",
-          borderRadius: "50%",
-          pointerEvents: "none",
-          zIndex: 0,
-        }}
-      />
-      <div
-        style={{
-          position: "absolute",
           inset: 0,
           backgroundImage:
-            "radial-gradient(circle, rgba(255,255,255,0.025) 1px, transparent 1px)",
+            "radial-gradient(circle, rgba(0,0,0,0.04) 1px, transparent 1px)",
           backgroundSize: "32px 32px",
           pointerEvents: "none",
           zIndex: 0,
@@ -214,14 +199,14 @@ export default function ContactSection() {
             style={{
               display: "inline-flex",
               alignItems: "center",
-              border: "1px solid rgba(255,255,255,0.08)",
-              background: "rgba(255,255,255,0.04)",
+              border: "1px solid #E0DED6",
+              background: "transparent",
               borderRadius: 999,
               padding: "5px 14px",
               fontFamily: "var(--font-body), Inter, sans-serif",
               fontSize: 11,
               fontWeight: 500,
-              color: "rgba(255,255,255,0.35)",
+              color: "#A8A8A0",
               letterSpacing: "0.08em",
               textTransform: "uppercase",
             }}
@@ -234,7 +219,7 @@ export default function ContactSection() {
               fontFamily: "var(--font-heading), 'Space Grotesk', sans-serif",
               fontWeight: 800,
               fontSize: "clamp(40px, 5vw, 72px)",
-              color: "#FFFFFF",
+              color: "#0d0f12",
               letterSpacing: "-0.03em",
               lineHeight: 1.05,
               marginTop: 20,
@@ -245,14 +230,14 @@ export default function ContactSection() {
             <br />
             Something
             <br />
-            <span style={{ color: "#5B3FE4" }}>Great.</span>
+            <span style={{ color: "#0d0f12", textDecoration: "underline", textDecorationColor: "#0d0f12", textUnderlineOffset: 6 }}>Great.</span>
           </h2>
 
           <p
             style={{
               fontFamily: "var(--font-body), Inter, sans-serif",
               fontSize: 16,
-              color: "rgba(255,255,255,0.45)",
+              color: "#6B6A65",
               lineHeight: 1.65,
               marginTop: 20,
               margin: "20px 0 0",
@@ -272,17 +257,17 @@ export default function ContactSection() {
             }}
           >
             {[
-              { icon: <Mail size={16} color="rgba(255,255,255,0.4)" />, label: "Email us", value: "hello@kodeara.in" },
-              { icon: <MessageCircle size={16} color="rgba(255,255,255,0.4)" />, label: "WhatsApp", value: "Chat with us directly" },
-              { icon: <Clock size={16} color="rgba(255,255,255,0.4)" />, label: "Response time", value: "Within 24 hours" },
+              { icon: <Mail size={16} color="#6B6A65" />, label: "Email us", value: "hello@kodeara.in" },
+              { icon: <MessageCircle size={16} color="#6B6A65" />, label: "WhatsApp", value: "Chat with us directly" },
+              { icon: <Clock size={16} color="#6B6A65" />, label: "Response time", value: "Within 24 hours" },
             ].map((info, i) => (
               <div key={i} style={{ display: "flex", alignItems: "center", gap: 14 }}>
                 <div
                   style={{
                     width: 40,
                     height: 40,
-                    background: "rgba(255,255,255,0.04)",
-                    border: "1px solid rgba(255,255,255,0.06)",
+                    background: "#FFFFFF",
+                    border: "1px solid #E0DED6",
                     borderRadius: 10,
                     display: "flex",
                     alignItems: "center",
@@ -297,7 +282,7 @@ export default function ContactSection() {
                     style={{
                       fontFamily: "var(--font-body), Inter, sans-serif",
                       fontSize: 11,
-                      color: "rgba(255,255,255,0.4)",
+                      color: "#A8A8A0",
                     }}
                   >
                     {info.label}
@@ -307,7 +292,7 @@ export default function ContactSection() {
                       fontFamily: "var(--font-body), Inter, sans-serif",
                       fontSize: 14,
                       fontWeight: 500,
-                      color: "rgba(255,255,255,0.8)",
+                      color: "#0d0f12",
                     }}
                   >
                     {info.value}
@@ -327,8 +312,8 @@ export default function ContactSection() {
               style={{
                 width: 40,
                 height: 40,
-                background: ghHover ? "rgba(255,255,255,0.08)" : "rgba(255,255,255,0.04)",
-                border: ghHover ? "1px solid rgba(255,255,255,0.15)" : "1px solid rgba(255,255,255,0.06)",
+                background: ghHover ? "#0d0f12" : "#FFFFFF",
+                border: ghHover ? "1px solid #0d0f12" : "1px solid #E0DED6",
                 borderRadius: 10,
                 display: "flex",
                 alignItems: "center",
@@ -336,7 +321,7 @@ export default function ContactSection() {
                 transition: "all 0.2s ease",
               }}
             >
-              <GithubIcon size={16} color={ghHover ? "white" : "rgba(255,255,255,0.4)"} style={{ transition: "all 0.2s ease" }} />
+              <GithubIcon size={16} color={ghHover ? "#FFFFFF" : "#6B6A65"} style={{ transition: "all 0.2s ease" }} />
             </a>
             <a
               href="#"
@@ -347,8 +332,8 @@ export default function ContactSection() {
               style={{
                 width: 40,
                 height: 40,
-                background: igHover ? "rgba(255,255,255,0.08)" : "rgba(255,255,255,0.04)",
-                border: igHover ? "1px solid rgba(255,255,255,0.15)" : "1px solid rgba(255,255,255,0.06)",
+                background: igHover ? "#0d0f12" : "#FFFFFF",
+                border: igHover ? "1px solid #0d0f12" : "1px solid #E0DED6",
                 borderRadius: 10,
                 display: "flex",
                 alignItems: "center",
@@ -356,7 +341,7 @@ export default function ContactSection() {
                 transition: "all 0.2s ease",
               }}
             >
-              <InstagramIcon size={16} color={igHover ? "white" : "rgba(255,255,255,0.4)"} style={{ transition: "all 0.2s ease" }} />
+              <InstagramIcon size={16} color={igHover ? "#FFFFFF" : "#6B6A65"} style={{ transition: "all 0.2s ease" }} />
             </a>
             <a
               href="#"
@@ -367,8 +352,8 @@ export default function ContactSection() {
               style={{
                 width: 40,
                 height: 40,
-                background: liHover ? "rgba(255,255,255,0.08)" : "rgba(255,255,255,0.04)",
-                border: liHover ? "1px solid rgba(255,255,255,0.15)" : "1px solid rgba(255,255,255,0.06)",
+                background: liHover ? "#0d0f12" : "#FFFFFF",
+                border: liHover ? "1px solid #0d0f12" : "1px solid #E0DED6",
                 borderRadius: 10,
                 display: "flex",
                 alignItems: "center",
@@ -376,7 +361,7 @@ export default function ContactSection() {
                 transition: "all 0.2s ease",
               }}
             >
-              <LinkedinIcon size={16} color={liHover ? "white" : "rgba(255,255,255,0.4)"} style={{ transition: "all 0.2s ease" }} />
+              <LinkedinIcon size={16} color={liHover ? "#FFFFFF" : "#6B6A65"} style={{ transition: "all 0.2s ease" }} />
             </a>
           </div>
         </div>
@@ -385,30 +370,14 @@ export default function ContactSection() {
         <div
           ref={rightColRef}
           style={{
-            background: "#13161C",
-            border: "1px solid rgba(255,255,255,0.06)",
+            background: "#FFFFFF",
+            border: "1px solid #E0DED6",
             borderRadius: 24,
             padding: "40px 36px",
             position: "relative",
             overflow: "hidden",
           }}
         >
-          {/* Subtle purple corner glow */}
-          <div
-            style={{
-              position: "absolute",
-              top: -60,
-              right: -60,
-              width: 200,
-              height: 200,
-              background: "#5B3FE4",
-              opacity: 0.06,
-              filter: "blur(60px)",
-              borderRadius: "50%",
-              pointerEvents: "none",
-            }}
-          />
-
           {!isSuccess ? (
             <form onSubmit={handleSubmit} style={{ position: "relative", zIndex: 1 }}>
               <h3
@@ -416,7 +385,7 @@ export default function ContactSection() {
                   fontFamily: "var(--font-heading), 'Space Grotesk', sans-serif",
                   fontSize: 22,
                   fontWeight: 700,
-                  color: "#FFFFFF",
+                  color: "#0d0f12",
                   margin: "0 0 6px 0",
                 }}
               >
@@ -426,7 +395,7 @@ export default function ContactSection() {
                 style={{
                   fontFamily: "var(--font-body), Inter, sans-serif",
                   fontSize: 13,
-                  color: "rgba(255,255,255,0.35)",
+                  color: "#6B6A65",
                   margin: "0 0 32px 0",
                 }}
               >
@@ -475,7 +444,7 @@ export default function ContactSection() {
                     fontFamily: "var(--font-body), Inter, sans-serif",
                     fontSize: 12,
                     fontWeight: 500,
-                    color: "rgba(255,255,255,0.4)",
+                    color: "#6B6A65",
                     marginBottom: 6,
                   }}
                 >
@@ -488,13 +457,13 @@ export default function ContactSection() {
                   className="kodeara-input"
                   style={{
                     width: "100%",
-                    background: "rgba(255,255,255,0.04)",
-                    border: "1px solid rgba(255,255,255,0.08)",
+                    background: "#F5F4EF",
+                    border: "1px solid #E0DED6",
                     borderRadius: 10,
                     padding: "13px 16px",
                     fontFamily: "var(--font-body), Inter, sans-serif",
                     fontSize: 14,
-                    color: "#FFFFFF",
+                    color: "#0d0f12",
                     outline: "none",
                     transition: "all 0.2s ease",
                   }}
@@ -509,7 +478,7 @@ export default function ContactSection() {
                     fontFamily: "var(--font-body), Inter, sans-serif",
                     fontSize: 12,
                     fontWeight: 500,
-                    color: "rgba(255,255,255,0.4)",
+                    color: "#6B6A65",
                     marginBottom: 6,
                   }}
                 >
@@ -528,9 +497,9 @@ export default function ContactSection() {
                         fontWeight: 500,
                         cursor: "pointer",
                         transition: "all 0.2s ease",
-                        background: projectType === type ? "rgba(91,63,228,0.15)" : "rgba(255,255,255,0.04)",
-                        border: projectType === type ? "1px solid rgba(91,63,228,0.4)" : "1px solid rgba(255,255,255,0.08)",
-                        color: projectType === type ? "#A78BFA" : "rgba(255,255,255,0.4)",
+                        background: projectType === type ? "#0d0f12" : "#F5F4EF",
+                        border: projectType === type ? "1px solid #0d0f12" : "1px solid #E0DED6",
+                        color: projectType === type ? "#FFFFFF" : "#6B6A65",
                       }}
                     >
                       {type}
@@ -547,7 +516,7 @@ export default function ContactSection() {
                     fontFamily: "var(--font-body), Inter, sans-serif",
                     fontSize: 12,
                     fontWeight: 500,
-                    color: "rgba(255,255,255,0.4)",
+                    color: "#6B6A65",
                     marginBottom: 6,
                   }}
                 >
@@ -566,9 +535,9 @@ export default function ContactSection() {
                         fontWeight: 500,
                         cursor: "pointer",
                         transition: "all 0.2s ease",
-                        background: budget === range ? "rgba(91,63,228,0.15)" : "rgba(255,255,255,0.04)",
-                        border: budget === range ? "1px solid rgba(91,63,228,0.4)" : "1px solid rgba(255,255,255,0.08)",
-                        color: budget === range ? "#A78BFA" : "rgba(255,255,255,0.4)",
+                        background: budget === range ? "#0d0f12" : "#F5F4EF",
+                        border: budget === range ? "1px solid #0d0f12" : "1px solid #E0DED6",
+                        color: budget === range ? "#FFFFFF" : "#6B6A65",
                       }}
                     >
                       {range}
@@ -585,7 +554,7 @@ export default function ContactSection() {
                     fontFamily: "var(--font-body), Inter, sans-serif",
                     fontSize: 12,
                     fontWeight: 500,
-                    color: "rgba(255,255,255,0.4)",
+                    color: "#6B6A65",
                     marginBottom: 6,
                   }}
                 >
@@ -599,13 +568,13 @@ export default function ContactSection() {
                   style={{
                     width: "100%",
                     resize: "none",
-                    background: "rgba(255,255,255,0.04)",
-                    border: "1px solid rgba(255,255,255,0.08)",
+                    background: "#F5F4EF",
+                    border: "1px solid #E0DED6",
                     borderRadius: 10,
                     padding: "13px 16px",
                     fontFamily: "var(--font-body), Inter, sans-serif",
                     fontSize: 14,
-                    color: "#FFFFFF",
+                    color: "#0d0f12",
                     outline: "none",
                     transition: "all 0.2s ease",
                   }}
@@ -620,7 +589,7 @@ export default function ContactSection() {
                 onMouseLeave={() => setBtnHover(false)}
                 style={{
                   width: "100%",
-                  background: btnHover && !isSubmitting ? "#4C35C4" : "#5B3FE4",
+                  background: btnHover && !isSubmitting ? "#27272a" : "#0d0f12",
                   color: "#FFFFFF",
                   padding: "14px 24px",
                   borderRadius: 10,
@@ -673,22 +642,22 @@ export default function ContactSection() {
                 style={{
                   width: 64,
                   height: 64,
-                  background: "rgba(34,197,94,0.1)",
-                  border: "1px solid rgba(34,197,94,0.2)",
+                  background: "#F5F4EF",
+                  border: "1px solid #E0DED6",
                   borderRadius: "50%",
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
                 }}
               >
-                <CheckCircle2 size={28} color="#22c55e" />
+                <CheckCircle2 size={28} color="#0d0f12" />
               </div>
               <h3
                 style={{
                   fontFamily: "var(--font-heading), 'Space Grotesk', sans-serif",
                   fontSize: 24,
                   fontWeight: 700,
-                  color: "#FFFFFF",
+                  color: "#0d0f12",
                   marginTop: 20,
                   marginBottom: 0,
                 }}
@@ -699,7 +668,7 @@ export default function ContactSection() {
                 style={{
                   fontFamily: "var(--font-body), Inter, sans-serif",
                   fontSize: 15,
-                  color: "rgba(255,255,255,0.45)",
+                  color: "#6B6A65",
                   marginTop: 8,
                   marginBottom: 0,
                 }}
@@ -710,7 +679,7 @@ export default function ContactSection() {
                 onClick={resetForm}
                 style={{
                   background: "transparent",
-                  color: "rgba(255,255,255,0.3)",
+                  color: "#A8A8A0",
                   fontFamily: "var(--font-body), Inter, sans-serif",
                   fontSize: 13,
                   border: "none",
@@ -718,8 +687,8 @@ export default function ContactSection() {
                   marginTop: 24,
                   transition: "color 0.2s ease",
                 }}
-                onMouseEnter={(e) => ((e.target as HTMLButtonElement).style.color = "rgba(255,255,255,0.6)")}
-                onMouseLeave={(e) => ((e.target as HTMLButtonElement).style.color = "rgba(255,255,255,0.3)")}
+                onMouseEnter={(e) => ((e.target as HTMLButtonElement).style.color = "#0d0f12")}
+                onMouseLeave={(e) => ((e.target as HTMLButtonElement).style.color = "#A8A8A0")}
               >
                 Send another message
               </button>
@@ -728,93 +697,6 @@ export default function ContactSection() {
         </div>
       </div>
 
-      {/* ── Footer Strip ── */}
-      <div
-        style={{
-          borderTop: "1px solid rgba(255,255,255,0.04)",
-          marginTop: 100,
-          paddingTop: 40,
-          maxWidth: 1100,
-          marginLeft: "auto",
-          marginRight: "auto",
-          position: "relative",
-          zIndex: 1,
-        }}
-      >
-        <div className="footer-flex" style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-          {/* Left */}
-          <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-            <StarIcon size={16} color="white" style={{ opacity: 0.3 }} />
-            <span
-              style={{
-                fontFamily: "var(--font-heading), 'Space Grotesk', sans-serif",
-                fontSize: 14,
-                fontWeight: 700,
-                color: "rgba(255,255,255,0.3)",
-              }}
-            >
-              Kodeara
-            </span>
-          </div>
-
-          {/* Center */}
-          <div
-            style={{
-              fontFamily: "var(--font-body), Inter, sans-serif",
-              fontSize: 12,
-              color: "rgba(255,255,255,0.15)",
-            }}
-          >
-            © 2025 Kodeara. All rights reserved.
-          </div>
-
-          {/* Right */}
-          <div style={{ display: "flex", gap: 20 }}>
-            <a
-              href="#"
-              onMouseEnter={() => setPrivHover(true)}
-              onMouseLeave={() => setPrivHover(false)}
-              style={{
-                fontFamily: "var(--font-body), Inter, sans-serif",
-                fontSize: 12,
-                color: privHover ? "rgba(255,255,255,0.5)" : "rgba(255,255,255,0.2)",
-                textDecoration: "none",
-                transition: "color 0.2s ease",
-              }}
-            >
-              Privacy
-            </a>
-            <a
-              href="#"
-              onMouseEnter={() => setTermsHover(true)}
-              onMouseLeave={() => setTermsHover(false)}
-              style={{
-                fontFamily: "var(--font-body), Inter, sans-serif",
-                fontSize: 12,
-                color: termsHover ? "rgba(255,255,255,0.5)" : "rgba(255,255,255,0.2)",
-                textDecoration: "none",
-                transition: "color 0.2s ease",
-              }}
-            >
-              Terms
-            </a>
-            <a
-              href="#"
-              onMouseEnter={() => setFootIgHover(true)}
-              onMouseLeave={() => setFootIgHover(false)}
-              style={{
-                fontFamily: "var(--font-body), Inter, sans-serif",
-                fontSize: 12,
-                color: footIgHover ? "rgba(255,255,255,0.5)" : "rgba(255,255,255,0.2)",
-                textDecoration: "none",
-                transition: "color 0.2s ease",
-              }}
-            >
-              Instagram
-            </a>
-          </div>
-        </div>
-      </div>
     </section>
   );
 }

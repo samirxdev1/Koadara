@@ -140,19 +140,19 @@ export default function WhySection() {
   const reasons = [
     {
       num: "01",
-      icon: <Zap size={22} color={hoveredIndex === 0 ? "white" : "#5B3FE4"} style={{ transition: "all 0.25s ease" }} />,
+      icon: <Zap size={22} color={hoveredIndex === 0 ? "white" : "#0d0f12"} style={{ transition: "all 0.25s ease" }} />,
       title: "We Move Fast.",
       description: "Most agencies take weeks to start. We scope, plan, and begin building within days — without cutting corners on quality.",
     },
     {
       num: "02",
-      icon: <Users size={22} color={hoveredIndex === 1 ? "white" : "#5B3FE4"} style={{ transition: "all 0.25s ease" }} />,
+      icon: <Users size={22} color={hoveredIndex === 1 ? "white" : "#0d0f12"} style={{ transition: "all 0.25s ease" }} />,
       title: "We Stay Invested.",
       description: "We treat every client project like it is our own startup. Your growth metrics matter to us as much as they matter to you.",
     },
     {
       num: "03",
-      icon: <Package size={22} color={hoveredIndex === 2 ? "white" : "#5B3FE4"} style={{ transition: "all 0.25s ease" }} />,
+      icon: <Package size={22} color={hoveredIndex === 2 ? "white" : "#0d0f12"} style={{ transition: "all 0.25s ease" }} />,
       title: "We Build Products.",
       description: "We think like product builders, not just coders. We question assumptions, suggest better solutions, and focus on what ships and scales.",
     },
@@ -317,7 +317,8 @@ export default function WhySection() {
                 style={{
                   width: 48,
                   height: 48,
-                  background: hoveredIndex === i ? "#5B3FE4" : "#EDE9FF",
+                  background: hoveredIndex === i ? "#0d0f12" : "#EEEEE8",
+                  border: "1px solid #E0DED6",
                   borderRadius: 14,
                   display: "flex",
                   alignItems: "center",
@@ -337,7 +338,7 @@ export default function WhySection() {
                   fontFamily: "var(--font-body), Inter, sans-serif",
                   fontSize: 12,
                   fontWeight: 600,
-                  color: "#5B3FE4",
+                  color: "#0d0f12",
                   letterSpacing: "0.1em",
                   marginTop: 24,
                   position: "relative",

@@ -235,7 +235,7 @@ export default function ProjectsSection() {
       id="work"
       ref={sectionRef}
       style={{
-        background: "#0d0f12",
+        background: "#F5F4EF",
         paddingTop: 120,
         paddingBottom: 120,
         position: "relative",
@@ -248,7 +248,7 @@ export default function ProjectsSection() {
           position: "absolute",
           inset: 0,
           backgroundImage:
-            "radial-gradient(circle, rgba(255,255,255,0.03) 1px, transparent 1px)",
+            "radial-gradient(circle, rgba(0,0,0,0.04) 1px, transparent 1px)",
           backgroundSize: "32px 32px",
           pointerEvents: "none",
           zIndex: 0,
@@ -264,8 +264,8 @@ export default function ProjectsSection() {
           width: 500,
           height: 500,
           borderRadius: "50%",
-          background: "#5B3FE4",
-          opacity: 0.06,
+          background: "#0d0f12",
+          opacity: 0.03,
           filter: "blur(120px)",
           pointerEvents: "none",
           zIndex: 0,
@@ -292,14 +292,14 @@ export default function ProjectsSection() {
             style={{
               display: "inline-flex",
               alignItems: "center",
-              border: "1px solid rgba(255,255,255,0.08)",
-              background: "rgba(255,255,255,0.04)",
+              border: "1px solid #E0DED6",
+              background: "transparent",
               borderRadius: 999,
               padding: "5px 14px",
               fontFamily: "var(--font-body), Inter, sans-serif",
               fontSize: 11,
               fontWeight: 500,
-              color: "rgba(255,255,255,0.4)",
+              color: "#A8A8A0",
               letterSpacing: "0.08em",
               textTransform: "uppercase",
             }}
@@ -311,7 +311,7 @@ export default function ProjectsSection() {
               fontFamily: "var(--font-heading), 'Space Grotesk', sans-serif",
               fontWeight: 800,
               fontSize: "clamp(36px, 5vw, 64px)",
-              color: "#FFFFFF",
+              color: "#0d0f12",
               lineHeight: 1.1,
               letterSpacing: "-0.03em",
               margin: "14px 0 0",
@@ -328,7 +328,7 @@ export default function ProjectsSection() {
             style={{
               fontFamily: "var(--font-body), Inter, sans-serif",
               fontSize: 16,
-              color: "rgba(255,255,255,0.45)",
+              color: "#6B6A65",
               lineHeight: 1.65,
               margin: 0,
             }}
@@ -356,13 +356,13 @@ export default function ProjectsSection() {
           style={{
             fontFamily: "var(--font-body), Inter, sans-serif",
             fontSize: 13,
-            color: "rgba(255,255,255,0.25)",
+            color: "#A8A8A0",
           }}
         >
           Showing project{" "}
           <span
             id="current-project"
-            style={{ color: "#FFFFFF", fontWeight: 600 }}
+            style={{ color: "#0d0f12", fontWeight: 600 }}
           >
             {String(currentIndex + 1).padStart(2, "0")}
           </span>{" "}
@@ -380,8 +380,8 @@ export default function ProjectsSection() {
             style={{
               width: 40,
               height: 40,
-              background: "rgba(255,255,255,0.04)",
-              border: "1px solid rgba(255,255,255,0.08)",
+              background: prevHover ? "#0d0f12" : "rgba(0,0,0,0.04)",
+              border: prevHover ? "1px solid #0d0f12" : "1px solid #E0DED6",
               borderRadius: "50%",
               display: "flex",
               alignItems: "center",
@@ -394,7 +394,7 @@ export default function ProjectsSection() {
           >
             <ChevronLeft
               size={16}
-              color={prevHover ? "#FFFFFF" : "rgba(255,255,255,0.6)"}
+              color={prevHover ? "#FFFFFF" : "#6B6A65"}
             />
           </button>
           <button
@@ -405,8 +405,8 @@ export default function ProjectsSection() {
             style={{
               width: 40,
               height: 40,
-              background: "rgba(255,255,255,0.04)",
-              border: "1px solid rgba(255,255,255,0.08)",
+              background: nextHover ? "#0d0f12" : "rgba(0,0,0,0.04)",
+              border: nextHover ? "1px solid #0d0f12" : "1px solid #E0DED6",
               borderRadius: "50%",
               display: "flex",
               alignItems: "center",
@@ -422,7 +422,7 @@ export default function ProjectsSection() {
           >
             <ChevronRight
               size={16}
-              color={nextHover ? "#FFFFFF" : "rgba(255,255,255,0.6)"}
+              color={nextHover ? "#FFFFFF" : "#6B6A65"}
             />
           </button>
         </div>
@@ -468,8 +468,8 @@ export default function ProjectsSection() {
                 scrollSnapAlign: "center",
                 width: 860,
                 height: 460,
-                background: "#13161C",
-                border: "1px solid rgba(255,255,255,0.06)",
+                background: "#FFFFFF",
+                border: "1px solid #E0DED6",
                 borderRadius: 24,
                 overflow: "hidden",
                 display: "grid",
@@ -487,8 +487,8 @@ export default function ProjectsSection() {
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
-                  background: "#0d0f12",
-                  borderRight: "1px solid rgba(255,255,255,0.06)",
+                  background: "#F5F4EF",
+                  borderRight: "1px solid #E0DED6",
                   overflow: "hidden",
                   height: "100%",
                 }}
@@ -502,7 +502,7 @@ export default function ProjectsSection() {
                     fontFamily: "var(--font-heading), 'Space Grotesk', sans-serif",
                     fontSize: 160,
                     fontWeight: 900,
-                    color: "rgba(255,255,255,0.03)",
+                    color: "rgba(0,0,0,0.04)",
                     lineHeight: 1,
                     letterSpacing: "-0.05em",
                     pointerEvents: "none",
@@ -517,8 +517,8 @@ export default function ProjectsSection() {
                   style={{
                     position: "relative",
                     width: 260,
-                    background: "#1C1F26",
-                    border: "1px solid rgba(255,255,255,0.08)",
+                    background: "#FFFFFF",
+                    border: "1px solid #E0DED6",
                     borderRadius: 12,
                     overflow: "hidden",
                     zIndex: 1,
@@ -528,8 +528,8 @@ export default function ProjectsSection() {
                   <div
                     style={{
                       height: 32,
-                      background: "#0d0f12",
-                      borderBottom: "1px solid rgba(255,255,255,0.06)",
+                      background: "#F5F4EF",
+                      borderBottom: "1px solid #E0DED6",
                       display: "flex",
                       alignItems: "center",
                       gap: 6,
@@ -555,14 +555,14 @@ export default function ProjectsSection() {
                         flex: 1,
                         marginLeft: 8,
                         height: 18,
-                        background: "rgba(255,255,255,0.04)",
+                        background: "rgba(0,0,0,0.04)",
                         borderRadius: 4,
                         display: "flex",
                         alignItems: "center",
                         padding: "0 8px",
                         fontFamily: "Inter, sans-serif",
                         fontSize: 9,
-                        color: "rgba(255,255,255,0.2)",
+                        color: "#A8A8A0",
                         overflow: "hidden",
                         whiteSpace: "nowrap",
                       }}
@@ -575,7 +575,7 @@ export default function ProjectsSection() {
                   <div
                     style={{
                       height: 180,
-                      background: "#F5F4EF",
+                      background: "#EEEEE8",
                       display: "flex",
                       flexDirection: "column",
                       alignItems: "center",
@@ -637,7 +637,7 @@ export default function ProjectsSection() {
                       fontFamily: "Inter, sans-serif",
                       fontSize: 11,
                       fontWeight: 500,
-                      color: "rgba(255,255,255,0.3)",
+                      color: "#A8A8A0",
                       letterSpacing: "0.08em",
                       textTransform: "uppercase",
                     }}
@@ -649,7 +649,7 @@ export default function ProjectsSection() {
                       fontFamily: "var(--font-heading), 'Space Grotesk', sans-serif",
                       fontSize: 32,
                       fontWeight: 800,
-                      color: "#FFFFFF",
+                      color: "#0d0f12",
                       lineHeight: 1.1,
                       letterSpacing: "-0.02em",
                       margin: "10px 0 0",
@@ -661,7 +661,7 @@ export default function ProjectsSection() {
                     style={{
                       fontFamily: "Inter, sans-serif",
                       fontSize: 14,
-                      color: "rgba(255,255,255,0.45)",
+                      color: "#6B6A65",
                       lineHeight: 1.65,
                       margin: "16px 0 0",
                     }}
@@ -683,8 +683,8 @@ export default function ProjectsSection() {
                     <div
                       key={si}
                       style={{
-                        background: "rgba(255,255,255,0.03)",
-                        border: "1px solid rgba(255,255,255,0.06)",
+                        background: "#F5F4EF",
+                        border: "1px solid #E0DED6",
                         borderRadius: 10,
                         padding: "12px 14px",
                       }}
@@ -694,7 +694,7 @@ export default function ProjectsSection() {
                           fontFamily: "var(--font-heading), 'Space Grotesk', sans-serif",
                           fontSize: 16,
                           fontWeight: 700,
-                          color: "#FFFFFF",
+                          color: "#0d0f12",
                         }}
                       >
                         {stat.value}
@@ -703,7 +703,7 @@ export default function ProjectsSection() {
                         style={{
                           fontFamily: "Inter, sans-serif",
                           fontSize: 11,
-                          color: "rgba(255,255,255,0.3)",
+                          color: "#A8A8A0",
                           marginTop: 2,
                         }}
                       >
@@ -727,13 +727,13 @@ export default function ProjectsSection() {
                       <span
                         key={tag}
                         style={{
-                          background: "rgba(255,255,255,0.04)",
-                          border: "1px solid rgba(255,255,255,0.08)",
+                          background: "#F5F4EF",
+                          border: "1px solid #E0DED6",
                           borderRadius: 999,
                           padding: "5px 12px",
                           fontFamily: "Inter, sans-serif",
                           fontSize: 11,
-                          color: "rgba(255,255,255,0.4)",
+                          color: "#6B6A65",
                         }}
                       >
                         {tag}
