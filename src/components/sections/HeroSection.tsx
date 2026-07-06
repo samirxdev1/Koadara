@@ -181,10 +181,10 @@ export default function HeroSection() {
           scrollTrigger: {
             trigger: heroSectionRef.current,
             start: "top 70%",
-            onComplete: () => {
-              gsap.to(tag, { y: -8, duration: tagData.floatDuration,
-                ease: "sine.inOut", repeat: -1, yoyo: true, delay: tagData.floatDelay });
-            },
+          },
+          onComplete: () => {
+            gsap.to(tag, { y: -8, duration: tagData.floatDuration,
+              ease: "sine.inOut", repeat: -1, yoyo: true, delay: tagData.floatDelay });
           },
         }
       );
@@ -197,10 +197,10 @@ export default function HeroSection() {
           scrollTrigger: {
             trigger: cardRef.current,
             start: "top 85%",
-            onComplete: () => {
-              if (!cardRef.current) return;
-              gsap.to(cardRef.current, { y: -6, duration: 4, ease: "sine.inOut", repeat: -1, yoyo: true });
-            },
+          },
+          onComplete: () => {
+            if (!cardRef.current) return;
+            gsap.to(cardRef.current, { y: -6, duration: 4, ease: "sine.inOut", repeat: -1, yoyo: true });
           },
         }
       );
@@ -212,7 +212,7 @@ export default function HeroSection() {
   /* ─────────────────────────────────────────────────────────────────────── */
 
   return (
-    <div style={{ minHeight: "200vh", position: "relative" }}>
+    <div style={{ minHeight: "100vh", position: "relative" }}>
       {/* ═══════════════════════════════════════════════════════════════════ */}
       {/* PHASE 1 — Logo Reveal Screen */}
       {logoVisible && (

@@ -237,7 +237,7 @@ export default function ServicesSection() {
       ref={sectionRef}
       style={{
         background: "#F5F4EF",
-        padding: "120px 24px",
+        padding: "40px 24px 120px",
         position: "relative",
         overflow: "hidden",
       }}

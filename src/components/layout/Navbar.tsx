@@ -58,10 +58,10 @@ export default function Navbar() {
       <nav
         className={cn(
           "flex items-center w-full transition-all duration-400 overflow-hidden",
-          "bg-[#15171c]/75 backdrop-blur-[16px] border border-[rgba(255,255,255,0.08)] rounded-full",
+          "bg-[#0d0f12] backdrop-blur-[16px] border border-[rgba(255,255,255,0.08)] rounded-full",
           "px-5 py-2.5 shadow-[0_8px_32px_rgba(0,0,0,0.4)]",
           scrolled 
-            ? "max-w-[680px] bg-[#15171c]/95 border-[rgba(255,255,255,0.12)] shadow-[0_12px_40px_rgba(0,0,0,0.6)]" 
+            ? "max-w-[680px] border-[rgba(255,255,255,0.12)] shadow-[0_12px_40px_rgba(0,0,0,0.6)]" 
             : "max-w-[780px]"
         )}
         style={{ transitionTimingFunction: "cubic-bezier(0.4,0,0.2,1)" }}

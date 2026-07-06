@@ -236,7 +236,7 @@ export default function ProjectsSection() {
       ref={sectionRef}
       style={{
         background: "#F5F4EF",
-        paddingTop: 120,
+        paddingTop: 40,
         paddingBottom: 120,
         position: "relative",
         overflow: "hidden",

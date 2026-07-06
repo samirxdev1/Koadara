@@ -410,7 +410,7 @@ export default function ContactSection() {
                     fontFamily: "var(--font-body), Inter, sans-serif",
                     fontSize: 12,
                     fontWeight: 500,
-                    color: "rgba(255,255,255,0.4)",
+                    color: "#6B6A65",
                     marginBottom: 6,
                   }}
                 >
@@ -423,13 +423,13 @@ export default function ContactSection() {
                   className="kodeara-input"
                   style={{
                     width: "100%",
-                    background: "rgba(255,255,255,0.04)",
-                    border: "1px solid rgba(255,255,255,0.08)",
+                    background: "#F5F4EF",
+                    border: "1px solid #E0DED6",
                     borderRadius: 10,
                     padding: "13px 16px",
                     fontFamily: "var(--font-body), Inter, sans-serif",
                     fontSize: 14,
-                    color: "#FFFFFF",
+                    color: "#0d0f12",
                     outline: "none",
                     transition: "all 0.2s ease",
                   }}
@@ -508,43 +508,6 @@ export default function ContactSection() {
                 </div>
               </div>
 
-              {/* Field 4 — Budget Range */}
-              <div style={{ marginBottom: 20 }}>
-                <label
-                  style={{
-                    display: "block",
-                    fontFamily: "var(--font-body), Inter, sans-serif",
-                    fontSize: 12,
-                    fontWeight: 500,
-                    color: "#6B6A65",
-                    marginBottom: 6,
-                  }}
-                >
-                  Approximate Budget
-                </label>
-                <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
-                  {BUDGET_RANGES.map((range) => (
-                    <div
-                      key={range}
-                      onClick={() => setBudget(range)}
-                      style={{
-                        padding: "7px 16px",
-                        borderRadius: 999,
-                        fontFamily: "var(--font-body), Inter, sans-serif",
-                        fontSize: 12,
-                        fontWeight: 500,
-                        cursor: "pointer",
-                        transition: "all 0.2s ease",
-                        background: budget === range ? "#0d0f12" : "#F5F4EF",
-                        border: budget === range ? "1px solid #0d0f12" : "1px solid #E0DED6",
-                        color: budget === range ? "#FFFFFF" : "#6B6A65",
-                      }}
-                    >
-                      {range}
-                    </div>
-                  ))}
-                </div>
-              </div>
 
               {/* Field 5 — Message */}
               <div style={{ marginBottom: 20 }}>
