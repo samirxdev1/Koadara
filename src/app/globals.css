@@ -437,3 +437,38 @@
   box-shadow: 0 12px 24px rgba(0,0,0,0.04);
   border-color: #0d0f12 !important;
 }
+
+/* ─── Team Page ────────────────────────────────────────────────── */
+.team-card {
+  transition: box-shadow 0.3s ease, border-color 0.3s ease;
+  will-change: transform;
+}
+
+@keyframes teamPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.4; transform: scale(1.5); }
+}
+
+@media (max-width: 1024px) {
+  .team-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .team-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .team-cta-inner {
+    flex-direction: column !important;
+    padding: 40px 32px !important;
+    text-align: center !important;
+  }
+  .team-cta-buttons {
+    flex-direction: column !important;
+    width: 100% !important;
+  }
+}

@@ -419,7 +419,7 @@ export default function ContactSection() {
                 <input
                   type="text"
                   required
-                  placeholder="Samir Patel"
+                  placeholder="Jhon Doe"
                   className="kodeara-input"
                   style={{
                     width: "100%",
