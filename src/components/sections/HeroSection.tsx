@@ -74,7 +74,7 @@ export default function HeroSection() {
   const tagRefs          = useRef<(HTMLDivElement | null)[]>([]);
   const cardRef          = useRef<HTMLDivElement>(null);
 
-  /* ── exitLogoScreen — CSS-transition based, reliable ── */
+  /* ── exitLogoScreen — GSAP timeline based exit ── */
   const exitLogoScreen = useCallback(() => {
     if (hasExited.current) return;
     hasExited.current = true;
@@ -143,7 +143,20 @@ export default function HeroSection() {
     };
   }, [exitLogoScreen]);
 
-  /* ── Phase 2 — ScrollTrigger hero animations (called after logo exits) ── */
+  /* ── Lock scroll while loading ── */
+  useEffect(() => {
+    if (logoVisible) {
+      document.body.style.overflow = "hidden";
+      window.scrollTo(0, 0);
+    } else {
+      document.body.style.overflow = "";
+    }
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [logoVisible]);
+
+  /* ── Phase 2 — Flat timeline hero animations (called after logo exits) ── */
   function initHeroAnimations() {
     gsap.registerPlugin(ScrollTrigger);
 
@@ -182,9 +195,9 @@ export default function HeroSection() {
             trigger: heroSectionRef.current,
             start: "top 70%",
           },
-          onComplete: () => {
-            gsap.to(tag, { y: -8, duration: tagData.floatDuration,
-              ease: "sine.inOut", repeat: -1, yoyo: true, delay: tagData.floatDelay });
+        onComplete: () => {
+          gsap.to(tag, { y: -8, duration: tagData.floatDuration,
+            ease: "sine.inOut", repeat: -1, yoyo: true, delay: tagData.floatDelay });
           },
         }
       );
@@ -198,9 +211,9 @@ export default function HeroSection() {
             trigger: cardRef.current,
             start: "top 85%",
           },
-          onComplete: () => {
+        onComplete: () => {
             if (!cardRef.current) return;
-            gsap.to(cardRef.current, { y: -6, duration: 4, ease: "sine.inOut", repeat: -1, yoyo: true });
+          gsap.to(cardRef.current, { y: -6, duration: 4, ease: "sine.inOut", repeat: -1, yoyo: true });
           },
         }
       );
@@ -310,6 +323,7 @@ export default function HeroSection() {
       >
         {/* ── Dot Grid Background ── */}
         <div
+          className="hero-bg-element"
           style={{
             position: "absolute",
             inset: 0,
@@ -323,6 +337,7 @@ export default function HeroSection() {
 
         {/* ── Large Circle Geometry ── */}
         <div
+          className="hero-bg-element"
           style={{
             position: "absolute",
             top: -200,
@@ -440,35 +455,41 @@ export default function HeroSection() {
               margin: 0,
             }}
           >
-            <span
-              ref={headingLine1Ref}
-              className="hero-heading-line"
+            <div style={{ overflow: "hidden", paddingBottom: 4 }}>
+              <span
+                ref={headingLine1Ref}
+                className="hero-heading-line"
               style={{ display: "block", opacity: 1, willChange: "transform, opacity" }}
-            >
-              We Build
-            </span>
-            <span
-              ref={headingLine2Ref}
-              className="hero-heading-line"
-              style={{
-                display: "block",
+              >
+                We Build
+              </span>
+            </div>
+            <div style={{ overflow: "hidden", paddingBottom: 4 }}>
+              <span
+                ref={headingLine2Ref}
+                className="hero-heading-line"
+                style={{
+                  display: "block",
                 opacity: 1,
                 willChange: "transform, opacity",
-                color: "transparent",
-                background: "linear-gradient(135deg, #0d0f12 0%, #5B3FE4 100%)",
-                WebkitBackgroundClip: "text",
-                backgroundClip: "text",
-              }}
-            >
-              Digital Products
-            </span>
-            <span
-              ref={headingLine3Ref}
-              className="hero-heading-line"
+                  color: "transparent",
+                  background: "linear-gradient(135deg, #0d0f12 0%, #5B3FE4 100%)",
+                  WebkitBackgroundClip: "text",
+                  backgroundClip: "text",
+                }}
+              >
+                Digital Products
+              </span>
+            </div>
+            <div style={{ overflow: "hidden", paddingBottom: 4 }}>
+              <span
+                ref={headingLine3Ref}
+                className="hero-heading-line"
               style={{ display: "block", opacity: 1, willChange: "transform, opacity" }}
-            >
-              That Matter.
-            </span>
+              >
+                That Matter.
+              </span>
+            </div>
           </h1>
 
           {/* C. Description */}

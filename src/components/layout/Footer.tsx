@@ -1,6 +1,9 @@
+"use client";
+
 import React from "react";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
+import { motion } from "framer-motion";
 
 export default function Footer() {
   return (
@@ -12,7 +15,14 @@ export default function Footer() {
       }}
     >
       <div style={{ maxWidth: 1100, margin: "0 auto", position: "relative", zIndex: 1 }}>
-        <h2
+        <motion.h2
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: "-50px" }}
+          variants={{
+            hidden: {},
+            visible: { transition: { staggerChildren: 0.04 } },
+          }}
           style={{
             fontFamily: "var(--font-heading), 'Space Grotesk', sans-serif",
             fontWeight: 800,
@@ -21,10 +31,32 @@ export default function Footer() {
             lineHeight: 1,
             letterSpacing: "-0.04em",
             margin: "0 0 64px 0",
+            display: "flex",
+            flexWrap: "wrap",
           }}
         >
-          Let&apos;s connect.
-        </h2>
+          {"Let's connect.".split("").map((char, i) => (
+            <motion.span
+              key={i}
+              variants={{
+                hidden: { opacity: 0, y: 40, rotateX: -20 },
+                visible: { 
+                  opacity: 1, 
+                  y: 0, 
+                  rotateX: 0,
+                  transition: { duration: 0.7, ease: [0.16, 1, 0.3, 1] } 
+                },
+              }}
+              style={{ 
+                display: "inline-block", 
+                whiteSpace: char === " " ? "pre" : "normal",
+                willChange: "transform, opacity"
+              }}
+            >
+              {char}
+            </motion.span>
+          ))}
+        </motion.h2>
 
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: 40, marginBottom: 80 }}>
           <div>

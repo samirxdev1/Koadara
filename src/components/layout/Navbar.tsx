@@ -126,7 +126,7 @@ export default function Navbar() {
 
         {/* 5. CTA Button (Desktop) */}
         <button className="nav-item hidden md:flex items-center gap-1.5 bg-white text-[#15171c] rounded-full px-[18px] py-2 font-heading text-[13px] font-semibold transition-all duration-250 ease-out hover:bg-white/90 hover:scale-[1.03] group shrink-0">
-          Let's Build
+          Let&apos;s Build
           <ArrowRight className="w-[14px] h-[14px] transition-transform duration-250 ease-out group-hover:translate-x-1" />
         </button>
 

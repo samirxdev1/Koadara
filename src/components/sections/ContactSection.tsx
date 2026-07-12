@@ -4,6 +4,7 @@ import React, { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Mail, MessageCircle, Clock, ArrowRight, CheckCircle2 } from "lucide-react";
+import Toast, { ToastType } from "@/components/ui/Toast";
 
 /* ─────────────────────────────────────────────────────────────────────────── */
 /*  Inline SVGs for Socials                                                     */
@@ -37,19 +38,7 @@ function LinkedinIcon({ size = 16, color = "currentColor", style }: { size?: num
   );
 }
 
-function StarIcon({ size = 16, color = "currentColor", style }: { size?: number, color?: string, style?: React.CSSProperties }) {
-  return (
-    <svg viewBox="0 0 24 24" width={size} height={size} aria-hidden="true" style={style}>
-      <path
-        d="M12 2 L13.5 10.5 L22 12 L13.5 13.5 L12 22 L10.5 13.5 L2 12 L10.5 10.5 Z"
-        fill={color}
-      />
-    </svg>
-  );
-}
-
 const PROJECT_TYPES = ["Website", "Web App", "SaaS Product", "AI Feature", "Just Consulting"];
-const BUDGET_RANGES = ["< ₹25K", "₹25K–₹75K", "₹75K–₹2L", "₹2L+", "Let's Discuss"];
 
 /* ─────────────────────────────────────────────────────────────────────────── */
 /*  Component                                                                   */
@@ -60,22 +49,34 @@ export default function ContactSection() {
   const leftColRef = useRef<HTMLDivElement>(null);
   const rightColRef = useRef<HTMLDivElement>(null);
 
-  // Form states
+  // Form field states
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [message, setMessage] = useState("");
   const [projectType, setProjectType] = useState("");
-  const [budget, setBudget] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
   const [btnHover, setBtnHover] = useState(false);
+
+  // Toast state
+  const [toast, setToast] = useState<{
+    visible: boolean;
+    message: string;
+    type: ToastType;
+  }>({ visible: false, message: "", type: "success" });
+
+  const showToast = (msg: string, type: ToastType) => {
+    setToast({ visible: true, message: msg, type });
+  };
+
+  const hideToast = () => {
+    setToast((prev) => ({ ...prev, visible: false }));
+  };
 
   // Social hovers
   const [ghHover, setGhHover] = useState(false);
   const [igHover, setIgHover] = useState(false);
   const [liHover, setLiHover] = useState(false);
-  
-  // Footer link hovers
-  const [privHover, setPrivHover] = useState(false);
-  const [termsHover, setTermsHover] = useState(false);
-  const [footIgHover, setFootIgHover] = useState(false);
 
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
@@ -124,20 +125,58 @@ export default function ContactSection() {
     };
   }, []);
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
+  const handleSubmit = async () => {
+    if (!name.trim() || !email.trim() || !message.trim()) {
+      showToast("Please fill in your name, email, and message.", "error");
+      return;
+    }
+
     setIsSubmitting(true);
-    // Simulate network request
-    setTimeout(() => {
+    showToast("Sending your message...", "loading");
+
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: name.trim(),
+          email: email.trim(),
+          projectType: projectType || null,
+          message: message.trim(),
+        }),
+      });
+
+      const data = await response.json();
+
+      if (response.ok && data.success) {
+        hideToast();
+        setTimeout(() => {
+          showToast("Message sent! We'll get back to you within 24 hours. 🎉", "success");
+        }, 300);
+        setIsSuccess(true);
+        setName("");
+        setEmail("");
+        setMessage("");
+        setProjectType("");
+      } else {
+        hideToast();
+        setTimeout(() => {
+          showToast(data.message || "Something went wrong. Please try again.", "error");
+        }, 300);
+      }
+    } catch {
+      hideToast();
+      setTimeout(() => {
+        showToast("Network error. Check your connection and try again.", "error");
+      }, 300);
+    } finally {
       setIsSubmitting(false);
-      setIsSuccess(true);
-    }, 1500);
+    }
   };
 
   const resetForm = () => {
     setIsSuccess(false);
     setProjectType("");
-    setBudget("");
   };
 
   return (
@@ -379,7 +418,7 @@ export default function ContactSection() {
           }}
         >
           {!isSuccess ? (
-            <form onSubmit={handleSubmit} style={{ position: "relative", zIndex: 1 }}>
+            <div style={{ position: "relative", zIndex: 1 }}>
               <h3
                 style={{
                   fontFamily: "var(--font-heading), 'Space Grotesk', sans-serif",
@@ -419,8 +458,10 @@ export default function ContactSection() {
                 <input
                   type="text"
                   required
-                  placeholder="Jhon Doe"
+                  placeholder="John Doe"
                   className="kodeara-input"
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
                   style={{
                     width: "100%",
                     background: "#F5F4EF",
@@ -455,6 +496,8 @@ export default function ContactSection() {
                   required
                   placeholder="hello@yourcompany.com"
                   className="kodeara-input"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
                   style={{
                     width: "100%",
                     background: "#F5F4EF",
@@ -488,7 +531,7 @@ export default function ContactSection() {
                   {PROJECT_TYPES.map((type) => (
                     <div
                       key={type}
-                      onClick={() => setProjectType(type)}
+                      onClick={() => setProjectType(projectType === type ? "" : type)}
                       style={{
                         padding: "7px 16px",
                         borderRadius: 999,
@@ -528,6 +571,8 @@ export default function ContactSection() {
                   rows={4}
                   placeholder="We want to build a..."
                   className="kodeara-input"
+                  value={message}
+                  onChange={(e) => setMessage(e.target.value)}
                   style={{
                     width: "100%",
                     resize: "none",
@@ -546,7 +591,8 @@ export default function ContactSection() {
 
               {/* Submit Button */}
               <button
-                type="submit"
+                type="button"
+                onClick={handleSubmit}
                 disabled={isSubmitting}
                 onMouseEnter={() => setBtnHover(true)}
                 onMouseLeave={() => setBtnHover(false)}
@@ -587,7 +633,7 @@ export default function ContactSection() {
                   </>
                 )}
               </button>
-            </form>
+            </div>
           ) : (
             <div
               style={{
@@ -660,6 +706,12 @@ export default function ContactSection() {
         </div>
       </div>
 
+      <Toast
+        visible={toast.visible}
+        message={toast.message}
+        type={toast.type}
+        onClose={hideToast}
+      />
     </section>
   );
 }
