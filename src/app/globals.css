@@ -447,6 +447,10 @@
 }
 
 /* ─── Footer ─────────────────────────────────────────────── */
+.clip-path-footer {
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+}
+
 .footer-link {
   font-family: var(--font-body), Inter, sans-serif;
   font-size: 14px;

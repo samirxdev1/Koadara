@@ -210,7 +210,7 @@ export default function TestimonialSection() {
               }}
             >
               <div
-                className="testimonial-card"
+                className="testimonial-card group"
                 style={{
                   background: "#FFFFFF",
                   border: "1px solid #E0DED6",
@@ -220,6 +220,16 @@ export default function TestimonialSection() {
                   display: "flex",
                   flexDirection: "column",
                   justifyContent: "space-between",
+                  transition: "transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.5s ease",
+                  cursor: "default",
+                }}
+                onMouseEnter={(e) => {
+                  (e.currentTarget as HTMLDivElement).style.transform = "translateY(-4px)";
+                  (e.currentTarget as HTMLDivElement).style.boxShadow = "0 20px 40px rgba(0,0,0,0.06)";
+                }}
+                onMouseLeave={(e) => {
+                  (e.currentTarget as HTMLDivElement).style.transform = "translateY(0)";
+                  (e.currentTarget as HTMLDivElement).style.boxShadow = "none";
                 }}
               >
                 <div>

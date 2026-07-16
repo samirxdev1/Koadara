@@ -325,7 +325,7 @@ export default function ServicesSection() {
           {/* ── CARD 1 · Web Development ─────────────────────────────── */}
           <div
             ref={(el) => { cardRefs.current[0] = el; }}
-            className="service-card"
+            className="service-card group"
             style={{
               gridColumn: "1 / 6",
               gridRow: "1",
@@ -337,6 +337,7 @@ export default function ServicesSection() {
               overflow: "hidden",
               cursor: "pointer",
               opacity: 1,
+              transition: "transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.5s ease, border-color 0.5s ease",
             }}
           >
             {/* Decorative circle */}
@@ -350,11 +351,13 @@ export default function ServicesSection() {
                 background: "#EDE9FF",
                 borderRadius: "50%",
                 opacity: 0.6,
+                transition: "transform 0.5s cubic-bezier(0.16, 1, 0.3, 1)",
               }}
+              className="group-hover:scale-150 group-hover:translate-x-4 group-hover:-translate-y-4"
             />
 
             <IconBox bg="#EDE9FF">
-              <Globe size={20} color="#5B3FE4" />
+              <Globe size={20} color="#5B3FE4" className="transition-transform duration-500 group-hover:rotate-12 group-hover:scale-110" />
             </IconBox>
 
             <p
@@ -365,7 +368,9 @@ export default function ServicesSection() {
                 letterSpacing: "0.08em",
                 textTransform: "uppercase" as const,
                 margin: "20px 0 0",
+                transition: "color 0.3s ease",
               }}
+              className="group-hover:text-[#5B3FE4]"
             >
               01 · Web Development
             </p>
@@ -411,7 +416,7 @@ export default function ServicesSection() {
           {/* ── CARD 2 · Software Development ────────────────────────── */}
           <div
             ref={(el) => { cardRefs.current[1] = el; }}
-            className="service-card"
+            className="service-card group"
             style={{
               gridColumn: "6 / 10",
               gridRow: "1",
@@ -423,12 +428,15 @@ export default function ServicesSection() {
               overflow: "hidden",
               cursor: "pointer",
               opacity: 1,
+              transition: "transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.5s ease, border-color 0.5s ease",
             }}
           >
-            <DotGrid />
+            <div className="transition-transform duration-700 ease-in-out group-hover:rotate-[15deg]">
+              <DotGrid />
+            </div>
 
             <IconBox bg="#EFF6FF">
-              <Code2 size={20} color="#2563EB" />
+              <Code2 size={20} color="#2563EB" className="transition-transform duration-500 group-hover:-rotate-12 group-hover:scale-110" />
             </IconBox>
 
             <p
@@ -439,7 +447,9 @@ export default function ServicesSection() {
                 letterSpacing: "0.08em",
                 textTransform: "uppercase" as const,
                 margin: "20px 0 0",
+                transition: "color 0.3s ease",
               }}
+              className="group-hover:text-[#2563EB]"
             >
               02 · Software Dev
             </p>
@@ -487,7 +497,7 @@ export default function ServicesSection() {
           {/* ── CARD 3 · SaaS Products ─────────────────────────────────── */}
           <div
             ref={(el) => { cardRefs.current[2] = el; }}
-            className="service-card"
+            className="service-card group"
             style={{
               gridColumn: "10 / 13",
               gridRow: "1",
@@ -499,6 +509,7 @@ export default function ServicesSection() {
               overflow: "hidden",
               cursor: "pointer",
               opacity: 1,
+              transition: "transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.5s ease, border-color 0.5s ease",
             }}
           >
             {/* Amber glow orb */}
@@ -514,11 +525,13 @@ export default function ServicesSection() {
                 filter: "blur(40px)",
                 borderRadius: "50%",
                 pointerEvents: "none",
+                transition: "transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.5s ease",
               }}
+              className="group-hover:scale-150 group-hover:opacity-30"
             />
 
             <IconBox bg="rgba(217,119,6,0.15)">
-              <Package size={20} color="#F59E0B" />
+              <Package size={20} color="#F59E0B" className="transition-transform duration-500 group-hover:rotate-[20deg] group-hover:scale-110" />
             </IconBox>
 
             <p
@@ -529,7 +542,9 @@ export default function ServicesSection() {
                 letterSpacing: "0.08em",
                 textTransform: "uppercase" as const,
                 margin: "20px 0 0",
+                transition: "color 0.3s ease",
               }}
+              className="group-hover:text-[#F59E0B]"
             >
               03 · SaaS Products
             </p>
@@ -575,7 +590,7 @@ export default function ServicesSection() {
           {/* ── CARD 4 · AI Solutions ─────────────────────────────────── */}
           <div
             ref={(el) => { cardRefs.current[3] = el; }}
-            className="service-card"
+            className="service-card group"
             style={{
               gridColumn: "1 / 5",
               gridRow: "2",
@@ -587,11 +602,12 @@ export default function ServicesSection() {
               overflow: "hidden",
               cursor: "pointer",
               opacity: 1,
+              transition: "transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.5s ease, border-color 0.5s ease",
             }}
           >
             {/* Spinning dashed circle */}
             <div
-              className="services-spin-circle"
+              className="services-spin-circle transition-all duration-700 group-hover:scale-125 group-hover:border-[#4ade80]"
               style={{
                 position: "absolute",
                 bottom: -20,
@@ -606,7 +622,7 @@ export default function ServicesSection() {
             />
 
             <IconBox bg="#F0FDF4">
-              <Sparkles size={20} color="#16A34A" />
+              <Sparkles size={20} color="#16A34A" className="transition-transform duration-500 group-hover:rotate-180 group-hover:scale-125" />
             </IconBox>
 
             <p
@@ -617,7 +633,9 @@ export default function ServicesSection() {
                 letterSpacing: "0.08em",
                 textTransform: "uppercase" as const,
                 margin: "20px 0 0",
+                transition: "color 0.3s ease",
               }}
+              className="group-hover:text-[#16A34A]"
             >
               04 · AI Solutions
             </p>
@@ -665,7 +683,7 @@ export default function ServicesSection() {
           {/* ── CARD 5 · Consulting (Wide) ────────────────────────────── */}
           <div
             ref={(el) => { cardRefs.current[4] = el; }}
-            className="service-card"
+            className="service-card group"
             style={{
               gridColumn: "5 / 13",
               gridRow: "2",
@@ -680,12 +698,13 @@ export default function ServicesSection() {
               gap: 48,
               alignItems: "center",
               opacity: 1,
+              transition: "transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.5s ease, border-color 0.5s ease",
             }}
           >
             {/* Left — Text */}
             <div style={{ flex: "0 0 55%", minWidth: 0 }}>
               <IconBox bg="#EDE9FF">
-                <MessageSquare size={20} color="#5B3FE4" />
+                <MessageSquare size={20} color="#5B3FE4" className="transition-transform duration-500 group-hover:rotate-12 group-hover:scale-110" />
               </IconBox>
 
               <p
@@ -696,7 +715,9 @@ export default function ServicesSection() {
                   letterSpacing: "0.08em",
                   textTransform: "uppercase" as const,
                   margin: "20px 0 0",
+                  transition: "color 0.3s ease",
                 }}
+                className="group-hover:text-[#5B3FE4]"
               >
                 05 · Tech Consulting
               </p>

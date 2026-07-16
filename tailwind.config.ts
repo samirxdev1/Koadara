@@ -19,6 +19,15 @@ const config: Config = {
         heading: ["var(--font-heading)", "sans-serif"],
         body: ["var(--font-body)", "sans-serif"],
       },
+      transitionTimingFunction: {
+        'premium': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'magnetic': 'cubic-bezier(0.25, 1, 0.5, 1)',
+      },
+      letterSpacing: {
+        'tighter': '-0.04em',
+        'tight': '-0.02em',
+        'widest': '0.1em',
+      },
     },
   },
   plugins: [],

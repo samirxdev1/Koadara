@@ -4,6 +4,7 @@ import React, { useEffect, useRef, useState, useCallback } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowRight, ChevronDown } from "lucide-react";
+import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 
 /* ─────────────────────────────────────────────────────────────────────────── */
 /*  Types                                                                       */
@@ -73,6 +74,22 @@ export default function HeroSection() {
   const btn2Ref          = useRef<HTMLButtonElement>(null);
   const tagRefs          = useRef<(HTMLDivElement | null)[]>([]);
   const cardRef          = useRef<HTMLDivElement>(null);
+  
+  /* ── Mouse Parallax ── */
+  const mouseX = useMotionValue(0);
+  const mouseY = useMotionValue(0);
+  const smoothOptions = { damping: 20, stiffness: 50, mass: 0.5 };
+  const smoothMouseX = useSpring(mouseX, smoothOptions);
+  const smoothMouseY = useSpring(mouseY, smoothOptions);
+
+  const handleMouseMove = useCallback((e: React.MouseEvent) => {
+    const { clientX, clientY } = e;
+    const { innerWidth, innerHeight } = window;
+    const x = (clientX / innerWidth - 0.5) * 2; // -1 to 1
+    const y = (clientY / innerHeight - 0.5) * 2; // -1 to 1
+    mouseX.set(x);
+    mouseY.set(y);
+  }, [mouseX, mouseY]);
 
   /* ── exitLogoScreen — GSAP timeline based exit ── */
   const exitLogoScreen = useCallback(() => {
@@ -310,6 +327,7 @@ export default function HeroSection() {
       {/* ═══════════════════════════════════════════════════════════════════ */}
       <div
         ref={heroSectionRef}
+        onMouseMove={handleMouseMove}
         style={{
           position: "relative",
           minHeight: "100vh",
@@ -336,7 +354,7 @@ export default function HeroSection() {
         />
 
         {/* ── Large Circle Geometry ── */}
-        <div
+        <motion.div
           className="hero-bg-element"
           style={{
             position: "absolute",
@@ -349,6 +367,8 @@ export default function HeroSection() {
             opacity: 0.5,
             pointerEvents: "none",
             zIndex: 0,
+            x: useTransform(smoothMouseX, [-1, 1], [-40, 40]),
+            y: useTransform(smoothMouseY, [-1, 1], [-40, 40]),
           }}
         />
 
@@ -362,33 +382,38 @@ export default function HeroSection() {
             zIndex: 2,
           }}
         >
-          {TECH_TAGS.map((tag, i) => (
-            <div
-              key={tag.label}
-              ref={(el) => { tagRefs.current[i] = el; }}
-              style={{
-                position: "absolute",
-                top:    tag.top,
-                bottom: tag.bottom,
-                left:   tag.left,
-                right:  tag.right,
-                background: "white",
-                border: "1px solid #E0DED6",
-                borderRadius: 999,
-                padding: "6px 14px",
-                fontFamily: "var(--font-body), Inter, sans-serif",
-                fontSize: 12,
-                color: "#6B6A65",
-                boxShadow: "0 2px 8px rgba(0,0,0,0.06)",
-                willChange: "transform, opacity",
-                opacity: 0,
-                whiteSpace: "nowrap",
-              }}
-              className="hero-tech-tag"
-            >
-              {tag.label}
-            </div>
-          ))}
+          {TECH_TAGS.map((tag, i) => {
+            const isLeft = i % 2 === 0;
+            return (
+              <motion.div
+                key={tag.label}
+                ref={(el) => { tagRefs.current[i] = el; }}
+                style={{
+                  position: "absolute",
+                  top:    tag.top,
+                  bottom: tag.bottom,
+                  left:   tag.left,
+                  right:  tag.right,
+                  background: "white",
+                  border: "1px solid #E0DED6",
+                  borderRadius: 999,
+                  padding: "6px 14px",
+                  fontFamily: "var(--font-body), Inter, sans-serif",
+                  fontSize: 12,
+                  color: "#6B6A65",
+                  boxShadow: "0 2px 8px rgba(0,0,0,0.06)",
+                  willChange: "transform, opacity",
+                  opacity: 0,
+                  whiteSpace: "nowrap",
+                  x: useTransform(smoothMouseX, [-1, 1], isLeft ? [-20, 20] : [20, -20]),
+                  y: useTransform(smoothMouseY, [-1, 1], isLeft ? [-20, 20] : [20, -20]),
+                }}
+                className="hero-tech-tag"
+              >
+                {tag.label}
+              </motion.div>
+            );
+          })}
         </div>
 
         {/* ── Main Content ── */}

@@ -462,7 +462,7 @@ export default function ProjectsSection() {
               ref={(el) => {
                 cardRefs.current[i] = el;
               }}
-              className="portfolio-card-mobile"
+              className="portfolio-card-mobile group"
               style={{
                 flexShrink: 0,
                 scrollSnapAlign: "center",
@@ -476,7 +476,19 @@ export default function ProjectsSection() {
                 gridTemplateColumns: "1fr 1fr",
                 opacity: i === 0 ? 1 : 0.4,
                 transform: i === 0 ? "scale(1)" : "scale(0.97)",
-                transition: "opacity 0.4s ease, transform 0.4s ease",
+                transition: "opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1), transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.5s ease",
+              }}
+              onMouseEnter={(e) => {
+                if (currentIndex === i) {
+                  (e.currentTarget as HTMLDivElement).style.boxShadow = "0 20px 40px rgba(0,0,0,0.12)";
+                  (e.currentTarget as HTMLDivElement).style.transform = "scale(1.02) translateY(-4px)";
+                }
+              }}
+              onMouseLeave={(e) => {
+                if (currentIndex === i) {
+                  (e.currentTarget as HTMLDivElement).style.boxShadow = "none";
+                  (e.currentTarget as HTMLDivElement).style.transform = "scale(1) translateY(0)";
+                }
               }}
             >
               {/* Left: Visual Panel */}
@@ -507,7 +519,9 @@ export default function ProjectsSection() {
                     letterSpacing: "-0.05em",
                     pointerEvents: "none",
                     userSelect: "none",
+                    transition: "transform 0.5s cubic-bezier(0.16, 1, 0.3, 1)",
                   }}
+                  className="group-hover:translate-x-4 group-hover:-translate-y-4"
                 >
                   {String(i + 1).padStart(2, "0")}
                 </div>
@@ -522,7 +536,9 @@ export default function ProjectsSection() {
                     borderRadius: 12,
                     overflow: "hidden",
                     zIndex: 1,
+                    transition: "transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.5s ease",
                   }}
+                  className="group-hover:scale-[1.05] group-hover:-translate-y-2 group-hover:shadow-[0_16px_32px_rgba(0,0,0,0.1)]"
                 >
                   {/* Chrome bar */}
                   <div

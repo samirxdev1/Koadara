@@ -130,6 +130,20 @@ export default function WhySection() {
           }
         );
       }
+
+      // Parallax background numbers
+      gsap.utils.toArray('.why-bg-num').forEach((el: any) => {
+        gsap.to(el, {
+          y: -40,
+          ease: "none",
+          scrollTrigger: {
+            trigger: el,
+            start: "top bottom",
+            end: "bottom top",
+            scrub: true,
+          }
+        });
+      });
     }
 
     return () => {
@@ -291,6 +305,7 @@ export default function WhySection() {
 
               {/* Background number */}
               <div
+                className="why-bg-num"
                 style={{
                   position: "absolute",
                   top: -20,
@@ -304,6 +319,7 @@ export default function WhySection() {
                   userSelect: "none",
                   letterSpacing: "-0.05em",
                   zIndex: 0,
+                  willChange: "transform",
                 }}
               >
                 {reason.num}

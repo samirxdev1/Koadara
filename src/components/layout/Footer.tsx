@@ -1,20 +1,41 @@
 "use client";
 
-import React from "react";
+import React, { useRef } from "react";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { motion } from "framer-motion";
+import { motion, useScroll, useTransform } from "framer-motion";
+import Magnetic from "@/components/ui/Magnetic";
 
 export default function Footer() {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+    offset: ["start end", "end end"]
+  });
+
+  const y = useTransform(scrollYProgress, [0, 1], [-200, 0]);
+
   return (
     <footer
+      ref={containerRef}
       style={{
         background: "#0d0f12",
-        padding: "100px 24px 40px",
         position: "relative",
+        overflow: "hidden",
       }}
+      className="clip-path-footer min-h-[500px] flex flex-col justify-end"
     >
-      <div style={{ maxWidth: 1100, margin: "0 auto", position: "relative", zIndex: 1 }}>
+      <motion.div 
+        style={{ 
+          y,
+          padding: "100px 24px 40px",
+          maxWidth: 1100, 
+          margin: "0 auto", 
+          position: "relative", 
+          zIndex: 1,
+          width: "100%"
+        }}
+      >
         <motion.h2
           initial="hidden"
           whileInView="visible"
@@ -64,10 +85,42 @@ export default function Footer() {
               Socials
             </div>
             <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-              <a href="#" className="footer-link">Twitter <ArrowUpRight size={12} /></a>
-              <a href="#" className="footer-link">Instagram <ArrowUpRight size={12} /></a>
-              <a href="#" className="footer-link">LinkedIn <ArrowUpRight size={12} /></a>
-              <a href="https://github.com/Samir720" className="footer-link">GitHub <ArrowUpRight size={12} /></a>
+              <Magnetic intensity={0.1}>
+                <a href="#" className="footer-link w-fit group">
+                  <span className="relative overflow-hidden inline-flex">
+                    <span className="transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-full">Twitter</span>
+                    <span className="absolute top-full left-0 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-full text-white">Twitter</span>
+                  </span>
+                  <ArrowUpRight size={12} className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" />
+                </a>
+              </Magnetic>
+              <Magnetic intensity={0.1}>
+                <a href="#" className="footer-link w-fit group">
+                  <span className="relative overflow-hidden inline-flex">
+                    <span className="transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-full">Instagram</span>
+                    <span className="absolute top-full left-0 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-full text-white">Instagram</span>
+                  </span>
+                  <ArrowUpRight size={12} className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" />
+                </a>
+              </Magnetic>
+              <Magnetic intensity={0.1}>
+                <a href="#" className="footer-link w-fit group">
+                  <span className="relative overflow-hidden inline-flex">
+                    <span className="transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-full">LinkedIn</span>
+                    <span className="absolute top-full left-0 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-full text-white">LinkedIn</span>
+                  </span>
+                  <ArrowUpRight size={12} className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" />
+                </a>
+              </Magnetic>
+              <Magnetic intensity={0.1}>
+                <a href="https://github.com/Samir720" className="footer-link w-fit group">
+                  <span className="relative overflow-hidden inline-flex">
+                    <span className="transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-full">GitHub</span>
+                    <span className="absolute top-full left-0 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-full text-white">GitHub</span>
+                  </span>
+                  <ArrowUpRight size={12} className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" />
+                </a>
+              </Magnetic>
             </div>
           </div>
           <div>
@@ -75,17 +128,42 @@ export default function Footer() {
               Company
             </div>
             <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-              <Link href="#work" className="footer-link">Work</Link>
-              <Link href="#about" className="footer-link">About Us</Link>
-              <Link href="#services" className="footer-link">Services</Link>
-              <Link href="#contact" className="footer-link">Contact</Link>
+              <Link href="#work" className="footer-link group w-fit">
+                <span className="relative overflow-hidden inline-flex">
+                  <span className="transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-full">Work</span>
+                  <span className="absolute top-full left-0 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-full text-white">Work</span>
+                </span>
+              </Link>
+              <Link href="#about" className="footer-link group w-fit">
+                <span className="relative overflow-hidden inline-flex">
+                  <span className="transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-full">About Us</span>
+                  <span className="absolute top-full left-0 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-full text-white">About Us</span>
+                </span>
+              </Link>
+              <Link href="#services" className="footer-link group w-fit">
+                <span className="relative overflow-hidden inline-flex">
+                  <span className="transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-full">Services</span>
+                  <span className="absolute top-full left-0 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-full text-white">Services</span>
+                </span>
+              </Link>
+              <Link href="#contact" className="footer-link group w-fit">
+                <span className="relative overflow-hidden inline-flex">
+                  <span className="transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-full">Contact</span>
+                  <span className="absolute top-full left-0 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-full text-white">Contact</span>
+                </span>
+              </Link>
             </div>
           </div>
           <div>
             <div style={{ fontFamily: "var(--font-body), Inter, sans-serif", fontSize: 11, fontWeight: 600, color: "rgba(255,255,255,0.3)", textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: 20 }}>
               Say Hello
             </div>
-            <a href="mailto:hello@kodeara.in" className="footer-link" style={{ display: "inline-block" }}>hello@kodeara.in</a>
+            <a href="mailto:hello@kodeara.in" className="footer-link group w-fit" style={{ display: "inline-block" }}>
+              <span className="relative overflow-hidden inline-flex">
+                <span className="transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-full">hello@kodeara.in</span>
+                <span className="absolute top-full left-0 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-full text-white">hello@kodeara.in</span>
+              </span>
+            </a>
           </div>
         </div>
 
@@ -107,9 +185,10 @@ export default function Footer() {
                 fontSize: 16,
                 fontWeight: 800,
                 color: "#FFFFFF",
+                letterSpacing: "0.1em"
               }}
             >
-              Kodeara
+              KODEARA
             </span>
           </div>
           <div
@@ -122,7 +201,7 @@ export default function Footer() {
             © {new Date().getFullYear()} Kodeara. All rights reserved.
           </div>
         </div>
-      </div>
+      </motion.div>
     </footer>
   );
 }
