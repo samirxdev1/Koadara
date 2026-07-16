@@ -126,99 +126,181 @@ export default function ServicesSection() {
 
     if (prefersReduced) return;
 
-    /* ── Section header slide-in ── */
-    if (headerLeftRef.current) {
-      gsap.fromTo(
-        headerLeftRef.current,
-        { opacity: 0, x: -30 },
-        {
-          opacity: 1,
-          x: 0,
-          duration: 0.8,
-          ease: "power2.out",
-          scrollTrigger: {
-            trigger: headerLeftRef.current,
-            start: "top 80%",
-          },
-        }
-      );
-    }
-    if (headerRightRef.current) {
-      gsap.fromTo(
-        headerRightRef.current,
-        { opacity: 0, x: 30 },
-        {
-          opacity: 1,
-          x: 0,
-          duration: 0.8,
-          ease: "power2.out",
-          scrollTrigger: {
-            trigger: headerRightRef.current,
-            start: "top 80%",
-          },
-        }
-      );
-    }
+    let mm = gsap.matchMedia();
 
-    /* ── Card scroll reveal ── */
-    const validCards = cardRefs.current.filter(Boolean);
-    if (validCards.length) {
-      gsap.fromTo(
-        validCards,
-        { opacity: 0, y: 50, scale: 0.97 },
-        {
-          opacity: 1,
-          y: 0,
-          scale: 1,
-          duration: 0.7,
-          stagger: 0.12,
-          ease: "power3.out",
-          scrollTrigger: {
-            trigger: ".services-grid",
-            start: "top 75%",
-          },
-        }
-      );
-    }
+    mm.add("(min-width: 768px)", () => {
+      /* ── Section header slide-in ── */
+      if (headerLeftRef.current) {
+        gsap.fromTo(
+          headerLeftRef.current,
+          { opacity: 0, x: -30 },
+          {
+            opacity: 1,
+            x: 0,
+            duration: 0.8,
+            ease: "power2.out",
+            scrollTrigger: {
+              trigger: headerLeftRef.current,
+              start: "top 80%",
+            },
+          }
+        );
+      }
+      if (headerRightRef.current) {
+        gsap.fromTo(
+          headerRightRef.current,
+          { opacity: 0, x: 30 },
+          {
+            opacity: 1,
+            x: 0,
+            duration: 0.8,
+            ease: "power2.out",
+            scrollTrigger: {
+              trigger: headerRightRef.current,
+              start: "top 80%",
+            },
+          }
+        );
+      }
 
-    /* ── Consulting progress bars animate on scroll ── */
-    const barEls = [bar1Ref.current, bar2Ref.current, bar3Ref.current];
-    const barWidths = ["85%", "60%", "40%"];
-    barEls.forEach((bar, i) => {
-      if (!bar) return;
-      gsap.fromTo(
-        bar,
-        { width: "0%" },
-        {
-          width: barWidths[i],
-          duration: 1,
-          ease: "power2.out",
-          delay: i * 0.2,
-          scrollTrigger: {
-            trigger: ".services-grid",
-            start: "top 70%",
-          },
-        }
-      );
+      /* ── Card scroll reveal (staggered group) ── */
+      const validCards = cardRefs.current.filter(Boolean);
+      if (validCards.length) {
+        gsap.fromTo(
+          validCards,
+          { opacity: 0, y: 50, scale: 0.97 },
+          {
+            opacity: 1,
+            y: 0,
+            scale: 1,
+            duration: 0.7,
+            stagger: 0.12,
+            ease: "power3.out",
+            scrollTrigger: {
+              trigger: ".services-grid",
+              start: "top 75%",
+            },
+          }
+        );
+      }
+
+      /* ── Consulting progress bars animate on scroll ── */
+      const barEls = [bar1Ref.current, bar2Ref.current, bar3Ref.current];
+      const barWidths = ["85%", "60%", "40%"];
+      barEls.forEach((bar, i) => {
+        if (!bar) return;
+        gsap.fromTo(
+          bar,
+          { width: "0%" },
+          {
+            width: barWidths[i],
+            duration: 1,
+            ease: "power2.out",
+            delay: i * 0.2,
+            scrollTrigger: {
+              trigger: ".services-grid",
+              start: "top 70%",
+            },
+          }
+        );
+      });
+
+      /* ── CTA strip reveal ── */
+      if (ctaRef.current) {
+        gsap.fromTo(
+          ctaRef.current,
+          { opacity: 0, y: 20 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.6,
+            ease: "power2.out",
+            scrollTrigger: {
+              trigger: ctaRef.current,
+              start: "top 85%",
+            },
+          }
+        );
+      }
     });
 
-    /* ── CTA strip reveal ── */
-    if (ctaRef.current) {
-      gsap.fromTo(
-        ctaRef.current,
-        { opacity: 0, y: 20 },
-        {
-          opacity: 1,
-          y: 0,
-          duration: 0.6,
-          ease: "power2.out",
-          scrollTrigger: {
-            trigger: ctaRef.current,
-            start: "top 85%",
-          },
-        }
-      );
-    }
+    mm.add("(max-width: 767px)", () => {
+      /* ── Section header simple fade ── */
+      if (headerLeftRef.current) {
+        gsap.fromTo(
+          headerLeftRef.current,
+          { opacity: 0, y: 10 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.5,
+            scrollTrigger: {
+              trigger: headerLeftRef.current,
+              start: "top 90%",
+            },
+          }
+        );
+      }
+      if (headerRightRef.current) {
+        gsap.fromTo(
+          headerRightRef.current,
+          { opacity: 0, y: 10 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.5,
+            scrollTrigger: {
+              trigger: headerRightRef.current,
+              start: "top 90%",
+            },
+          }
+        );
+      }
+
+      /* ── Card individual reveal (stacked) ── */
+      const validCards = cardRefs.current.filter(Boolean);
+      validCards.forEach((card) => {
+        if (!card) return;
+        gsap.fromTo(
+          card,
+          { opacity: 0, y: 15 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.5,
+            scrollTrigger: {
+              trigger: card,
+              start: "top 90%",
+            },
+          }
+        );
+      });
+
+      /* ── Consulting progress bars (simple fade, no width anim) ── */
+      const barEls = [bar1Ref.current, bar2Ref.current, bar3Ref.current];
+      const barWidths = ["85%", "60%", "40%"];
+      barEls.forEach((bar, i) => {
+        if (!bar) return;
+        gsap.set(bar, { width: barWidths[i] });
+      });
+
+      /* ── CTA strip reveal ── */
+      if (ctaRef.current) {
+        gsap.fromTo(
+          ctaRef.current,
+          { opacity: 0, y: 10 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.5,
+            scrollTrigger: {
+              trigger: ctaRef.current,
+              start: "top 90%",
+            },
+          }
+        );
+      }
+    });
 
     return () => {
       ScrollTrigger.getAll().forEach((t) => t.kill());
@@ -240,6 +322,23 @@ export default function ServicesSection() {
         overflow: "hidden",
       }}
     >
+      <style>{`
+        @media (max-width: 1024px) {
+          .services-grid {
+            display: flex !important;
+            flex-direction: column;
+          }
+          .service-card {
+            grid-column: auto !important;
+            grid-row: auto !important;
+          }
+          .consulting-card-inner {
+            flex-direction: column !important;
+            gap: 24px !important;
+            align-items: flex-start !important;
+          }
+        }
+      `}</style>
       <div style={{ maxWidth: 1100, margin: "0 auto" }}>
 
         {/* ══════════════════════════════════════════════════════════════ */}
@@ -683,7 +782,7 @@ export default function ServicesSection() {
           {/* ── CARD 5 · Consulting (Wide) ────────────────────────────── */}
           <div
             ref={(el) => { cardRefs.current[4] = el; }}
-            className="service-card group"
+            className="service-card group consulting-card-inner"
             style={{
               gridColumn: "5 / 13",
               gridRow: "2",
@@ -766,7 +865,7 @@ export default function ServicesSection() {
             </div>
 
             {/* Right — Progress bars */}
-            <div style={{ flex: 1, minWidth: 0 }}>
+            <div style={{ flex: 1, minWidth: 0, width: "100%" }}>
               {[
                 {
                   label: "Planning",

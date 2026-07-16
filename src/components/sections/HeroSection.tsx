@@ -177,64 +177,92 @@ export default function HeroSection() {
   function initHeroAnimations() {
     gsap.registerPlugin(ScrollTrigger);
 
-    gsap.fromTo("#hero-badge",
-      { opacity: 0, y: 24 },
-      { opacity: 1, y: 0, duration: 0.6, ease: "power2.out",
-        scrollTrigger: { trigger: "#hero-badge", start: "top 90%" } }
-    );
+    let mm = gsap.matchMedia();
 
-    gsap.fromTo(".hero-heading-line",
-      { opacity: 0, y: 60 },
-      { opacity: 1, y: 0, duration: 0.9, stagger: 0.15, ease: "power3.out",
-        scrollTrigger: { trigger: "#hero-heading", start: "top 85%" } }
-    );
-
-    gsap.fromTo("#hero-desc",
-      { opacity: 0, y: 20 },
-      { opacity: 1, y: 0, duration: 0.7, delay: 0.3, ease: "power2.out",
-        scrollTrigger: { trigger: "#hero-desc", start: "top 85%" } }
-    );
-
-    gsap.fromTo(".hero-cta-btn",
-      { opacity: 0, y: 20 },
-      { opacity: 1, y: 0, duration: 0.5, stagger: 0.1, ease: "power2.out",
-        scrollTrigger: { trigger: "#hero-ctas", start: "top 85%" } }
-    );
-
-    tagRefs.current.forEach((tag, i) => {
-      if (!tag) return;
-      const tagData = TECH_TAGS[i];
-      gsap.fromTo(tag,
-        { opacity: 0, scale: 0.8 },
-        { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.4)",
-          delay: i * 0.1,
-          scrollTrigger: {
-            trigger: heroSectionRef.current,
-            start: "top 70%",
-          },
-        onComplete: () => {
-          gsap.to(tag, { y: -8, duration: tagData.floatDuration,
-            ease: "sine.inOut", repeat: -1, yoyo: true, delay: tagData.floatDelay });
-          },
-        }
+    mm.add("(min-width: 768px)", () => {
+      // Desktop animations
+      gsap.fromTo("#hero-badge",
+        { opacity: 0, y: 24 },
+        { opacity: 1, y: 0, duration: 0.6, ease: "power2.out",
+          scrollTrigger: { trigger: "#hero-badge", start: "top 90%" } }
       );
+
+      gsap.fromTo(".hero-heading-line",
+        { opacity: 0, y: 60 },
+        { opacity: 1, y: 0, duration: 0.9, stagger: 0.15, ease: "power3.out",
+          scrollTrigger: { trigger: "#hero-heading", start: "top 85%" } }
+      );
+
+      gsap.fromTo("#hero-desc",
+        { opacity: 0, y: 20 },
+        { opacity: 1, y: 0, duration: 0.7, delay: 0.3, ease: "power2.out",
+          scrollTrigger: { trigger: "#hero-desc", start: "top 85%" } }
+      );
+
+      gsap.fromTo(".hero-cta-btn",
+        { opacity: 0, y: 20 },
+        { opacity: 1, y: 0, duration: 0.5, stagger: 0.1, ease: "power2.out",
+          scrollTrigger: { trigger: "#hero-ctas", start: "top 85%" } }
+      );
+
+      tagRefs.current.forEach((tag, i) => {
+        if (!tag) return;
+        const tagData = TECH_TAGS[i];
+        gsap.fromTo(tag,
+          { opacity: 0, scale: 0.8 },
+          { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.4)",
+            delay: i * 0.1,
+            scrollTrigger: {
+              trigger: heroSectionRef.current,
+              start: "top 70%",
+            },
+          onComplete: () => {
+            gsap.to(tag, { y: -8, duration: tagData.floatDuration,
+              ease: "sine.inOut", repeat: -1, yoyo: true, delay: tagData.floatDelay });
+            },
+          }
+        );
+      });
+
+      if (cardRef.current) {
+        gsap.fromTo(cardRef.current,
+          { opacity: 0, y: 60, scale: 0.95 },
+          { opacity: 1, y: 0, scale: 1, duration: 0.8, ease: "power2.out",
+            scrollTrigger: {
+              trigger: cardRef.current,
+              start: "top 85%",
+            },
+          onComplete: () => {
+              if (!cardRef.current) return;
+            gsap.to(cardRef.current, { y: -6, duration: 4, ease: "sine.inOut", repeat: -1, yoyo: true });
+            },
+          }
+        );
+      }
     });
 
-    if (cardRef.current) {
-      gsap.fromTo(cardRef.current,
-        { opacity: 0, y: 60, scale: 0.95 },
-        { opacity: 1, y: 0, scale: 1, duration: 0.8, ease: "power2.out",
-          scrollTrigger: {
-            trigger: cardRef.current,
-            start: "top 85%",
-          },
-        onComplete: () => {
-            if (!cardRef.current) return;
-          gsap.to(cardRef.current, { y: -6, duration: 4, ease: "sine.inOut", repeat: -1, yoyo: true });
-          },
-        }
-      );
-    }
+    mm.add("(max-width: 767px)", () => {
+      // Mobile animations
+      const tl = gsap.timeline({
+        scrollTrigger: { trigger: "#hero-badge", start: "top 95%" }
+      });
+      tl.fromTo("#hero-badge", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.5 })
+        .fromTo(".hero-heading-line", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.5, stagger: 0.1 }, "-=0.2")
+        .fromTo("#hero-desc", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.5 }, "-=0.2")
+        .fromTo(".hero-cta-btn", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.5, stagger: 0.1 }, "-=0.2");
+
+      if (cardRef.current) {
+        gsap.fromTo(cardRef.current,
+          { opacity: 0, y: 20 },
+          { opacity: 1, y: 0, duration: 0.6, ease: "power2.out",
+            scrollTrigger: {
+              trigger: cardRef.current,
+              start: "top 90%",
+            }
+          }
+        );
+      }
+    });
   }
 
   /* ─────────────────────────────────────────────────────────────────────── */
@@ -360,8 +388,8 @@ export default function HeroSection() {
             position: "absolute",
             top: -200,
             right: -200,
-            width: 800,
-            height: 800,
+            width: "max(500px, 80vw)",
+            height: "max(500px, 80vw)",
             borderRadius: "50%",
             border: "1px solid #E0DED6",
             opacity: 0.5,
@@ -374,7 +402,7 @@ export default function HeroSection() {
 
         {/* ── Floating Tech Tags (hidden on mobile) ── */}
         <div
-          className="hero-tags-container"
+          className="hero-tags-container hidden md:block"
           style={{
             position: "absolute",
             inset: 0,
@@ -424,8 +452,8 @@ export default function HeroSection() {
             maxWidth: 900,
             width: "100%",
             textAlign: "center",
-            paddingTop: 120,
-            paddingBottom: 80,
+            paddingTop: "clamp(80px, 15vh, 120px)",
+            paddingBottom: "clamp(40px, 10vh, 80px)",
           }}
         >
           {/* A. Badge */}

@@ -185,7 +185,7 @@ export default function ContactSection() {
       ref={sectionRef}
       style={{
         background: "#F5F4EF",
-        padding: "140px 24px 100px",
+        padding: "120px 20px 80px",
         position: "relative",
         overflow: "hidden",
       }}
@@ -194,7 +194,14 @@ export default function ContactSection() {
         @media (max-width: 767px) {
           .contact-grid {
             grid-template-columns: 1fr !important;
-            gap: 48px !important;
+            gap: 36px !important;
+          }
+          .contact-section {
+            padding: 80px 20px 60px !important;
+          }
+          .contact-form-card {
+            padding: 24px 20px !important;
+            border-radius: 16px !important;
           }
           .footer-flex {
             flex-direction: column !important;
@@ -408,6 +415,7 @@ export default function ContactSection() {
         {/* ── RIGHT COLUMN ── */}
         <div
           ref={rightColRef}
+          className="contact-form-card"
           style={{
             background: "#FFFFFF",
             border: "1px solid #E0DED6",

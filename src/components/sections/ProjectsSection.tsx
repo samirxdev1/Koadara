@@ -154,7 +154,9 @@ export default function ProjectsSection() {
 
     const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    if (!prefersReduced) {
+    let mm = gsap.matchMedia();
+
+    mm.add("(min-width: 768px)", () => {
       if (headerLeftRef.current) {
         gsap.fromTo(
           headerLeftRef.current,
@@ -204,7 +206,56 @@ export default function ProjectsSection() {
           }
         );
       }
-    }
+    });
+
+    mm.add("(max-width: 767px)", () => {
+      if (headerLeftRef.current) {
+        gsap.fromTo(
+          headerLeftRef.current,
+          { y: 10, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.5,
+            scrollTrigger: {
+              trigger: headerLeftRef.current,
+              start: "top 90%",
+            },
+          }
+        );
+      }
+      if (headerRightRef.current) {
+        gsap.fromTo(
+          headerRightRef.current,
+          { y: 10, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.5,
+            scrollTrigger: {
+              trigger: headerRightRef.current,
+              start: "top 90%",
+            },
+          }
+        );
+      }
+
+      if (scrollContainerRef.current) {
+        gsap.fromTo(
+          scrollContainerRef.current,
+          { opacity: 0, y: 20 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.5,
+            scrollTrigger: {
+              trigger: scrollContainerRef.current,
+              start: "top 85%",
+            },
+          }
+        );
+      }
+    });
 
     // ── Setup IntersectionObserver with Root ──
     const timer = setTimeout(() => {
@@ -242,6 +293,58 @@ export default function ProjectsSection() {
         overflow: "hidden",
       }}
     >
+      <style>{`
+        .portfolio-scroll-inner {
+          display: flex;
+          gap: 20px;
+          padding: 0 calc((100vw - 860px) / 2);
+          width: max-content;
+          align-items: stretch;
+        }
+        @media (max-width: 1024px) {
+          .portfolio-scroll-inner {
+            padding: 0 7.5vw;
+          }
+        }
+        .portfolio-card-mobile {
+          width: 860px;
+          height: 460px;
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+        }
+        @media (max-width: 1024px) {
+          .portfolio-card-mobile {
+            width: 85vw;
+            height: auto;
+            grid-template-columns: 1fr;
+            grid-template-rows: 200px auto;
+          }
+          .portfolio-visual-mobile {
+            border-right: none !important;
+            border-bottom: 1px solid #E0DED6;
+          }
+          .portfolio-content-mobile {
+            padding: 20px !important;
+          }
+          .portfolio-nav-mobile {
+            display: flex !important;
+          }
+          .portfolio-nav-desktop {
+            display: none !important;
+          }
+          .portfolio-counter-strip {
+            margin-bottom: 16px !important;
+          }
+        }
+        @media (min-width: 1025px) {
+          .portfolio-nav-mobile {
+            display: none !important;
+          }
+          .portfolio-nav-desktop {
+            display: flex !important;
+          }
+        }
+      `}</style>
       {/* ── Dot Grid Background ── */}
       <div
         style={{
@@ -341,6 +444,7 @@ export default function ProjectsSection() {
 
       {/* ── Project Counter Strip ── */}
       <div
+        className="portfolio-counter-strip"
         style={{
           display: "flex",
           alignItems: "center",
@@ -370,8 +474,8 @@ export default function ProjectsSection() {
           <span>{String(PROJECTS.length).padStart(2, "0")}</span>
         </div>
 
-        {/* Navigation Buttons with state hovers */}
-        <div style={{ display: "flex", gap: 8 }}>
+        {/* Navigation Buttons — Desktop only (hidden on mobile via CSS) */}
+        <div className="portfolio-nav-desktop" style={{ gap: 8 }}>
           <button
             onClick={handlePrev}
             disabled={currentIndex === 0}
@@ -411,10 +515,7 @@ export default function ProjectsSection() {
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
-              cursor:
-                currentIndex === PROJECTS.length - 1
-                  ? "not-allowed"
-                  : "pointer",
+              cursor: currentIndex === PROJECTS.length - 1 ? "not-allowed" : "pointer",
               opacity: currentIndex === PROJECTS.length - 1 ? 0.3 : 1,
               transition: "all 0.2s ease",
             }}
@@ -426,6 +527,63 @@ export default function ProjectsSection() {
             />
           </button>
         </div>
+      </div>
+
+      {/* ── Mobile Nav Buttons — floated above carousel ── */}
+      <div
+        className="portfolio-nav-mobile"
+        style={{
+          position: "relative",
+          zIndex: 10,
+          justifyContent: "flex-end",
+          gap: 10,
+          maxWidth: "85vw",
+          margin: "0 auto 16px",
+          padding: "0 4px",
+        }}
+      >
+        <button
+          onClick={handlePrev}
+          disabled={currentIndex === 0}
+          style={{
+            width: 44,
+            height: 44,
+            background: "#FFFFFF",
+            border: "1px solid #E0DED6",
+            borderRadius: "50%",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            cursor: currentIndex === 0 ? "not-allowed" : "pointer",
+            opacity: currentIndex === 0 ? 0.3 : 1,
+            boxShadow: "0 2px 8px rgba(0,0,0,0.08)",
+            transition: "all 0.2s ease",
+          }}
+          aria-label="Previous project"
+        >
+          <ChevronLeft size={18} color="#0d0f12" />
+        </button>
+        <button
+          onClick={handleNext}
+          disabled={currentIndex === PROJECTS.length - 1}
+          style={{
+            width: 44,
+            height: 44,
+            background: currentIndex === PROJECTS.length - 1 ? "#FFFFFF" : "#0d0f12",
+            border: currentIndex === PROJECTS.length - 1 ? "1px solid #E0DED6" : "1px solid #0d0f12",
+            borderRadius: "50%",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            cursor: currentIndex === PROJECTS.length - 1 ? "not-allowed" : "pointer",
+            opacity: currentIndex === PROJECTS.length - 1 ? 0.3 : 1,
+            boxShadow: "0 2px 8px rgba(0,0,0,0.08)",
+            transition: "all 0.2s ease",
+          }}
+          aria-label="Next project"
+        >
+          <ChevronRight size={18} color={currentIndex === PROJECTS.length - 1 ? "#6B6A65" : "#FFFFFF"} />
+        </button>
       </div>
 
       {/* ── Horizontal Scroll Container with exact inline styles ── */}
@@ -446,14 +604,6 @@ export default function ProjectsSection() {
         }}
       >
         <div
-          style={{
-            display: "flex",
-            gap: "20px",
-            paddingLeft: "calc((100vw - 860px) / 2)",
-            paddingRight: "calc((100vw - 860px) / 2)",
-            width: "max-content",
-            alignItems: "center",
-          }}
           className="portfolio-scroll-inner"
         >
           {PROJECTS.map((proj, i) => (
@@ -466,14 +616,10 @@ export default function ProjectsSection() {
               style={{
                 flexShrink: 0,
                 scrollSnapAlign: "center",
-                width: 860,
-                height: 460,
                 background: "#FFFFFF",
                 border: "1px solid #E0DED6",
                 borderRadius: 24,
                 overflow: "hidden",
-                display: "grid",
-                gridTemplateColumns: "1fr 1fr",
                 opacity: i === 0 ? 1 : 0.4,
                 transform: i === 0 ? "scale(1)" : "scale(0.97)",
                 transition: "opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1), transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.5s ease",
@@ -638,6 +784,7 @@ export default function ProjectsSection() {
 
               {/* Right: Content Panel */}
               <div
+                className="portfolio-content-mobile"
                 style={{
                   padding: "40px 36px",
                   display: "flex",
