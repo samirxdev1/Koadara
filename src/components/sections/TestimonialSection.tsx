@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef } from "react";
+import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
@@ -251,12 +252,12 @@ export default function TestimonialSection() {
                   </p>
                 </div>
                 <div style={{ display: "flex", alignItems: "center", gap: 12, marginTop: 24 }}>
-                  <img
+                  <Image
                     src={testimonial.avatar}
                     alt={testimonial.name}
+                    width={48}
+                    height={48}
                     style={{
-                      width: 48,
-                      height: 48,
                       borderRadius: "50%",
                       background: "#F5F4EF",
                       objectFit: "cover",

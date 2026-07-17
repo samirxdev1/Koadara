@@ -132,7 +132,7 @@ export default function WhySection() {
       }
 
       // Parallax background numbers
-      gsap.utils.toArray('.why-bg-num').forEach((el: any) => {
+      gsap.utils.toArray<Element>('.why-bg-num').forEach((el) => {
         gsap.to(el, {
           y: -40,
           ease: "none",

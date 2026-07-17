@@ -82,6 +82,26 @@ export default function HeroSection() {
   const smoothMouseX = useSpring(mouseX, smoothOptions);
   const smoothMouseY = useSpring(mouseY, smoothOptions);
 
+  /* ── Precomputed tag transforms (hooks must be at top level) ── */
+  // TECH_TAGS has 5 items (indices 0-4). Even indices are "left", odd are "right".
+  const tagX0 = useTransform(smoothMouseX, [-1, 1], [-20, 20]);
+  const tagY0 = useTransform(smoothMouseY, [-1, 1], [-20, 20]);
+  const tagX1 = useTransform(smoothMouseX, [-1, 1], [20, -20]);
+  const tagY1 = useTransform(smoothMouseY, [-1, 1], [20, -20]);
+  const tagX2 = useTransform(smoothMouseX, [-1, 1], [-20, 20]);
+  const tagY2 = useTransform(smoothMouseY, [-1, 1], [-20, 20]);
+  const tagX3 = useTransform(smoothMouseX, [-1, 1], [20, -20]);
+  const tagY3 = useTransform(smoothMouseY, [-1, 1], [20, -20]);
+  const tagX4 = useTransform(smoothMouseX, [-1, 1], [-20, 20]);
+  const tagY4 = useTransform(smoothMouseY, [-1, 1], [-20, 20]);
+  const tagTransforms = [
+    { x: tagX0, y: tagY0 },
+    { x: tagX1, y: tagY1 },
+    { x: tagX2, y: tagY2 },
+    { x: tagX3, y: tagY3 },
+    { x: tagX4, y: tagY4 },
+  ];
+
   const handleMouseMove = useCallback((e: React.MouseEvent) => {
     const { clientX, clientY } = e;
     const { innerWidth, innerHeight } = window;
@@ -177,7 +197,7 @@ export default function HeroSection() {
   function initHeroAnimations() {
     gsap.registerPlugin(ScrollTrigger);
 
-    let mm = gsap.matchMedia();
+    const mm = gsap.matchMedia();
 
     mm.add("(min-width: 768px)", () => {
       // Desktop animations
@@ -410,38 +430,35 @@ export default function HeroSection() {
             zIndex: 2,
           }}
         >
-          {TECH_TAGS.map((tag, i) => {
-            const isLeft = i % 2 === 0;
-            return (
-              <motion.div
-                key={tag.label}
-                ref={(el) => { tagRefs.current[i] = el; }}
-                style={{
-                  position: "absolute",
-                  top:    tag.top,
-                  bottom: tag.bottom,
-                  left:   tag.left,
-                  right:  tag.right,
-                  background: "white",
-                  border: "1px solid #E0DED6",
-                  borderRadius: 999,
-                  padding: "6px 14px",
-                  fontFamily: "var(--font-body), Inter, sans-serif",
-                  fontSize: 12,
-                  color: "#6B6A65",
-                  boxShadow: "0 2px 8px rgba(0,0,0,0.06)",
-                  willChange: "transform, opacity",
-                  opacity: 0,
-                  whiteSpace: "nowrap",
-                  x: useTransform(smoothMouseX, [-1, 1], isLeft ? [-20, 20] : [20, -20]),
-                  y: useTransform(smoothMouseY, [-1, 1], isLeft ? [-20, 20] : [20, -20]),
-                }}
-                className="hero-tech-tag"
-              >
-                {tag.label}
-              </motion.div>
-            );
-          })}
+          {TECH_TAGS.map((tag, i) => (
+            <motion.div
+              key={tag.label}
+              ref={(el) => { tagRefs.current[i] = el; }}
+              style={{
+                position: "absolute",
+                top:    tag.top,
+                bottom: tag.bottom,
+                left:   tag.left,
+                right:  tag.right,
+                background: "white",
+                border: "1px solid #E0DED6",
+                borderRadius: 999,
+                padding: "6px 14px",
+                fontFamily: "var(--font-body), Inter, sans-serif",
+                fontSize: 12,
+                color: "#6B6A65",
+                boxShadow: "0 2px 8px rgba(0,0,0,0.06)",
+                willChange: "transform, opacity",
+                opacity: 0,
+                whiteSpace: "nowrap",
+                x: tagTransforms[i].x,
+                y: tagTransforms[i].y,
+              }}
+              className="hero-tech-tag"
+            >
+              {tag.label}
+            </motion.div>
+          ))}
         </div>
 
         {/* ── Main Content ── */}

@@ -126,7 +126,7 @@ export default function ServicesSection() {
 
     if (prefersReduced) return;
 
-    let mm = gsap.matchMedia();
+    const mm = gsap.matchMedia();
 
     mm.add("(min-width: 768px)", () => {
       /* ── Section header slide-in ── */

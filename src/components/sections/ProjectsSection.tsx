@@ -152,9 +152,7 @@ export default function ProjectsSection() {
     // ── Setup GSAP ScrollTrigger for vertical entry reveals ──
     gsap.registerPlugin(ScrollTrigger);
 
-    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-    let mm = gsap.matchMedia();
+    const mm = gsap.matchMedia();
 
     mm.add("(min-width: 768px)", () => {
       if (headerLeftRef.current) {
