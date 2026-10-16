@@ -4,7 +4,6 @@ import React, { useEffect, useRef } from "react";
 import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { img } from "framer-motion/client";
 
 const TESTIMONIALS = [
   {
@@ -253,7 +252,7 @@ export default function TestimonialSection() {
                   </p>
                 </div>
                 <div style={{ display: "flex", alignItems: "center", gap: 12, marginTop: 24 }}>
-                  <img
+                  <Image
                     src={testimonial.avatar}
                     alt={testimonial.name}
                     width={48}
@@ -263,6 +262,7 @@ export default function TestimonialSection() {
                       background: "#F5F4EF",
                       objectFit: "cover",
                     }}
+                    unoptimized
                   />
                   <div>
                     <div
