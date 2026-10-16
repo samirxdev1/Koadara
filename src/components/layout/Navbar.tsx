@@ -2,30 +2,51 @@
 
 import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { ArrowRight, Menu, X } from "lucide-react";
 import { gsap } from "@/lib/gsap";
 import { useGSAP } from "@gsap/react";
 import { cn } from "@/lib/utils";
 import { AnimatePresence, motion } from "framer-motion";
 
+// Nav links: sections on homepage use hash anchors; /team is a real page
 const NAV_LINKS = [
-  { name: "Services", href: "/services" },
-  { name: "Work", href: "/work" },
-  { name: "Team", href: "/team" },
-  { name: "About", href: "/about" },
-  { name: "Contact", href: "/contact" },
+  { name: "Services", href: "/#services",  sectionId: "services" },
+  { name: "Work",     href: "/#work",      sectionId: "work" },
+  { name: "Team",     href: "/team",       sectionId: null },
+  { name: "About",    href: "/#about",     sectionId: "about" },
+  { name: "Contact",  href: "/#contact",   sectionId: "contact" },
 ];
+
+// Smooth-scroll to a section by ID, accounting for fixed navbar height
+function scrollToSection(sectionId: string) {
+  const el = document.getElementById(sectionId);
+  if (!el) return;
+  const navOffset = 80; // approx navbar height + gap
+  const top = el.getBoundingClientRect().top + window.scrollY - navOffset;
+  window.scrollTo({ top, behavior: "smooth" });
+}
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const pathname = usePathname();
+  const router = useRouter();
   const navContainerRef = useRef<HTMLDivElement>(null);
 
   // Close menu on route change
   useEffect(() => {
     setMenuOpen(false);
+  }, [pathname]);
+
+  // Handle hash in URL after navigation to homepage (e.g. from /team → /#services)
+  useEffect(() => {
+    if (pathname === "/" && window.location.hash) {
+      const id = window.location.hash.replace("#", "");
+      // Small delay to let page render before scrolling
+      const timer = setTimeout(() => scrollToSection(id), 300);
+      return () => clearTimeout(timer);
+    }
   }, [pathname]);
 
   // Lock body scroll when menu is open
@@ -123,34 +144,65 @@ export default function Navbar() {
           {/* 4. Nav Links (Desktop) */}
           <div className="hidden md:flex items-center gap-4 lg:gap-[24px]">
             {NAV_LINKS.map((link) => {
-              const isActive = pathname === link.href;
+              // Active: exact match for real pages, or section-based for homepage anchors
+              const isActive = link.sectionId
+                ? pathname === "/"
+                : pathname === link.href;
               return (
                 <div key={link.name} className="nav-item">
-                  <Link
-                    href={link.href}
-                    className={cn(
-                      "relative font-body text-[13px] transition-colors duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group px-2 py-1 whitespace-nowrap",
-                      isActive ? "text-white font-semibold" : "text-white/60 font-medium hover:text-white"
-                    )}
-                  >
-                    {link.name}
-                    
-                    {/* Active Dot indicator */}
-                    {isActive && (
-                      <span className="absolute -bottom-[6px] left-1/2 -translate-x-1/2 w-1.5 h-1.5 bg-white rounded-full" />
-                    )}
-
-                    {/* Hover underline */}
-                    <span className="absolute -bottom-1 left-0 w-full h-[2px] bg-white scale-x-0 origin-left transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-x-100" />
-                  </Link>
+                  {link.sectionId ? (
+                    // Same-page section: use button for smooth scroll, Link for cross-page
+                    <button
+                      onClick={() => {
+                        if (pathname === "/") {
+                          scrollToSection(link.sectionId!);
+                        } else {
+                          router.push(link.href);
+                        }
+                      }}
+                      className={cn(
+                        "relative font-body text-[13px] transition-colors duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group px-2 py-1 whitespace-nowrap bg-transparent border-none cursor-pointer",
+                        isActive ? "text-white font-semibold" : "text-white/60 font-medium hover:text-white"
+                      )}
+                    >
+                      {link.name}
+                      {/* Hover underline */}
+                      <span className="absolute -bottom-1 left-0 w-full h-[2px] bg-white scale-x-0 origin-left transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-x-100" />
+                    </button>
+                  ) : (
+                    <Link
+                      href={link.href}
+                      className={cn(
+                        "relative font-body text-[13px] transition-colors duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group px-2 py-1 whitespace-nowrap",
+                        isActive ? "text-white font-semibold" : "text-white/60 font-medium hover:text-white"
+                      )}
+                    >
+                      {link.name}
+                      {/* Active Dot indicator */}
+                      {isActive && (
+                        <span className="absolute -bottom-[6px] left-1/2 -translate-x-1/2 w-1.5 h-1.5 bg-white rounded-full" />
+                      )}
+                      {/* Hover underline */}
+                      <span className="absolute -bottom-1 left-0 w-full h-[2px] bg-white scale-x-0 origin-left transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-x-100" />
+                    </Link>
+                  )}
                 </div>
               );
             })}
           </div>
 
-          {/* 5. CTA Button (Desktop) */}
+          {/* 5. CTA Button (Desktop) — scrolls to #contact */}
           <div className="nav-item hidden md:flex items-center shrink-0">
-            <button className="flex items-center justify-center gap-1.5 bg-white text-[#15171c] rounded-full px-[18px] py-[9px] font-heading text-[13px] font-semibold transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:bg-[#F5F4EF] group whitespace-nowrap">
+            <button
+              onClick={() => {
+                if (pathname === "/") {
+                  scrollToSection("contact");
+                } else {
+                  router.push("/#contact");
+                }
+              }}
+              className="flex items-center justify-center gap-1.5 bg-white text-[#15171c] rounded-full px-[18px] py-[9px] font-heading text-[13px] font-semibold transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:bg-[#F5F4EF] group whitespace-nowrap"
+            >
               Let&apos;s Build
               <ArrowRight className="w-[14px] h-[14px] transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-1" />
             </button>
@@ -231,21 +283,50 @@ export default function Navbar() {
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: 0.1 + i * 0.07, duration: 0.4, ease: "easeOut" }}
                 >
-                  <Link
-                    href={link.href}
-                    onClick={() => setMenuOpen(false)}
-                    style={{
-                      fontFamily: "var(--font-heading), 'Space Grotesk', sans-serif",
-                      fontWeight: 800,
-                      fontSize: "clamp(30px, 9vw, 48px)",
-                      color: pathname === link.href ? "white" : "rgba(255,255,255,0.45)",
-                      textDecoration: "none",
-                      display: "block",
-                      letterSpacing: "-0.02em",
-                    }}
-                  >
-                    {link.name}
-                  </Link>
+                  {link.sectionId ? (
+                    <button
+                      onClick={() => {
+                        setMenuOpen(false);
+                        if (pathname === "/") {
+                          setTimeout(() => scrollToSection(link.sectionId!), 350);
+                        } else {
+                          router.push(link.href);
+                        }
+                      }}
+                      style={{
+                        fontFamily: "var(--font-heading), 'Space Grotesk', sans-serif",
+                        fontWeight: 800,
+                        fontSize: "clamp(30px, 9vw, 48px)",
+                        color: "rgba(255,255,255,0.45)",
+                        textDecoration: "none",
+                        display: "block",
+                        letterSpacing: "-0.02em",
+                        background: "none",
+                        border: "none",
+                        cursor: "pointer",
+                        padding: 0,
+                        textAlign: "left",
+                      }}
+                    >
+                      {link.name}
+                    </button>
+                  ) : (
+                    <Link
+                      href={link.href}
+                      onClick={() => setMenuOpen(false)}
+                      style={{
+                        fontFamily: "var(--font-heading), 'Space Grotesk', sans-serif",
+                        fontWeight: 800,
+                        fontSize: "clamp(30px, 9vw, 48px)",
+                        color: pathname === link.href ? "white" : "rgba(255,255,255,0.45)",
+                        textDecoration: "none",
+                        display: "block",
+                        letterSpacing: "-0.02em",
+                      }}
+                    >
+                      {link.name}
+                    </Link>
+                  )}
                 </motion.div>
               ))}
             </div>

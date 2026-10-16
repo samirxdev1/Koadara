@@ -595,6 +595,13 @@ export default function HeroSection() {
             <button
               ref={btn1Ref}
               className="hero-btn-primary hero-cta-btn"
+              onClick={() => {
+                const el = document.getElementById("contact");
+                if (el) {
+                  const top = el.getBoundingClientRect().top + window.scrollY - 80;
+                  window.scrollTo({ top, behavior: "smooth" });
+                }
+              }}
               style={{
                 display: "inline-flex",
                 alignItems: "center",
@@ -622,6 +629,13 @@ export default function HeroSection() {
             <button
               ref={btn2Ref}
               className="hero-btn-secondary hero-cta-btn"
+              onClick={() => {
+                const el = document.getElementById("work");
+                if (el) {
+                  const top = el.getBoundingClientRect().top + window.scrollY - 80;
+                  window.scrollTo({ top, behavior: "smooth" });
+                }
+              }}
               style={{
                 display: "inline-flex",
                 alignItems: "center",
