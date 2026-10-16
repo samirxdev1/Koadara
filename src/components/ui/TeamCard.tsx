@@ -2,520 +2,256 @@
 
 import React, { useRef, useState } from "react";
 import Image from "next/image";
-import gsap from "gsap";
+import { motion } from "framer-motion";
+import type { TeamMember } from "@/constants/team";
 
-export interface TeamMember {
-  id: number;
-  name: string;
-  role: string;
-  bio: string;
-  image: string;
-  initials: string;
-  avatarBg: string;
-  avatarColor: string;
-  badge: string;
-  badgeBg: string;
-  badgeColor: string;
-  skills: string[];
-  social: {
-    github: string;
-    instagram: string;
-    linkedin: string;
-    twitter: string;
-  };
-  location: string;
-  available: boolean;
-}
-
-interface TeamCardProps {
-  member: TeamMember;
-}
-
-interface SocialButtonProps {
-  href: string;
-  hoverBg: string;
-  hoverBorder: string;
-  children: React.ReactNode;
-}
-
-/* ── Inline SVG Icons — no lucide dependency ── */
-
-function IconGithub() {
-  return (
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
-      <path d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.166 6.839 9.489.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.603-3.369-1.34-3.369-1.34-.454-1.156-1.11-1.462-1.11-1.462-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.831.092-.646.35-1.086.636-1.336-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.203 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.579.688.481C19.137 20.162 22 16.418 22 12c0-5.523-4.477-10-10-10z" />
-    </svg>
-  );
-}
-
-function IconInstagram() {
-  return (
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
-      <circle cx="12" cy="12" r="4" />
-      <circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" stroke="none" />
-    </svg>
-  );
-}
+// ─── Inline SVG Icons ───────────────────────────────────────────────────────
 
 function IconLinkedin() {
   return (
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
       <path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z" />
       <circle cx="4" cy="4" r="2" />
     </svg>
   );
 }
 
-function IconTwitterX() {
+function IconGithub() {
   return (
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
-      <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.73-8.835L1.254 2.25H8.08l4.253 5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.166 6.839 9.489.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.603-3.369-1.34-3.369-1.34-.454-1.156-1.11-1.462-1.11-1.462-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.831.092-.646.35-1.086.636-1.336-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.203 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.579.688.481C19.137 20.162 22 16.418 22 12c0-5.523-4.477-10-10-10z" />
     </svg>
   );
 }
 
-function IconMapPin() {
+function IconEmail() {
   return (
-    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z" />
-      <circle cx="12" cy="10" r="3" />
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <rect x="2" y="4" width="20" height="16" rx="2" />
+      <path d="M2 7l10 7 10-7" />
     </svg>
   );
 }
 
-function IconArrowUpRight() {
-  return (
-    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-      <line x1="7" y1="17" x2="17" y2="7" />
-      <polyline points="7 7 17 7 17 17" />
-    </svg>
-  );
+// ─── Initials helpers ────────────────────────────────────────────────────────
+
+function getInitials(name: string): string {
+  return name
+    .split(" ")
+    .slice(0, 2)
+    .map((w) => w[0])
+    .join("")
+    .toUpperCase();
 }
 
-/* ── Social Button ── */
+// ─── SocialLink ──────────────────────────────────────────────────────────────
 
-function SocialButton({ href, hoverBg, hoverBorder, children }: SocialButtonProps) {
-  const btnRef = useRef<HTMLAnchorElement>(null);
-  const iconRef = useRef<HTMLSpanElement>(null);
-
-  const handleEnter = () => {
-    if (btnRef.current) {
-      btnRef.current.style.background = hoverBg;
-      btnRef.current.style.borderColor = hoverBorder;
-      const svg = btnRef.current.querySelector("svg");
-      if (svg) svg.style.color = "#FFFFFF";
-    }
-    if (iconRef.current) {
-      gsap.to(iconRef.current, { scale: 1.2, duration: 0.15, ease: "power2.out" });
-    }
-  };
-
-  const handleLeave = () => {
-    if (btnRef.current) {
-      btnRef.current.style.background = "#F5F4EF";
-      btnRef.current.style.borderColor = "#E0DED6";
-      const svg = btnRef.current.querySelector("svg");
-      if (svg) svg.style.color = "#6B6A65";
-    }
-    if (iconRef.current) {
-      gsap.to(iconRef.current, { scale: 1, duration: 0.2, ease: "elastic.out(1, 0.5)" });
-    }
-  };
-
+function SocialLink({
+  href,
+  label,
+  children,
+}: {
+  href: string;
+  label: string;
+  children: React.ReactNode;
+}) {
+  const [hovered, setHovered] = useState(false);
   return (
     <a
-      ref={btnRef}
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      onMouseEnter={handleEnter}
-      onMouseLeave={handleLeave}
+      aria-label={label}
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
       style={{
         width: 32,
         height: 32,
-        background: "#F5F4EF",
-        border: "1px solid #E0DED6",
         borderRadius: 8,
+        border: `1px solid ${hovered ? "#5B3FE4" : "#E4E2DA"}`,
+        background: hovered ? "#ECE8FD" : "transparent",
+        color: hovered ? "#5B3FE4" : "#6B6880",
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
-        transition: "background 0.2s ease, border-color 0.2s ease",
+        transition: "all 0.2s ease-out",
         textDecoration: "none",
+        outline: "none",
         flexShrink: 0,
-        color: "#6B6A65",
       }}
     >
-      <span
-        ref={iconRef}
-        style={{ display: "flex", alignItems: "center", justifyContent: "center" }}
-      >
-        {children}
-      </span>
+      {children}
     </a>
   );
 }
 
-/* ── Main TeamCard ── */
+// ─── TeamCard ────────────────────────────────────────────────────────────────
 
-export default function TeamCard({ member }: TeamCardProps) {
-  const cardRef = useRef<HTMLDivElement>(null);
-  const imageRef = useRef<HTMLDivElement>(null);
-  const overlayRef = useRef<HTMLDivElement>(null);
-  const [isHovered, setIsHovered] = useState(false);
+export interface TeamCardProps {
+  member: TeamMember;
+  index: number;
+}
 
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (!cardRef.current) return;
-    const rect = cardRef.current.getBoundingClientRect();
-    const centerX = rect.left + rect.width / 2;
-    const centerY = rect.top + rect.height / 2;
-    const rawX = (e.clientX - centerX) / 20;
-    const rawY = (e.clientY - centerY) / 20;
-    const moveX = Math.max(-8, Math.min(8, rawX));
-    const moveY = Math.max(-8, Math.min(8, rawY));
-    gsap.to(cardRef.current, { x: moveX, y: moveY - 6, duration: 0.4, ease: "power2.out" });
-  };
+export default function TeamCard({ member, index }: TeamCardProps) {
+  const photoRef = useRef<HTMLDivElement>(null);
+  const [hovered, setHovered] = useState(false);
+
+  const initials = getInitials(member.name);
+  const hasLinks =
+    member.links &&
+    (member.links.linkedin || member.links.github || member.links.email);
 
   const handleMouseEnter = () => {
-    setIsHovered(true);
-    if (imageRef.current)
-      gsap.to(imageRef.current, { scale: 1.04, duration: 0.4, ease: "power2.out" });
-    if (overlayRef.current)
-      gsap.to(overlayRef.current, { opacity: 1, duration: 0.3, ease: "power2.out" });
+    setHovered(true);
+    if (photoRef.current) {
+      photoRef.current.style.transform = "scale(1.03)";
+    }
   };
 
   const handleMouseLeave = () => {
-    setIsHovered(false);
-    if (cardRef.current)
-      gsap.to(cardRef.current, { x: 0, y: 0, duration: 0.5, ease: "elastic.out(1, 0.5)" });
-    if (imageRef.current)
-      gsap.to(imageRef.current, { scale: 1, duration: 0.4, ease: "power2.out" });
-    if (overlayRef.current)
-      gsap.to(overlayRef.current, { opacity: 0, duration: 0.3, ease: "power2.out" });
+    setHovered(false);
+    if (photoRef.current) {
+      photoRef.current.style.transform = "scale(1)";
+    }
   };
 
-  const visibleSkills = member.skills.slice(0, 3);
-  const extraSkills = member.skills.length - 3;
-  const overlayGradient = `linear-gradient(to top, ${member.avatarBg}, transparent)`;
-
   return (
-    <div
-      ref={cardRef}
-      className="team-card"
-      onMouseMove={handleMouseMove}
-      onMouseEnter={handleMouseEnter}
-      onMouseLeave={handleMouseLeave}
-      style={{
-        background: "#FFFFFF",
-        border: "1px solid #E0DED6",
-        borderRadius: 24,
-        overflow: "hidden",
-        position: "relative",
-        cursor: "pointer",
-        boxShadow: isHovered
-          ? "0 24px 64px rgba(0,0,0,0.08)"
-          : "0 2px 8px rgba(0,0,0,0.04)",
-        transition: "box-shadow 0.3s ease, border-color 0.3s ease",
-      }}
+    <motion.li
+      initial={{ opacity: 0, y: 24 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-60px" }}
+      transition={{ duration: 0.5, delay: index * 0.1, ease: "easeOut" }}
+      style={{ listStyle: "none" }}
     >
-      {/* ── TOP: Image / Avatar ── */}
       <div
+        role="article"
+        onMouseEnter={handleMouseEnter}
+        onMouseLeave={handleMouseLeave}
         style={{
-          height: 220,
-          position: "relative",
-          overflow: "hidden",
-          background: member.avatarBg,
+          display: "flex",
+          flexDirection: "column",
+          outline: "none",
         }}
       >
-        {/* Radial light */}
+        {/* ── Photo area ─────────────────────────────────────────────── */}
         <div
           style={{
-            position: "absolute",
-            inset: 0,
-            backgroundImage:
-              "radial-gradient(circle at 30% 50%, rgba(255,255,255,0.5) 0%, transparent 60%)",
-            zIndex: 1,
-            pointerEvents: "none",
+            position: "relative",
+            aspectRatio: "4 / 5",
+            borderRadius: 24,
+            overflow: "hidden",
+            border: `1px solid ${hovered ? "#5B3FE4" : "#E4E2DA"}`,
+            transition: "border-color 0.25s ease-out",
+            background: "#ECE8FD",
           }}
-        />
-
-        {/* Photo OR initials avatar */}
-        {member.image ? (
+        >
+          {/* Inner zoom wrapper */}
           <div
-            ref={imageRef}
-            style={{ position: "absolute", inset: 0, transformOrigin: "center" }}
-          >
-            <Image src={member.image} alt={member.name} fill style={{ objectFit: "cover" }} />
-          </div>
-        ) : (
-          <div
+            ref={photoRef}
             style={{
               position: "absolute",
               inset: 0,
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              zIndex: 2,
+              transformOrigin: "center",
+              transition: "transform 0.28s ease-out",
             }}
           >
+            {member.image ? (
+              <Image
+                src={member.image}
+                alt={`Portrait of ${member.name}`}
+                fill
+                style={{ objectFit: "cover" }}
+                sizes="(max-width:640px) 100vw, (max-width:1024px) 50vw, 33vw"
+              />
+            ) : (
+              /* Placeholder with initials */
+              <div
+                style={{
+                  width: "100%",
+                  height: "100%",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  background: "#ECE8FD",
+                }}
+                aria-label={`${member.name} avatar placeholder`}
+              >
+                <span
+                  style={{
+                    fontFamily: "var(--font-heading),'Space Grotesk',sans-serif",
+                    fontWeight: 700,
+                    fontSize: "clamp(40px, 8vw, 64px)",
+                    color: "#5B3FE4",
+                    letterSpacing: "-0.02em",
+                    userSelect: "none",
+                  }}
+                >
+                  {initials}
+                </span>
+              </div>
+            )}
+          </div>
+        </div>
+
+        {/* ── Info below photo ───────────────────────────────────────── */}
+        <div style={{ marginTop: 16, paddingLeft: 4 }}>
+          {/* Name */}
+          <div
+            style={{
+              fontFamily: "var(--font-heading),'Space Grotesk',sans-serif",
+              fontWeight: 600,
+              fontSize: 19,
+              color: hovered ? "#5B3FE4" : "#16141F",
+              transition: "color 0.25s ease-out",
+              letterSpacing: "-0.01em",
+              lineHeight: 1.25,
+            }}
+          >
+            {member.name}
+          </div>
+
+          {/* Role */}
+          <div
+            style={{
+              fontFamily: "var(--font-body),Inter,sans-serif",
+              fontSize: 14,
+              color: "#6B6880",
+              marginTop: 4,
+              lineHeight: 1.4,
+            }}
+          >
+            {member.role}
+          </div>
+
+          {/* Social links — only if member has them */}
+          {hasLinks && (
             <div
               style={{
-                width: 80,
-                height: 80,
-                borderRadius: "50%",
-                background: member.avatarBg,
-                border: "2px solid rgba(255,255,255,0.8)",
                 display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                fontFamily: "var(--font-heading),'Space Grotesk',sans-serif",
-                fontSize: 28,
-                fontWeight: 800,
-                color: member.avatarColor,
-                boxShadow: "0 4px 20px rgba(0,0,0,0.08)",
+                gap: 8,
+                marginTop: 14,
+                flexWrap: "wrap",
               }}
             >
-              {member.initials}
+              {member.links?.linkedin && (
+                <SocialLink href={member.links.linkedin} label={`${member.name} on LinkedIn`}>
+                  <IconLinkedin />
+                </SocialLink>
+              )}
+              {member.links?.github && (
+                <SocialLink href={member.links.github} label={`${member.name} on GitHub`}>
+                  <IconGithub />
+                </SocialLink>
+              )}
+              {member.links?.email && (
+                <SocialLink href={`mailto:${member.links.email}`} label={`Email ${member.name}`}>
+                  <IconEmail />
+                </SocialLink>
+              )}
             </div>
-          </div>
-        )}
-
-        {/* Role badge — top right */}
-        <div
-          style={{
-            position: "absolute",
-            top: 14,
-            right: 14,
-            background: "rgba(255,255,255,0.9)",
-            backdropFilter: "blur(8px)",
-            border: "1px solid rgba(255,255,255,0.6)",
-            borderRadius: 999,
-            padding: "5px 12px",
-            fontFamily: "var(--font-body),Inter,sans-serif",
-            fontSize: 11,
-            fontWeight: 600,
-            color: member.badgeColor,
-            zIndex: 3,
-          }}
-        >
-          {member.badge}
-        </div>
-
-        {/* Availability — bottom left */}
-        <div
-          style={{
-            position: "absolute",
-            bottom: 14,
-            left: 14,
-            display: "inline-flex",
-            alignItems: "center",
-            gap: 6,
-            background: "rgba(255,255,255,0.9)",
-            backdropFilter: "blur(8px)",
-            borderRadius: 999,
-            padding: "4px 10px",
-            zIndex: 3,
-          }}
-        >
-          <span
-            style={{
-              width: 6,
-              height: 6,
-              borderRadius: "50%",
-              background: member.available ? "#22c55e" : "#A8A8A0",
-              display: "inline-block",
-              animation: member.available ? "teamPulse 1.8s ease-in-out infinite" : "none",
-              flexShrink: 0,
-            }}
-          />
-          <span
-            style={{
-              fontFamily: "var(--font-body),Inter,sans-serif",
-              fontSize: 11,
-              fontWeight: 500,
-              color: member.available ? "#16A34A" : "#A8A8A0",
-            }}
-          >
-            {member.available ? "Available" : "Occupied"}
-          </span>
-        </div>
-
-        {/* Hover gradient overlay */}
-        <div
-          ref={overlayRef}
-          style={{
-            position: "absolute",
-            bottom: 0,
-            left: 0,
-            width: "100%",
-            height: 60,
-            background: overlayGradient,
-            opacity: 0,
-            pointerEvents: "none",
-            zIndex: 2,
-          }}
-        />
-      </div>
-
-      {/* ── BODY ── */}
-      <div style={{ padding: 24 }}>
-
-        {/* Name */}
-        <h3
-          style={{
-            fontFamily: "var(--font-heading),'Space Grotesk',sans-serif",
-            fontSize: 20,
-            fontWeight: 700,
-            color: "#0d0f12",
-            margin: 0,
-            letterSpacing: "-0.01em",
-          }}
-        >
-          {member.name}
-        </h3>
-
-        {/* Role */}
-        <p
-          style={{
-            fontFamily: "var(--font-body),Inter,sans-serif",
-            fontSize: 13,
-            fontWeight: 500,
-            color: "#6B6A65",
-            marginTop: 4,
-            marginBottom: 0,
-          }}
-        >
-          {member.role}
-        </p>
-
-        {/* Location */}
-        <div
-          style={{ display: "flex", alignItems: "center", gap: 4, marginTop: 6, color: "#A8A8A0" }}
-        >
-          <IconMapPin />
-          <span
-            style={{
-              fontFamily: "var(--font-body),Inter,sans-serif",
-              fontSize: 12,
-              color: "#A8A8A0",
-            }}
-          >
-            {member.location}
-          </span>
-        </div>
-
-        {/* Divider */}
-        <div style={{ margin: "16px 0", height: 1, background: "#F5F4EF" }} />
-
-        {/* Bio */}
-        <p
-          style={{
-            fontFamily: "var(--font-body),Inter,sans-serif",
-            fontSize: 13,
-            color: "#6B6A65",
-            lineHeight: 1.65,
-            margin: 0,
-            display: "-webkit-box",
-            WebkitLineClamp: 3,
-            WebkitBoxOrient: "vertical",
-            overflow: "hidden",
-          }}
-        >
-          {member.bio}
-        </p>
-
-        {/* Skills */}
-        <div style={{ marginTop: 16, display: "flex", flexWrap: "wrap", gap: 6 }}>
-          {visibleSkills.map((skill) => (
-            <span
-              key={skill}
-              style={{
-                background: "#F5F4EF",
-                border: "1px solid #E0DED6",
-                borderRadius: 999,
-                padding: "4px 10px",
-                fontFamily: "var(--font-body),Inter,sans-serif",
-                fontSize: 11,
-                fontWeight: 500,
-                color: "#6B6A65",
-              }}
-            >
-              {skill}
-            </span>
-          ))}
-          {extraSkills > 0 && (
-            <span
-              style={{
-                background: "#F5F4EF",
-                border: "1px solid #E0DED6",
-                borderRadius: 999,
-                padding: "4px 10px",
-                fontFamily: "var(--font-body),Inter,sans-serif",
-                fontSize: 11,
-                fontWeight: 500,
-                color: "#A8A8A0",
-              }}
-            >
-              +{extraSkills} more
-            </span>
           )}
         </div>
-
-        {/* ── Social + View Profile ── */}
-        <div
-          style={{
-            marginTop: 20,
-            paddingTop: 16,
-            borderTop: "1px solid #F5F4EF",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "space-between",
-          }}
-        >
-          <div style={{ display: "flex", gap: 8 }}>
-            {member.social.github && (
-              <SocialButton href={member.social.github} hoverBg="#0d0f12" hoverBorder="#0d0f12">
-                <IconGithub />
-              </SocialButton>
-            )}
-            {member.social.instagram && (
-              <SocialButton href={member.social.instagram} hoverBg="#E1306C" hoverBorder="#E1306C">
-                <IconInstagram />
-              </SocialButton>
-            )}
-            {member.social.linkedin && (
-              <SocialButton href={member.social.linkedin} hoverBg="#0A66C2" hoverBorder="#0A66C2">
-                <IconLinkedin />
-              </SocialButton>
-            )}
-            {member.social.twitter && (
-              <SocialButton href={member.social.twitter} hoverBg="#000000" hoverBorder="#000000">
-                <IconTwitterX />
-              </SocialButton>
-            )}
-          </div>
-
-          <a
-            href="#"
-            onMouseEnter={(e) => { e.currentTarget.style.color = "#0d0f12"; }}
-            onMouseLeave={(e) => { e.currentTarget.style.color = "#A8A8A0"; }}
-            style={{
-              fontFamily: "var(--font-body),Inter,sans-serif",
-              fontSize: 12,
-              fontWeight: 500,
-              color: "#A8A8A0",
-              display: "flex",
-              alignItems: "center",
-              gap: 4,
-              textDecoration: "none",
-              transition: "color 0.2s ease",
-            }}
-          >
-            View Profile
-            <IconArrowUpRight />
-          </a>
-        </div>
       </div>
-    </div>
+    </motion.li>
   );
 }
