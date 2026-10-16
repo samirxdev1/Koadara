@@ -113,7 +113,7 @@ export default function Footer() {
                 </a>
               </Magnetic>
               <Magnetic intensity={0.1}>
-                <a href="https://github.com/Samir720" className="footer-link w-fit group">
+                <a href="https://github.com/samirxdev1" className="footer-link w-fit group">
                   <span className="relative overflow-hidden inline-flex">
                     <span className="transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-full">GitHub</span>
                     <span className="absolute top-full left-0 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-full text-white">GitHub</span>
