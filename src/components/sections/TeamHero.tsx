@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import React, { useEffect, useRef, useState } from "react";
 import { gsap } from "@/lib/gsap";
@@ -202,14 +202,9 @@ export default function TeamHero() {
         <style>{`
           .team-members-grid {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
+            grid-template-columns: repeat(4, 1fr);
             column-gap: 32px;
             row-gap: 56px;
-          }
-          @media (min-width: 1200px) {
-            .team-members-grid--many {
-              grid-template-columns: repeat(4, 1fr);
-            }
           }
           @media (max-width: 1023px) {
             .team-members-grid {
@@ -227,7 +222,7 @@ export default function TeamHero() {
         `}</style>
 
         <ul
-          className={`team-members-grid${TEAM_MEMBERS.length > 6 ? " team-members-grid--many" : ""}`}
+          className="team-members-grid"
           style={{ padding: 0, margin: 0 }}
           aria-label="Team members"
         >

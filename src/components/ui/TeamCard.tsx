@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import React, { useRef, useState } from "react";
 import Image from "next/image";
@@ -24,11 +24,12 @@ function IconGithub() {
   );
 }
 
-function IconEmail() {
+function IconInstagram() {
   return (
     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <rect x="2" y="4" width="20" height="16" rx="2" />
-      <path d="M2 7l10 7 10-7" />
+      <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+      <circle cx="12" cy="12" r="4" />
+      <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
     </svg>
   );
 }
@@ -96,7 +97,7 @@ export default function TeamCard({ member, index }: TeamCardProps) {
   const initials = getInitials(member.name);
   const hasLinks =
     member.links &&
-    (member.links.linkedin || member.links.github || member.links.email);
+    (member.links.linkedin || member.links.github || member.links.instagram);
 
   const handleMouseEnter = () => {
     setHovered(true);
@@ -147,10 +148,10 @@ export default function TeamCard({ member, index }: TeamCardProps) {
             {member.image ? (
               <Image
                 src={member.image}
-                alt={`Portrait of ${member.name}`}
+                alt={`${member.name}, ${member.role} at Kodeara`}
                 fill
-                style={{ objectFit: "cover" }}
-                sizes="(max-width:640px) 100vw, (max-width:1024px) 50vw, 33vw"
+                style={{ objectFit: "cover", objectPosition: "center 20%" }}
+                sizes="(max-width:640px) 100vw, (max-width:1024px) 50vw, 25vw"
               />
             ) : (
               /* Initials placeholder */
@@ -231,9 +232,9 @@ export default function TeamCard({ member, index }: TeamCardProps) {
                   <IconGithub />
                 </SocialLink>
               )}
-              {member.links?.email && (
-                <SocialLink href={`mailto:${member.links.email}`} label={`Email ${member.name}`}>
-                  <IconEmail />
+              {member.links?.instagram && (
+                <SocialLink href={member.links.instagram} label={`${member.name} on Instagram`}>
+                  <IconInstagram />
                 </SocialLink>
               )}
             </div>

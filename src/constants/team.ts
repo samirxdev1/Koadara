@@ -1,13 +1,17 @@
-﻿export type TeamMember = {
+/**
+ * Team data — single source of truth.
+ * Add new members here; the UI picks them up automatically.
+ */
+export type TeamMember = {
   id: string;
   name: string;
   role: string;
+  /** Relative path to the portrait in /public, e.g. "/team/team-kundan.jpg" */
   image?: string;
-  bio?: string;
   links?: {
     linkedin?: string;
     github?: string;
-    email?: string;
+    instagram?: string;
   };
 };
 
@@ -16,35 +20,36 @@ export const TEAM_MEMBERS: TeamMember[] = [
     id: "samir-mansuri",
     name: "Samir Mansuri",
     role: "CEO & Founder",
-    image: "",
-    bio: "BCA student turned agency founder. Building web products since 9th standard. Obsessed with clean code, fast websites, and solving real problems for real people.",
+    // No photo yet — TeamCard renders the "SM" initials placeholder
     links: {
-      github: "https://github.com/Samir720",
-      linkedin: "",
-      email: "hello@kodeara.in",
+      linkedin: "https://www.linkedin.com/in/samirxdev/",
+      github: "https://github.com/samirxdev1/",
+      instagram: "https://www.instagram.com/samirxdev/",
     },
   },
   {
-    id: "co-founder-cto",
-    name: "Team Member",
-    role: "Co-founder & CTO",
-    image: "",
-    bio: "The architect behind Kodeara's technical stack. Passionate about scalable systems, developer experience, and building with intention.",
+    id: "kundan-sharma",
+    name: "Kundan Sharma",
+    role: "Co-Founder",
+    image: "/team/team-kundan.jpg",
     links: {
-      github: "",
-      linkedin: "",
-      email: "",
+      github: "https://github.com/knd1204-sk",
     },
   },
   {
-    id: "manager",
-    name: "Team Member",
+    id: "mohammed-merchant",
+    name: "Mohammed Merchant",
+    role: "CMO & Co-Founder",
+    // No photo yet — TeamCard renders the "MM" initials placeholder
+    links: {
+      github: "https://github.com/Mohammed-merchant",
+    },
+  },
+  {
+    id: "danish-rashidbhai",
+    name: "Danish Rashidbhai",
     role: "Manager",
-    image: "",
-    bio: "Keeps the team aligned and the clients happy. Bridges strategy and execution with calm clarity and a sharp eye for detail.",
-    links: {
-      linkedin: "",
-      email: "",
-    },
+    image: "/team/team-daanish.jpg",
+    // No social links — card will not render an icon row
   },
 ];
