@@ -33,6 +33,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     role: "Co-Founder",
     image: "/team/team-kundan.jpg",
     links: {
+      linkedin: "https://www.linkedin.com/in/kundan-sharma-b7b811377/",
       github: "https://github.com/knd1204-sk",
     },
   },
@@ -42,6 +43,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     role: "CMO & Co-Founder",
     // No photo yet — TeamCard renders the "MM" initials placeholder
     links: {
+      linkedin: "https://www.linkedin.com/in/mohammed-merchant-46585a37b/",
       github: "https://github.com/Mohammed-merchant",
     },
   },
