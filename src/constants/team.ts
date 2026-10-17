@@ -20,7 +20,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     id: "samir-mansuri",
     name: "Samir Mansuri",
     role: "CEO & Founder",
-    // No photo yet — TeamCard renders the "SM" initials placeholder
+    image: "/team/team-samir.jpg",
     links: {
       linkedin: "https://www.linkedin.com/in/samirxdev/",
       github: "https://github.com/samirxdev1/",
