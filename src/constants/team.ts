@@ -30,7 +30,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
   {
     id: "kundan-sharma",
     name: "Kundan Sharma",
-    role: "Co-Founder",
+    role: "Managing Director & Co-Founder",
     image: "/team/team-kundan.jpg",
     links: {
       linkedin: "https://www.linkedin.com/in/kundan-sharma-b7b811377/",
