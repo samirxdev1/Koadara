@@ -43,17 +43,17 @@ function getSupabaseClient() {
 
 const leadSchema = z.object({
   name: z
-    .string({ required_error: "Name is required" })
+    .string()
     .trim()
     .min(2, "Name must be at least 2 characters")
     .max(100, "Name must be at most 100 characters"),
   email: z
-    .string({ required_error: "Email is required" })
+    .string()
     .trim()
     .toLowerCase()
     .email("Email must be a valid format"),
   service_interest: z
-    .string({ required_error: "Service interest is required" })
+    .string()
     .trim()
     .min(2, "Service interest must be at least 2 characters")
     .max(200, "Service interest must be at most 200 characters"),
