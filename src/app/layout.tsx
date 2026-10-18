@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
 import { Inter, Space_Grotesk } from "next/font/google";
-import { Analytics } from "@vercel/analytics/next"
+import { Analytics } from "@vercel/analytics/next"; // Keep this import
 import "./globals.css";
 import Navbar from "@/components/layout/Navbar";
-
 
 const inter = Inter({ subsets: ["latin"], variable: '--font-body' });
 const spaceGrotesk = Space_Grotesk({ subsets: ["latin"], variable: '--font-heading' });
@@ -30,6 +29,8 @@ export default function RootLayout({
       <body className={`${inter.variable} ${spaceGrotesk.variable} font-body`}>
         <Navbar />
         {children}
+        {/* Add the Analytics component here */}
+        <Analytics /> 
       </body>
     </html>
   );
