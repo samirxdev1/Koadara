@@ -508,7 +508,7 @@ export default function HeroSection() {
                 letterSpacing: "0.04em",
               }}
             >
-              Available for Projects · 2025
+              Available for Projects · {new Date().getFullYear()}
             </span>
           </div>
 

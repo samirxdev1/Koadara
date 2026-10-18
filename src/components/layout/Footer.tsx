@@ -86,16 +86,43 @@ export default function Footer() {
             </div>
             <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
               <Magnetic intensity={0.1}>
-                <a href="#" className="footer-link w-fit group">
+                <a
+                  href="https://x.com/kodeara_in"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="footer-link w-fit group"
+                  aria-label="Kodeara on Twitter / X"
+                >
                   <span className="relative overflow-hidden inline-flex">
-                    <span className="transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-full">Twitter</span>
-                    <span className="absolute top-full left-0 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-full text-white">Twitter</span>
+                    <span className="transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-full">Twitter (X)</span>
+                    <span className="absolute top-full left-0 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-full text-white">Twitter (X)</span>
                   </span>
                   <ArrowUpRight size={12} className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" />
                 </a>
               </Magnetic>
               <Magnetic intensity={0.1}>
-                <a href="#" className="footer-link w-fit group">
+                <a
+                  href="https://github.com/kodeara"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="footer-link w-fit group"
+                  aria-label="Kodeara on GitHub"
+                >
+                  <span className="relative overflow-hidden inline-flex">
+                    <span className="transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-full">GitHub</span>
+                    <span className="absolute top-full left-0 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-full text-white">GitHub</span>
+                  </span>
+                  <ArrowUpRight size={12} className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" />
+                </a>
+              </Magnetic>
+              <Magnetic intensity={0.1}>
+                <a
+                  href="https://www.instagram.com/kodeara/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="footer-link w-fit group"
+                  aria-label="Kodeara on Instagram"
+                >
                   <span className="relative overflow-hidden inline-flex">
                     <span className="transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-full">Instagram</span>
                     <span className="absolute top-full left-0 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-full text-white">Instagram</span>
@@ -104,22 +131,17 @@ export default function Footer() {
                 </a>
               </Magnetic>
               <Magnetic intensity={0.1}>
-                <a href="#" className="footer-link w-fit group">
+                <div
+                  className="footer-link w-fit group cursor-default opacity-50 select-none inline-flex items-center gap-2"
+                  title="LinkedIn (Coming Soon)"
+                >
                   <span className="relative overflow-hidden inline-flex">
-                    <span className="transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-full">LinkedIn</span>
-                    <span className="absolute top-full left-0 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-full text-white">LinkedIn</span>
+                    <span>LinkedIn</span>
                   </span>
-                  <ArrowUpRight size={12} className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" />
-                </a>
-              </Magnetic>
-              <Magnetic intensity={0.1}>
-                <a href="https://github.com/samirxdev1" className="footer-link w-fit group">
-                  <span className="relative overflow-hidden inline-flex">
-                    <span className="transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-full">GitHub</span>
-                    <span className="absolute top-full left-0 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-full text-white">GitHub</span>
+                  <span className="text-[10px] tracking-wider uppercase px-1.5 py-0.5 rounded bg-white/10 text-white/60 font-medium">
+                    Coming Soon
                   </span>
-                  <ArrowUpRight size={12} className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" />
-                </a>
+                </div>
               </Magnetic>
             </div>
           </div>

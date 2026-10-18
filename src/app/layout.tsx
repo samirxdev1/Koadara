@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Inter, Space_Grotesk } from "next/font/google";
+import { Analytics } from "@vercel/analytics/react"
 import "./globals.css";
 import Navbar from "@/components/layout/Navbar";
 
@@ -10,6 +11,13 @@ const spaceGrotesk = Space_Grotesk({ subsets: ["latin"], variable: '--font-headi
 export const metadata: Metadata = {
   title: "Kodeara",
   description: "Tech company website for Kodeara",
+  icons: {
+    icon: [
+      { url: "/favicon.ico" },
+      { url: "/icon.png", type: "image/png" },
+    ],
+    apple: "/apple-icon.png",
+  },
 };
 
 export default function RootLayout({

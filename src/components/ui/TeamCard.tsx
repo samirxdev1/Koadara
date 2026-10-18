@@ -105,6 +105,7 @@ export default function TeamCard({ member, index }: TeamCardProps) {
   };
   const handleMouseLeave = () => {
     setHovered(false);
+    
     if (photoInnerRef.current) photoInnerRef.current.style.transform = "scale(1)";
   };
 

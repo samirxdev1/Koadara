@@ -7,10 +7,10 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 const TESTIMONIALS = [
   {
-    name: "Rahul Sharma",
-    title: "Founder, GrabPDF",
-    quote: "Kodeara completely transformed our digital product platform. The conversion rates doubled in the first month alone.",
-    avatar: "https://api.dicebear.com/7.x/notionists/svg?seed=Rahul",
+    name: "Zakwan Kadva",
+    title: "CEO, Grabpdf.in",
+    quote: "Kodeara built and scaled our digital product platform with flawless, smooth online transactions. The user experience is seamless and our sales have skyrocketed.",
+    avatar: "https://api.dicebear.com/7.x/notionists/svg?seed=Zakwan",
   },
   {
     name: "Sneha Patel",
