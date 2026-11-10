@@ -1,229 +1,136 @@
-"use client";
-
-import React, { useRef } from "react";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { motion, useScroll, useTransform } from "framer-motion";
-import Magnetic from "@/components/ui/Magnetic";
+import { LogoMark } from "@/components/ui/Logo";
+
+const COLUMNS = [
+  {
+    title: "Product",
+    links: [
+      { label: "AI Calling Agent", href: "/ai-calling-agent" },
+      { label: "Live demo", href: "/ai-calling-agent#demo" },
+      { label: "Pricing", href: "/ai-calling-agent#pricing" },
+      { label: "Capabilities", href: "/#capabilities" },
+    ],
+  },
+  {
+    title: "Studio",
+    links: [
+      { label: "Selected work", href: "/#work" },
+      { label: "How we work", href: "/#studio" },
+      { label: "Team", href: "/team" },
+      { label: "Contact", href: "/#contact" },
+    ],
+  },
+  {
+    title: "Elsewhere",
+    links: [
+      { label: "X / Twitter", href: "https://x.com/kodeara_in", external: true },
+      { label: "GitHub", href: "https://github.com/kodeara", external: true },
+      {
+        label: "Instagram",
+        href: "https://www.instagram.com/kodeara/",
+        external: true,
+      },
+      { label: "hello@kodeara.in", href: "mailto:hello@kodeara.in" },
+    ],
+  },
+];
 
 export default function Footer() {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ["start end", "end end"]
-  });
-
-  const y = useTransform(scrollYProgress, [0, 1], [-200, 0]);
-
   return (
-    <footer
-      ref={containerRef}
-      style={{
-        background: "#0d0f12",
-        position: "relative",
-        overflow: "hidden",
-      }}
-      className="clip-path-footer min-h-[500px] flex flex-col justify-end"
-    >
-      <motion.div 
-        style={{ 
-          y,
-          padding: "100px 24px 40px",
-          maxWidth: 1100, 
-          margin: "0 auto", 
-          position: "relative", 
-          zIndex: 1,
-          width: "100%"
-        }}
-      >
-        <motion.h2
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-50px" }}
-          variants={{
-            hidden: {},
-            visible: { transition: { staggerChildren: 0.04 } },
-          }}
-          style={{
-            fontFamily: "var(--font-heading), 'Space Grotesk', sans-serif",
-            fontWeight: 800,
-            fontSize: "clamp(48px, 8vw, 120px)",
-            color: "#FFFFFF",
-            lineHeight: 1,
-            letterSpacing: "-0.04em",
-            margin: "0 0 64px 0",
-            display: "flex",
-            flexWrap: "wrap",
-          }}
-        >
-          {"Let's connect.".split("").map((char, i) => (
-            <motion.span
-              key={i}
-              variants={{
-                hidden: { opacity: 0, y: 40, rotateX: -20 },
-                visible: { 
-                  opacity: 1, 
-                  y: 0, 
-                  rotateX: 0,
-                  transition: { duration: 0.7, ease: [0.16, 1, 0.3, 1] } 
-                },
-              }}
-              style={{ 
-                display: "inline-block", 
-                whiteSpace: char === " " ? "pre" : "normal",
-                willChange: "transform, opacity"
-              }}
-            >
-              {char}
-            </motion.span>
-          ))}
-        </motion.h2>
-
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: 40, marginBottom: 80 }}>
+    <footer className="relative overflow-hidden bg-ink text-paper">
+      <div className="shell relative z-10 pb-6 pt-16 md:pt-20">
+        <div className="grid gap-12 md:grid-cols-[1.5fr_1fr_1fr_1fr]">
           <div>
-            <div style={{ fontFamily: "var(--font-body), Inter, sans-serif", fontSize: 11, fontWeight: 600, color: "rgba(255,255,255,0.3)", textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: 20 }}>
-              Socials
-            </div>
-            <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-              <Magnetic intensity={0.1}>
-                <a
-                  href="https://x.com/kodeara_in"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="footer-link w-fit group"
-                  aria-label="Kodeara on Twitter / X"
-                >
-                  <span className="relative overflow-hidden inline-flex">
-                    <span className="transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-full">Twitter (X)</span>
-                    <span className="absolute top-full left-0 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-full text-white">Twitter (X)</span>
-                  </span>
-                  <ArrowUpRight size={12} className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" />
-                </a>
-              </Magnetic>
-              <Magnetic intensity={0.1}>
-                <a
-                  href="https://github.com/kodeara"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="footer-link w-fit group"
-                  aria-label="Kodeara on GitHub"
-                >
-                  <span className="relative overflow-hidden inline-flex">
-                    <span className="transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-full">GitHub</span>
-                    <span className="absolute top-full left-0 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-full text-white">GitHub</span>
-                  </span>
-                  <ArrowUpRight size={12} className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" />
-                </a>
-              </Magnetic>
-              <Magnetic intensity={0.1}>
-                <a
-                  href="https://www.instagram.com/kodeara/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="footer-link w-fit group"
-                  aria-label="Kodeara on Instagram"
-                >
-                  <span className="relative overflow-hidden inline-flex">
-                    <span className="transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-full">Instagram</span>
-                    <span className="absolute top-full left-0 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-full text-white">Instagram</span>
-                  </span>
-                  <ArrowUpRight size={12} className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" />
-                </a>
-              </Magnetic>
-              <Magnetic intensity={0.1}>
-                <div
-                  className="footer-link w-fit group cursor-default opacity-50 select-none inline-flex items-center gap-2"
-                  title="LinkedIn (Coming Soon)"
-                >
-                  <span className="relative overflow-hidden inline-flex">
-                    <span>LinkedIn</span>
-                  </span>
-                  <span className="text-[10px] tracking-wider uppercase px-1.5 py-0.5 rounded bg-white/10 text-white/60 font-medium">
-                    Coming Soon
-                  </span>
-                </div>
-              </Magnetic>
-            </div>
-          </div>
-          <div>
-            <div style={{ fontFamily: "var(--font-body), Inter, sans-serif", fontSize: 11, fontWeight: 600, color: "rgba(255,255,255,0.3)", textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: 20 }}>
-              Company
-            </div>
-            <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-              <Link href="#work" className="footer-link group w-fit">
-                <span className="relative overflow-hidden inline-flex">
-                  <span className="transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-full">Work</span>
-                  <span className="absolute top-full left-0 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-full text-white">Work</span>
-                </span>
-              </Link>
-              <Link href="#about" className="footer-link group w-fit">
-                <span className="relative overflow-hidden inline-flex">
-                  <span className="transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-full">About Us</span>
-                  <span className="absolute top-full left-0 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-full text-white">About Us</span>
-                </span>
-              </Link>
-              <Link href="#services" className="footer-link group w-fit">
-                <span className="relative overflow-hidden inline-flex">
-                  <span className="transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-full">Services</span>
-                  <span className="absolute top-full left-0 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-full text-white">Services</span>
-                </span>
-              </Link>
-              <Link href="#contact" className="footer-link group w-fit">
-                <span className="relative overflow-hidden inline-flex">
-                  <span className="transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-full">Contact</span>
-                  <span className="absolute top-full left-0 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-full text-white">Contact</span>
-                </span>
-              </Link>
-            </div>
-          </div>
-          <div>
-            <div style={{ fontFamily: "var(--font-body), Inter, sans-serif", fontSize: 11, fontWeight: 600, color: "rgba(255,255,255,0.3)", textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: 20 }}>
-              Say Hello
-            </div>
-            <a href="mailto:hello@kodeara.in" className="footer-link group w-fit" style={{ display: "inline-block" }}>
-              <span className="relative overflow-hidden inline-flex">
-                <span className="transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-full">hello@kodeara.in</span>
-                <span className="absolute top-full left-0 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-full text-white">hello@kodeara.in</span>
+            <Link href="/" className="group inline-flex items-center gap-3">
+              <LogoMark
+                size={22}
+                className="text-paper transition-transform duration-700 ease-smooth group-hover:rotate-90"
+              />
+              <span className="text-[13px] font-semibold uppercase tracking-[0.32em]">
+                Kodeara
               </span>
+            </Link>
+            <p className="mt-5 max-w-[30ch] text-[13px] leading-relaxed text-white/40">
+              An AI product studio. We build the agents and software that run
+              the business behind the website.
+            </p>
+            <a
+              href="mailto:hello@kodeara.in"
+              className="group mt-6 inline-flex items-center gap-2 text-[13px] text-white/75 transition-colors hover:text-white"
+            >
+              hello@kodeara.in
+              <ArrowUpRight
+                size={13}
+                className="transition-transform duration-500 ease-smooth group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              />
             </a>
+            <div className="mt-6 inline-flex items-center gap-2 rounded-full border border-white/10 px-3 py-1.5 font-mono text-[9px] uppercase tracking-[0.12em] text-white/40">
+              <span className="relative flex h-1.5 w-1.5">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#4ade80] opacity-60" />
+                <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-[#4ade80]" />
+              </span>
+              Accepting projects · Q4 2026
+            </div>
           </div>
+
+          {COLUMNS.map((column) => (
+            <nav key={column.title} aria-label={column.title}>
+              <h3 className="font-mono text-[9.5px] uppercase tracking-[0.16em] text-white/30">
+                {column.title}
+              </h3>
+              <ul className="mt-4 space-y-2.5">
+                {column.links.map((link) => (
+                  <li key={link.label}>
+                    {"external" in link && link.external ? (
+                      <a
+                        href={link.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="group inline-flex items-center gap-1.5 text-[13px] text-white/50 transition-colors hover:text-white"
+                      >
+                        {link.label}
+                        <ArrowUpRight
+                          size={11}
+                          className="opacity-0 transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100"
+                        />
+                      </a>
+                    ) : (
+                      <Link
+                        href={link.href}
+                        className="text-[13px] text-white/50 transition-colors hover:text-white"
+                      >
+                        {link.label}
+                      </Link>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          ))}
         </div>
 
-        <div
-          style={{
-            borderTop: "1px solid rgba(255,255,255,0.06)",
-            paddingTop: 32,
-            display: "flex",
-            flexWrap: "wrap",
-            justifyContent: "space-between",
-            alignItems: "center",
-            gap: 20,
-          }}
-        >
-          <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-            <span
-              style={{
-                fontFamily: "var(--font-heading), 'Space Grotesk', sans-serif",
-                fontSize: 16,
-                fontWeight: 800,
-                color: "#FFFFFF",
-                letterSpacing: "0.1em"
-              }}
-            >
-              KODEARA
-            </span>
-          </div>
-          <div
-            style={{
-              fontFamily: "var(--font-body), Inter, sans-serif",
-              fontSize: 13,
-              color: "rgba(255,255,255,0.3)",
-            }}
-          >
-            © {new Date().getFullYear()} Kodeara. All rights reserved.
-          </div>
+        <div className="mt-14 flex flex-col gap-3 border-t border-white/10 pt-5 font-mono text-[9.5px] uppercase tracking-[0.12em] text-white/30 sm:flex-row sm:items-center sm:justify-between">
+          <span>© {new Date().getFullYear()} Kodeara · All rights reserved</span>
+          <span className="flex flex-wrap items-center gap-x-5 gap-y-2">
+            <span>Vadodara, India</span>
+            <span className="hidden h-3 w-px bg-white/15 sm:block" />
+            <a href="#top" className="transition-colors hover:text-white/70">
+              Back to top ↑
+            </a>
+          </span>
         </div>
-      </motion.div>
+      </div>
+
+      {/* Oversized wordmark */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none select-none px-4 pb-2 md:px-6"
+      >
+        <p className="whitespace-nowrap text-center text-[clamp(64px,17.5vw,250px)] font-medium leading-[0.78] tracking-[-0.06em] text-white/[0.055]">
+          KODEARA
+        </p>
+      </div>
     </footer>
   );
 }
