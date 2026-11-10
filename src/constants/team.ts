@@ -27,16 +27,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
       instagram: "https://www.instagram.com/samirxdev/",
     },
   },
-  {
-    id: "kundan-sharma",
-    name: "Kundan Sharma",
-    role: "Managing Director & Co-Founder",
-    image: "/team/team-kundan.jpg",
-    links: {
-      linkedin: "https://www.linkedin.com/in/kundan-sharma-b7b811377/",
-      github: "https://github.com/knd1204-sk",
-    },
-  },
+  
   {
     id: "mohammed-merchant",
     name: "Mohammed Merchant",
