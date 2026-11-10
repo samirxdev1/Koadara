@@ -1,36 +1,90 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Kodeara — AI product studio
 
-## Getting Started
+Marketing site for **Kodeara**, built with Next.js 14 (App Router), Tailwind CSS and a
+bento-grid design system. The site leads with the studio's flagship product: a custom
+**AI calling agent** (`/ai-calling-agent`).
 
-First, run the development server:
+## Routes
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+| Route              | What it is                                                                 |
+| ------------------ | -------------------------------------------------------------------------- |
+| `/`                | Studio homepage — hero, capabilities bento, product spotlight, work, studio, testimonials, contact |
+| `/ai-calling-agent`| Product landing page — live call simulation, features, deployment, integrations, pricing, FAQ |
+| `/team`            | The people behind the studio                                               |
+| `/api/contact`     | Contact-form endpoint (Supabase, with a dev-mode fallback)                 |
+| `/api/voice/leads` | Lead capture endpoint used by deployed voice agents                        |
+
+## Design system
+
+The visual language is intentionally quiet: warm paper, ink, hairline rules and one
+restrained accent. Everything sits on a 12-column bento grid built from one surface
+primitive (`.bento`), so density can change without the site losing its rhythm.
+
+| Token        | Value     | Use                                  |
+| ------------ | --------- | ------------------------------------ |
+| `paper`      | `#f1f0ea` | Page background                      |
+| `surface`    | `#fbfaf7` | Bento cards                          |
+| `surface-2`  | `#e9e7de` | Secondary tiles, previews            |
+| `ink`        | `#0d0e0f` | Text, primary buttons, dark tiles    |
+| `muted`      | `#6d6d66` | Body copy, metadata                  |
+| `line`       | `#dfddd3` | Hairlines                            |
+| `accent`     | `#5b3fe4` | Live states and the smallest accents |
+
+Type: **Geist** (UI + display) and **Geist Mono** (indices, labels, data), self-hosted
+from `src/app/fonts` via `next/font/local`. Headlines are medium weight with tight
+tracking; no decorative gradients.
+
+Motion is CSS-first — scroll reveals via `IntersectionObserver`, a marquee, an audio
+equalizer, hover lifts and an interactive call simulation. All of it respects
+`prefers-reduced-motion`, and nothing hides content without JavaScript.
+
+## Structure
+
+```
+src/
+├─ app/                 # routes, metadata, global styles
+├─ components/
+│  ├─ layout/           # navbar + footer
+│  ├─ ui/               # Reveal, Counter, Waveform, SectionHeading, Logo
+│  ├─ home/             # homepage sections
+│  ├─ agent/            # AI calling agent landing page sections
+│  └─ team/             # team bento grid
+├─ constants/           # team data, brand tokens
+└─ lib/                 # utilities
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Getting started
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm install
+npm run dev
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Open [http://localhost:3000](http://localhost:3000).
 
-## Learn More
+```bash
+npm run build   # production build
+npm run start   # serve the production build
+npm run lint    # eslint
+```
 
-To learn more about Next.js, take a look at the following resources:
+### Environment
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Copy `.env.example` to `.env.local` and fill in what you need:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+NEXT_PUBLIC_SUPABASE_URL=
+SUPABASE_SERVICE_ROLE_KEY=
+SUPABASE_URL=
+VOICE_AGENT_API_KEY=
+```
 
-## Deploy on Vercel
+Without Supabase credentials the contact form still works locally — the API route
+acknowledges submissions in dev mode instead of failing.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Notes
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- The call transcripts on `/ai-calling-agent` are simulated (no audio is bundled) and
+  labelled as such in the UI.
+- Copy, pricing shape and testimonials are editable data inside each section file;
+  no CMS is wired up.

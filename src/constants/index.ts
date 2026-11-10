@@ -1,9 +1,13 @@
-// Brand constants
+// Brand constants — kept in sync with the design tokens in globals.css
 export const BRAND_COLORS = {
-  primary: '#15171c',
-  accent: '#ffffff',
-  muted: '#9c9a93',
-  border: '#2a2d35',
+  paper: "#f1f0ea",
+  surface: "#fbfaf7",
+  ink: "#0d0e0f",
+  muted: "#6d6d66",
+  line: "#dfddd3",
+  accent: "#5b3fe4",
 };
 
-export const SITE_NAME = 'Kodeara';
+export const SITE_NAME = "Kodeara";
+export const SITE_URL = "https://kodeara.in";
+export const CONTACT_EMAIL = "hello@kodeara.in";
