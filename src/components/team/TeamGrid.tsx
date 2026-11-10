@@ -80,42 +80,103 @@ function MemberCard({
   priority?: boolean;
   featured?: boolean;
 }) {
-  return (
-    <article
-      className={`bento bento-lift group flex h-full flex-col overflow-hidden ${className ?? ""}`}
-    >
+  const image = member.image ? (
+    <>
+      <Image
+        src={member.image}
+        alt={`${member.name} — ${member.role} at Kodeara`}
+        fill
+        priority={priority}
+        sizes={
+          featured
+            ? "(min-width: 1024px) 26vw, (min-width: 640px) 50vw, 100vw"
+            : "(min-width: 1024px) 24vw, (min-width: 640px) 50vw, 100vw"
+        }
+        className="object-cover object-[50%_32%] grayscale transition-all duration-[900ms] ease-smooth group-hover:scale-[1.03] group-hover:grayscale-0"
+      />
       <div
-        className={`relative flex-1 overflow-hidden bg-surface-2 ${
-          featured ? "min-h-[380px] sm:min-h-[460px]" : "min-h-[260px]"
+        className={`pointer-events-none absolute inset-0 ${
+          featured
+            ? "bg-gradient-to-t from-ink/20 via-transparent to-transparent"
+            : "bg-gradient-to-t from-ink/30 via-transparent to-transparent"
+        }`}
+        aria-hidden="true"
+      />
+    </>
+  ) : (
+    <div className="dot-field absolute inset-0 flex items-center justify-center">
+      <div className="text-center">
+        <p className="text-[clamp(3rem,6vw,4.5rem)] leading-none tracking-[-0.06em] text-ink/15">
+          {initials(member.name)}
+        </p>
+        <p className="mt-2 font-mono text-[9px] uppercase tracking-[0.14em] text-muted">
+          Portrait pending
+        </p>
+      </div>
+    </div>
+  );
+
+  if (featured) {
+    return (
+      <article
+        className={`bento bento-lift group grid h-full grid-cols-1 overflow-hidden sm:grid-cols-[1.05fr_1fr] ${
+          className ?? ""
         }`}
       >
-        {member.image ? (
-          <>
-            <Image
-              src={member.image}
-              alt={`${member.name} — ${member.role} at Kodeara`}
-              fill
-              priority={priority}
-              sizes="(min-width: 1024px) 40vw, 100vw"
-              className="object-cover object-top grayscale transition-all duration-[900ms] ease-smooth group-hover:scale-[1.03] group-hover:grayscale-0"
-            />
-            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/35 via-transparent to-transparent opacity-70" />
-          </>
-        ) : (
-          <div className="dot-field absolute inset-0 flex items-center justify-center">
-            <div className="text-center">
-              <p className="text-[clamp(3.5rem,7vw,5.5rem)] leading-none tracking-[-0.06em] text-ink/15">
-                {initials(member.name)}
-              </p>
-              <p className="mt-2 font-mono text-[9px] uppercase tracking-[0.14em] text-muted">
-                Portrait pending
-              </p>
-            </div>
+        {/* 4:5 portrait frame — matches the source ratio, so no zoom crop */}
+        <div className="relative aspect-[4/5] w-full overflow-hidden bg-surface-2 sm:aspect-auto sm:h-full sm:min-h-[440px]">
+          {image}
+          <span className="absolute left-4 top-4 rounded-full border border-white/25 bg-ink/35 px-2.5 py-1 font-mono text-[8.5px] uppercase tracking-[0.14em] text-white/80 backdrop-blur-sm">
+            Founder
+          </span>
+        </div>
+
+        <div className="flex flex-col justify-between gap-7 border-t border-line bg-surface p-6 md:p-7 sm:border-l sm:border-t-0">
+          <div>
+            <p className="font-mono text-[9px] uppercase tracking-[0.14em] text-muted">
+              {member.role}
+            </p>
+            <h3 className="mt-3 text-[clamp(1.4rem,2.1vw,1.9rem)] leading-[1.05] tracking-[-0.035em]">
+              {member.name}
+            </h3>
+            <p className="mt-4 max-w-[32ch] text-[13px] leading-relaxed text-muted">
+              Still writes the code and sits in every kickoff. Started Kodeara
+              in 2023 after years of building on someone else&apos;s roadmap.
+            </p>
+
+            <figure className="mt-6 border-l border-line pl-3.5">
+              <blockquote className="text-[13px] leading-relaxed text-ink/75">
+                &ldquo;We ship the thing, not the deck. If it isn&apos;t running
+                in production, it isn&apos;t done.&rdquo;
+              </blockquote>
+              <figcaption className="mt-2 font-mono text-[8.5px] uppercase tracking-[0.12em] text-muted">
+                Samir · founder note
+              </figcaption>
+            </figure>
           </div>
-        )}
+
+          <div className="flex flex-wrap items-center justify-between gap-4 border-t border-line pt-4">
+            <SocialLinks member={member} />
+            <span className="font-mono text-[9px] uppercase tracking-[0.12em] text-muted">
+              Vadodara · Since 2023
+            </span>
+          </div>
+        </div>
+      </article>
+    );
+  }
+
+  return (
+    <article
+      className={`bento bento-lift group flex h-full flex-col overflow-hidden ${
+        className ?? ""
+      }`}
+    >
+      <div className="relative aspect-[4/5] w-full overflow-hidden bg-surface-2">
+        {image}
       </div>
 
-      <div className="flex items-end justify-between gap-4 border-t border-line bg-surface p-5">
+      <div className="flex flex-1 items-end justify-between gap-4 border-t border-line bg-surface p-5">
         <div>
           <h3 className="text-[16px] tracking-[-0.025em]">{member.name}</h3>
           <p className="mt-1 font-mono text-[9px] uppercase tracking-[0.12em] text-muted">

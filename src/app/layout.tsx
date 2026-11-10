@@ -83,7 +83,7 @@ export default function RootLayout({
       <body className="bg-paper font-sans text-ink antialiased">
         <Navbar />
         {children}
-        <Analytics />
+        {process.env.VERCEL ? <Analytics /> : null}
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
