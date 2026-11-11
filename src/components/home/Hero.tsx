@@ -37,7 +37,7 @@ export default function Hero() {
                 AI product studio
               </span>
               <span className="mono-meta hidden text-[10px] uppercase tracking-[0.16em] sm:inline">
-                Est. 2023 · India
+                Independent studio
               </span>
             </div>
 

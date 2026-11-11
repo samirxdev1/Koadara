@@ -165,11 +165,8 @@ function MemberCard({
           ) : null}
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-4 border-t border-line pt-4">
+        <div className="flex flex-wrap items-center gap-4 border-t border-line pt-4">
           <SocialLinks member={member} />
-          <span className="font-mono text-[9px] uppercase tracking-[0.12em] text-muted">
-            Vadodara · Since 2023
-          </span>
         </div>
       </div>
     </article>

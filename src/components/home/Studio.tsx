@@ -115,7 +115,7 @@ export default function Studio() {
               <div className="flex items-start justify-between">
                 <LogoMark size={22} className="text-[var(--accent-soft)]" />
                 <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-white/30">
-                  Since 2023
+                  In our words
                 </span>
               </div>
 
@@ -134,9 +134,9 @@ export default function Studio() {
 
               <div className="mt-10 grid grid-cols-3 gap-4 border-t border-white/10 pt-5">
                 {[
-                  { k: "Team", v: "3" },
+                  { k: "Team", v: "2" },
                   { k: "Live products", v: "40+" },
-                  { k: "Avg. tenure", v: "2 yrs" },
+                  { k: "Response", v: "≤ 1 day" },
                 ].map((stat) => (
                   <div key={stat.k}>
                     <p className="font-mono text-[9px] uppercase tracking-[0.1em] text-white/35">
@@ -175,7 +175,7 @@ export default function Studio() {
 
         <Reveal className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-tile border border-line bg-surface px-5 py-4">
           <p className="text-[13px] text-muted">
-            Based in India, working with teams across three time zones.
+            Remote-first, working with teams across three time zones.
           </p>
           <Link
             href="/team"

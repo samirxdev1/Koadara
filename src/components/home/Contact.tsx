@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { ArrowUpRight, Check, Mail, MapPin, Timer } from "lucide-react";
+import { ArrowUpRight, Check, Clock, Mail, Timer } from "lucide-react";
 import Reveal from "@/components/ui/Reveal";
 import { LogoMark } from "@/components/ui/Logo";
 
@@ -108,9 +108,9 @@ export default function Contact() {
                     value: "Within 1 business day",
                   },
                   {
-                    icon: <MapPin size={13} />,
-                    label: "Based in",
-                    value: "Vadodara, India · IST",
+                    icon: <Clock size={13} />,
+                    label: "Time zone",
+                    value: "IST · UTC+5:30",
                   },
                 ].map((row) => (
                   <div
