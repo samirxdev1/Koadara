@@ -7,7 +7,7 @@ import Footer from "@/components/layout/Footer";
 export const metadata: Metadata = {
   title: "Team",
   description:
-    "The two people behind Kodeara — senior builders and designers shipping AI products and software from India.",
+    "The two people behind Kodeara — senior builders and designers shipping AI products and software.",
   alternates: { canonical: "/team" },
 };
 
@@ -48,9 +48,9 @@ export default function TeamPage() {
           <dl className="grid grid-cols-2 gap-px overflow-hidden border-b border-line py-6 sm:grid-cols-4">
             {[
               { k: "Team", v: "2 people" },
-              { k: "Since", v: "2023" },
+              { k: "Languages", v: "EN · HI · GU" },
               { k: "Products shipped", v: "40+" },
-              { k: "Based in", v: "Vadodara, IN" },
+              { k: "Response", v: "Within 1 business day" },
             ].map((stat) => (
               <div key={stat.k} className="py-2 sm:px-1">
                 <dt className="font-mono text-[9px] uppercase tracking-[0.14em] text-muted">

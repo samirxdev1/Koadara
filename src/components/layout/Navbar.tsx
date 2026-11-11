@@ -253,7 +253,7 @@ export default function Navbar() {
                 </a>
                 <span className="mono-meta flex items-center gap-2">
                   <span className="pulse-dot" aria-hidden="true" />
-                  India · IST
+                  IST · UTC+5:30
                 </span>
               </div>
             </motion.div>

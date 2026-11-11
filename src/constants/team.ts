@@ -27,7 +27,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     name: "Samir Mansuri",
     role: "Founder",
     note:
-      "Still writes the code and sits in every kickoff. Started Kodeara in 2023 after years of building on someone else's roadmap.",
+      "Still writes the code and sits in every kickoff. Started Kodeara after years of building on someone else's roadmap.",
     quote: {
       text:
         "We ship the thing, not the deck. If it isn't running in production, it isn't done.",

@@ -95,12 +95,6 @@ export default function RootLayout({
               email: "hello@kodeara.in",
               description:
                 "AI product studio building AI calling agents, SaaS platforms and product interfaces.",
-              address: {
-                "@type": "PostalAddress",
-                addressLocality: "Vadodara",
-                addressRegion: "Gujarat",
-                addressCountry: "IN",
-              },
               sameAs: [
                 "https://x.com/kodeara_in",
                 "https://github.com/kodeara",

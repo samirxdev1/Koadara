@@ -113,7 +113,7 @@ export default function Footer() {
         <div className="mt-14 flex flex-col gap-3 border-t border-white/10 pt-5 font-mono text-[9.5px] uppercase tracking-[0.12em] text-white/30 sm:flex-row sm:items-center sm:justify-between">
           <span>© {new Date().getFullYear()} Kodeara · All rights reserved</span>
           <span className="flex flex-wrap items-center gap-x-5 gap-y-2">
-            <span>Vadodara, India</span>
+            <span>Remote-first</span>
             <span className="hidden h-3 w-px bg-white/15 sm:block" />
             <a href="#top" className="transition-colors hover:text-white/70">
               Back to top ↑
