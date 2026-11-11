@@ -62,7 +62,7 @@ export default function Studio() {
               <br className="hidden sm:block" /> deliberately.
             </>
           }
-          description="Fewer projects, longer engagements, and the same three people from kickoff to launch."
+          description="Fewer projects, longer engagements, and the same two people from kickoff to launch."
           action={
             <Link href="/team" className="link-line text-[13px] text-ink">
               Meet the team
