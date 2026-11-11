@@ -48,7 +48,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     note:
       "Leads positioning, launch narrative and go-to-market across everything the studio ships.",
     focus: ["Positioning", "Narrative", "Go-to-market", "Launches"],
-    // No photo yet — the team card renders the "MM" initials placeholder
+    image: "/team/team-mohammed.jpg",
     links: {
       linkedin: "https://www.linkedin.com/in/mohammed-merchant-46585a37b/",
       github: "https://github.com/Mohammed-merchant",
