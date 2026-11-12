@@ -7,7 +7,7 @@ import Footer from "@/components/layout/Footer";
 export const metadata: Metadata = {
   title: "Team",
   description:
-    "The two people behind Kodeara — senior builders and designers shipping AI products and software.",
+    "The three people behind Kodeara — senior builders and designers shipping AI products and software.",
   alternates: { canonical: "/team" },
 };
 
@@ -35,7 +35,7 @@ export default function TeamPage() {
             <div className="col-span-12 flex flex-col gap-6 lg:col-span-5 lg:items-end">
               <p className="lede max-w-[36ch] lg:text-right">
                 The people in your kickoff are the people writing the code.
-                Two of us, deliberately — that&apos;s how the work stays
+                Three of us, deliberately — that&apos;s how the work stays
                 honest.
               </p>
               <Link href="/#contact" className="btn btn-primary">
@@ -47,7 +47,7 @@ export default function TeamPage() {
 
           <dl className="grid grid-cols-2 gap-px overflow-hidden border-b border-line py-6 sm:grid-cols-4">
             {[
-              { k: "Team", v: "2 people" },
+              { k: "Team", v: "3 people" },
               { k: "Languages", v: "EN · HI · GU" },
               { k: "Products shipped", v: "40+" },
               { k: "Response", v: "Within 1 business day" },

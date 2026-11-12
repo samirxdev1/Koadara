@@ -54,4 +54,13 @@ export const TEAM_MEMBERS: TeamMember[] = [
       github: "https://github.com/Mohammed-merchant",
     },
   },
+  {
+    id: "taha-anik",
+    name: "Taha Anik",
+    role: "Co-Founder",
+    note:
+      "Co-founder, working across delivery and day-to-day operations as the studio ships.",
+    focus: ["Delivery", "Operations"],
+    image: "/team/team-taha.jpg",
+  },
 ];
