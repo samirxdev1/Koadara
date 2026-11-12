@@ -62,7 +62,7 @@ export default function Studio() {
               <br className="hidden sm:block" /> deliberately.
             </>
           }
-          description="Fewer projects, longer engagements, and the same two people from kickoff to launch."
+          description="Fewer projects, longer engagements, and the same three people from kickoff to launch."
           action={
             <Link href="/team" className="link-line text-[13px] text-ink">
               Meet the team
@@ -134,7 +134,7 @@ export default function Studio() {
 
               <div className="mt-10 grid grid-cols-3 gap-4 border-t border-white/10 pt-5">
                 {[
-                  { k: "Team", v: "2" },
+                  { k: "Team", v: "3" },
                   { k: "Live products", v: "40+" },
                   { k: "Response", v: "≤ 1 day" },
                 ].map((stat) => (

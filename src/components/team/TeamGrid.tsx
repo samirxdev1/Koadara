@@ -165,9 +165,11 @@ function MemberCard({
           ) : null}
         </div>
 
-        <div className="flex flex-wrap items-center gap-4 border-t border-line pt-4">
-          <SocialLinks member={member} />
-        </div>
+        {member.links ? (
+          <div className="flex flex-wrap items-center gap-4 border-t border-line pt-4">
+            <SocialLinks member={member} />
+          </div>
+        ) : null}
       </div>
     </article>
   );
@@ -193,17 +195,17 @@ export default function TeamGrid() {
           ))}
 
             {/* manifesto */}
-            <Reveal className="col-span-12 lg:col-span-8">
-              <div className="bento bento-ink grain bento-lift flex h-full flex-col justify-between gap-8 p-6 md:p-8">
+            <Reveal className="col-span-12 lg:col-span-6">
+              <div className="bento bento-ink grain bento-lift flex h-full flex-col gap-8 p-6 md:p-8">
                 <div className="flex items-center justify-between">
                   <LogoMark size={18} className="text-[var(--accent-soft)]" />
                   <span className="font-mono text-[9px] uppercase tracking-[0.14em] text-white/30">
                     How we work
                   </span>
                 </div>
-                <div>
+                <div className="my-auto">
                   <p className="max-w-[34ch] text-[clamp(1.25rem,2vw,1.6rem)] leading-[1.3] tracking-[-0.03em] text-paper">
-                    Two people, one shared codebase, and no account managers
+                    Three people, one shared codebase, and no account managers
                     between you and the work.
                   </p>
                   <div className="mt-6 flex flex-wrap gap-2">
@@ -226,14 +228,14 @@ export default function TeamGrid() {
             </Reveal>
 
             {/* join */}
-            <Reveal className="col-span-12 lg:col-span-4" delay={70}>
-              <div className="bento bento-lift group flex h-full flex-col justify-between gap-8 p-6 md:p-7">
-                <span className="mono-meta text-[9.5px] uppercase tracking-[0.14em]">
-                  Open roles · 01
-                </span>
+            <Reveal className="col-span-12" delay={70}>
+              <div className="bento bento-lift group flex h-full flex-col gap-7 p-6 md:flex-row md:items-end md:justify-between md:p-8">
                 <div>
-                  <h3 className="display-3">We hire rarely.</h3>
-                  <p className="mt-2 text-[12.5px] leading-relaxed text-muted">
+                  <span className="mono-meta text-[9.5px] uppercase tracking-[0.14em]">
+                    Open roles · 01
+                  </span>
+                  <h3 className="display-3 mt-4">We hire rarely.</h3>
+                  <p className="mt-2 max-w-[52ch] text-[12.5px] leading-relaxed text-muted">
                     No openings listed — but send work, not a CV. We read
                     everything.
                   </p>
