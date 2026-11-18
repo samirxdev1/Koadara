@@ -1,26 +1,7 @@
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, PhoneCall } from "lucide-react";
+import { ArrowUpRight, PhoneCall } from "lucide-react";
 import Waveform from "@/components/ui/Waveform";
-import Counter from "@/components/ui/Counter";
 import { LogoMark } from "@/components/ui/Logo";
-
-const METRICS = [
-  { value: 100, suffix: "%", label: "Calls answered", note: "No voicemail, no hold music" },
-  { value: 620, suffix: "ms", label: "Median response", note: "Faster than a natural pause" },
-  { value: 30, suffix: "+", label: "Languages", note: "Including Hindi & Gujarati" },
-  { value: 24, suffix: "/7", label: "Coverage", note: "Nights, weekends, holidays" },
-];
-
-const INDUSTRIES = [
-  "Real estate",
-  "Clinics",
-  "D2C",
-  "SaaS",
-  "Logistics",
-  "Education",
-  "Home services",
-  "Finance",
-];
 
 export default function AgentHero() {
   return (
@@ -82,9 +63,9 @@ export default function AgentHero() {
                 Book a live demo
                 <ArrowUpRight size={15} />
               </Link>
-              <Link href="#demo" className="btn btn-ghost w-full sm:w-auto">
+              <Link href="/#contact" className="btn btn-ghost w-full sm:w-auto">
                 <PhoneCall size={14} />
-                See a call play out
+                Talk to the team
               </Link>
             </div>
 
@@ -147,21 +128,6 @@ export default function AgentHero() {
                 </p>
               </div>
 
-              <div className="mt-4 grid grid-cols-3 gap-px overflow-hidden rounded-lg border border-white/10 bg-white/10">
-                {[
-                  { k: "Intent", v: "Demo" },
-                  { k: "Fit", v: "High" },
-                  { k: "CRM", v: "Synced" },
-                ].map((stat) => (
-                  <div key={stat.k} className="bg-[#111315] px-2.5 py-2">
-                    <p className="font-mono text-[8.5px] uppercase tracking-[0.1em] text-white/30">
-                      {stat.k}
-                    </p>
-                    <p className="mt-0.5 text-[11.5px] text-white/80">{stat.v}</p>
-                  </div>
-                ))}
-              </div>
-
               <div className="mt-3 flex items-center justify-between rounded-lg border border-white/10 bg-white/[0.03] px-3 py-2">
                 <span className="font-mono text-[9px] uppercase tracking-[0.1em] text-white/40">
                   Next step
@@ -172,64 +138,22 @@ export default function AgentHero() {
               </div>
             </div>
 
-            <div className="bento flex items-center justify-between gap-4 px-5 py-4">
-              <p className="text-[12.5px] text-muted">
-                Want the full call recording and summary?
-              </p>
-              <Link
-                href="#demo"
-                className="group inline-flex shrink-0 items-center gap-2 text-[12.5px] text-ink"
-              >
-                See it live
-                <ArrowRight
-                  size={13}
-                  className="transition-transform duration-500 ease-smooth group-hover:translate-x-0.5"
-                />
-              </Link>
-            </div>
           </div>
         </div>
 
-        {/* metrics */}
-        <div className="mt-3 grid grid-cols-2 gap-3 md:mt-4 md:grid-cols-4 md:gap-4">
-          {METRICS.map((metric) => (
-            <div
-              key={metric.label}
-              className="bento bento-lift flex flex-col justify-between gap-6 p-5"
-            >
-              <p className="text-[clamp(1.6rem,3vw,2.1rem)] leading-none tracking-[-0.04em]">
-                <Counter value={metric.value} suffix={metric.suffix} />
-              </p>
-              <div>
-                <p className="text-[12.5px] text-ink">{metric.label}</p>
-                <p className="mt-1 font-mono text-[9px] uppercase tracking-[0.08em] text-muted">
-                  {metric.note}
-                </p>
-              </div>
-            </div>
+        {/* facts */}
+        <div className="mt-3 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-line py-5 font-mono text-[9.5px] uppercase tracking-[0.12em] text-muted md:mt-4 md:gap-x-8">
+          {[
+            "100% calls answered",
+            "620 ms median response",
+            "30+ languages",
+            "24/7 coverage",
+          ].map((fact) => (
+            <span key={fact} className="flex items-center gap-2">
+              <span className="h-1 w-1 rounded-full bg-accent/60" aria-hidden="true" />
+              {fact}
+            </span>
           ))}
-        </div>
-      </div>
-
-      {/* industries */}
-      <div className="mt-8 border-y border-line bg-surface/60">
-        <div className="shell flex flex-col gap-4 py-5 md:flex-row md:items-center md:gap-10">
-          <span className="mono-meta shrink-0 text-[10px] uppercase tracking-[0.16em]">
-            Built for
-          </span>
-          <div className="marquee-mask relative flex-1 overflow-hidden">
-            <div className="marquee items-center gap-10">
-              {[...INDUSTRIES, ...INDUSTRIES].map((industry, i) => (
-                <span
-                  key={`${industry}-${i}`}
-                  className="flex shrink-0 items-center gap-10 font-mono text-[12px] uppercase tracking-[0.12em] text-[#4f4f49]"
-                >
-                  {industry}
-                  <span className="h-1 w-1 rounded-full bg-line-strong" />
-                </span>
-              ))}
-            </div>
-          </div>
         </div>
       </div>
     </section>

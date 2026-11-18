@@ -9,14 +9,13 @@ const COLUMNS = [
       { label: "AI Calling Agent", href: "/ai-calling-agent" },
       { label: "Live demo", href: "/ai-calling-agent#demo" },
       { label: "Pricing", href: "/ai-calling-agent#pricing" },
-      { label: "Capabilities", href: "/#capabilities" },
+      { label: "Services", href: "/#capabilities" },
     ],
   },
   {
     title: "Studio",
     links: [
       { label: "Selected work", href: "/#work" },
-      { label: "How we work", href: "/#studio" },
       { label: "Team", href: "/team" },
       { label: "Contact", href: "/#contact" },
     ],

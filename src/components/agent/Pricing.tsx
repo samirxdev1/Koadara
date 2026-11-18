@@ -59,7 +59,6 @@ export default function Pricing() {
     <section id="pricing" className="section scroll-mt-24 border-t border-line">
       <div className="shell">
         <SectionHeading
-          index="06"
           label="Pricing"
           title="Scoped per deployment, not per seat."
           description="Every agent is built around your call flow. We price the pilot first, then the rollout — with usage you can see."

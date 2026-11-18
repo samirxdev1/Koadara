@@ -2,8 +2,6 @@ import type { Metadata } from "next";
 import AgentHero from "@/components/agent/AgentHero";
 import CallDemo from "@/components/agent/CallDemo";
 import Features from "@/components/agent/Features";
-import HowItWorks from "@/components/agent/HowItWorks";
-import Integrations from "@/components/agent/Integrations";
 import Pricing from "@/components/agent/Pricing";
 import Faq from "@/components/agent/Faq";
 import AgentCta from "@/components/agent/AgentCta";
@@ -55,8 +53,6 @@ export default function AiCallingAgentPage() {
       <AgentHero />
       <CallDemo />
       <Features />
-      <HowItWorks />
-      <Integrations />
       <Pricing />
       <Faq />
       <AgentCta />

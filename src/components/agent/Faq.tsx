@@ -42,8 +42,6 @@ export default function Faq() {
             <Reveal>
               <div className="lg:sticky lg:top-28">
                 <div className="eyebrow flex items-center gap-2.5">
-                  <span>07</span>
-                  <span className="h-px w-6 bg-line-strong" aria-hidden="true" />
                   <span>Questions</span>
                 </div>
                 <h2 className="display-2 mt-4">

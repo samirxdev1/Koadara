@@ -126,8 +126,8 @@ export default function CallDemo() {
   const [scenarioIndex, setScenarioIndex] = useState(0);
   const [visible, setVisible] = useState(2);
   const [playing, setPlaying] = useState(false);
+  const [armed, setArmed] = useState(false);
   const sectionRef = useRef<HTMLElement>(null);
-  const started = useRef(false);
 
   const scenario = SCENARIOS[scenarioIndex];
   const total = scenario.turns.length;
@@ -147,25 +147,10 @@ export default function CallDemo() {
     }
   }, [total]);
 
-  // Start the simulation when the section scrolls into view.
+  // Nothing plays until the visitor asks for it.
   useEffect(() => {
-    const el = sectionRef.current;
-    if (!el) return;
-    const io = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting && !started.current) {
-            started.current = true;
-            setPlaying(true);
-            io.disconnect();
-          }
-        });
-      },
-      { threshold: 0.25 }
-    );
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
+    if (armed) setPlaying(true);
+  }, [armed]);
 
   useEffect(() => {
     if (!playing) return;
@@ -194,9 +179,7 @@ export default function CallDemo() {
         <div className="mb-8 flex flex-col gap-6 border-b border-line pb-7 md:mb-10 md:flex-row md:items-end md:justify-between md:gap-12 md:pb-8">
           <div>
             <div className="eyebrow flex items-center gap-2.5">
-              <span>02</span>
-              <span className="h-px w-6 bg-line-strong" aria-hidden="true" />
-              <span>Live simulation</span>
+              <span>Sample call</span>
             </div>
             <h2 className="display-2 mt-4 max-w-[20ch]">
               Hear how a call actually goes.
@@ -208,7 +191,23 @@ export default function CallDemo() {
           </p>
         </div>
 
-        <div className="bento bento-ink grain overflow-hidden">
+        <div className="relative bento bento-ink grain overflow-hidden">
+          {!armed ? (
+            <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-5 bg-[#0d0e0f]/88 p-6 text-center backdrop-blur-[2px]">
+              <p className="max-w-[36ch] text-[13px] leading-relaxed text-white/55">
+                A 40-second sample call, with the transcript and the CRM
+                outcome. Nothing plays until you ask.
+              </p>
+              <button
+                type="button"
+                onClick={() => setArmed(true)}
+                className="inline-flex items-center gap-2 rounded-full bg-paper px-5 py-2.5 text-[13px] text-ink transition-colors duration-300 hover:bg-white"
+              >
+                <Play size={13} />
+                Play a sample call
+              </button>
+            </div>
+          ) : null}
           <div className="grid lg:grid-cols-[1.35fr_1fr]">
             {/* transcript player */}
             <div className="flex flex-col justify-between border-b border-white/10 p-5 md:p-7 lg:border-b-0 lg:border-r">
@@ -375,7 +374,7 @@ export default function CallDemo() {
                 </div>
 
                 <div className="mt-5 divide-y divide-white/8">
-                  {scenario.outcome.map((row) => (
+                  {scenario.outcome.slice(0, 3).map((row) => (
                     <div
                       key={row.label}
                       className="flex items-start justify-between gap-4 py-3"
@@ -422,30 +421,6 @@ export default function CallDemo() {
               </div>
 
               <div className="space-y-3">
-                <div className="rounded-tile border border-white/10 bg-white/[0.03] p-4">
-                  <p className="font-mono text-[8.5px] uppercase tracking-[0.12em] text-white/30">
-                    Agent configuration
-                  </p>
-                  <ul className="mt-2.5 space-y-1.5 text-[11.5px] text-white/60">
-                    <li className="flex justify-between gap-3">
-                      <span className="text-white/30">Voice</span>
-                      Aria v2 · warm, neutral
-                    </li>
-                    <li className="flex justify-between gap-3">
-                      <span className="text-white/30">Languages</span>
-                      English + Hindi
-                    </li>
-                    <li className="flex justify-between gap-3">
-                      <span className="text-white/30">Knowledge</span>
-                      Pricing, FAQ, calendar
-                    </li>
-                    <li className="flex justify-between gap-3">
-                      <span className="text-white/30">Handoff</span>
-                      Live transfer to team
-                    </li>
-                  </ul>
-                </div>
-
                 <a
                   href="/#contact"
                   className="group flex items-center justify-between rounded-tile border border-white/12 px-4 py-3 text-[12.5px] text-white/80 transition-colors hover:border-white/30 hover:text-white"

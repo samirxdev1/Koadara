@@ -10,7 +10,7 @@ export default function SectionHeading({
   action,
   className,
 }: {
-  index: string;
+  index?: string;
   label: string;
   title: ReactNode;
   description?: ReactNode;
@@ -27,8 +27,12 @@ export default function SectionHeading({
       <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between md:gap-12">
         <div className="max-w-2xl">
           <div className="eyebrow flex items-center gap-2.5">
-            <span>{index}</span>
-            <span className="h-px w-6 bg-line-strong" aria-hidden="true" />
+            {index ? (
+              <>
+                <span>{index}</span>
+                <span className="h-px w-6 bg-line-strong" aria-hidden="true" />
+              </>
+            ) : null}
             <span>{label}</span>
           </div>
           <h2 className="display-2 mt-4">{title}</h2>

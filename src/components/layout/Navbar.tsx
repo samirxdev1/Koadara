@@ -10,14 +10,13 @@ import { LogoMark } from "@/components/ui/Logo";
 
 const NAV_LINKS = [
   { name: "Work", href: "/#work", sectionId: "work" },
-  { name: "Capabilities", href: "/#capabilities", sectionId: "capabilities" },
+  { name: "Services", href: "/#capabilities", sectionId: "capabilities" },
   {
     name: "AI Calling Agent",
     href: "/ai-calling-agent",
     sectionId: null,
     badge: "Product",
   },
-  { name: "Studio", href: "/#studio", sectionId: "studio" },
   { name: "Team", href: "/team", sectionId: null },
 ];
 

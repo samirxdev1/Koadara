@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { ArrowUpRight, Check, Clock, Mail, Timer } from "lucide-react";
+import { ArrowUpRight, Check, Mail, Timer } from "lucide-react";
 import Reveal from "@/components/ui/Reveal";
 import { LogoMark } from "@/components/ui/Logo";
 
@@ -80,7 +80,7 @@ export default function Contact() {
               <div>
                 <div className="flex items-center justify-between">
                   <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-white/40">
-                    06 / Contact
+                    Contact
                   </span>
                   <LogoMark size={16} className="text-[var(--accent-soft)]" />
                 </div>
@@ -106,11 +106,6 @@ export default function Contact() {
                     icon: <Timer size={13} />,
                     label: "Response",
                     value: "Within 1 business day",
-                  },
-                  {
-                    icon: <Clock size={13} />,
-                    label: "Time zone",
-                    value: "IST · UTC+5:30",
                   },
                 ].map((row) => (
                   <div
@@ -138,12 +133,8 @@ export default function Contact() {
               </div>
 
               <div className="flex flex-wrap items-center justify-between gap-4">
-                <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 font-mono text-[9px] uppercase tracking-[0.1em] text-white/55">
-                  <span className="relative flex h-1.5 w-1.5">
-                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#4ade80] opacity-60" />
-                    <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-[#4ade80]" />
-                  </span>
-                  2 project slots · Q4
+                <span className="font-mono text-[9px] uppercase tracking-[0.12em] text-white/35">
+                  Independent studio
                 </span>
                 <div className="flex gap-4">
                   {SOCIALS.map((social) => (
