@@ -1,84 +1,72 @@
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
-import SectionHeading from "@/components/ui/SectionHeading";
+import { ArrowUpRight, Blocks, Headphones, PenTool } from "lucide-react";
 import Reveal from "@/components/ui/Reveal";
 
 const SERVICES = [
   {
+    icon: <Headphones size={20} />,
     title: "AI calling agents",
-    body: "A voice agent that answers, qualifies and books — trained on your process, writing back to your CRM.",
+    body: "A voice agent that answers, qualifies and books — trained on your process and synced to your CRM.",
     href: "/ai-calling-agent",
-    action: "See the agent",
+    cta: "See how it works",
   },
   {
+    icon: <Blocks size={20} />,
     title: "Product engineering",
-    body: "Web apps, SaaS platforms and internal tools, built end-to-end by the people who designed them.",
+    body: "Web apps, SaaS platforms and internal tools, built end to end by the people who designed them.",
     href: "/#work",
-    action: "Selected work",
+    cta: "See selected work",
   },
   {
+    icon: <PenTool size={20} />,
     title: "Interface design",
     body: "Design systems and product UI that stay usable as the product grows — shipped as code, not screenshots.",
     href: "/#contact",
-    action: "Start a project",
+    cta: "Start a project",
   },
 ];
 
-/**
- * What we do — three services as a single list, not a grid of cards.
- */
 export default function Services() {
   return (
-    <section id="capabilities" className="section scroll-mt-24">
+    <section id="capabilities" className="scroll-mt-24 py-16 md:py-24">
       <div className="shell">
-        <SectionHeading
-          label="What we do"
-          title="Three things, done properly."
-          description="No departments, no handoffs. The same people carry a project from first sketch to production."
-        />
+        <div className="max-w-[52ch]">
+          <p className="text-[13px] uppercase tracking-[0.14em] text-muted">What we do</p>
+          <h2 className="mt-4 text-[clamp(2rem,3.6vw,3rem)] leading-[1.02] tracking-[-0.04em]">
+            Three things, done properly.
+          </h2>
+          <p className="mt-5 text-[17px] leading-relaxed text-muted">
+            No departments and no handoffs. The same people carry a project from
+            the first sketch to production.
+          </p>
+        </div>
 
-        <div className="bento overflow-hidden">
-          {SERVICES.map((service) => (
-            <Reveal key={service.title}>
+        <div className="mt-12 grid gap-4 md:grid-cols-3 md:gap-5">
+          {SERVICES.map((service, index) => (
+            <Reveal key={service.title} delay={index * 70}>
               <Link
                 href={service.href}
-                className="group grid grid-cols-1 items-baseline gap-3 border-b border-line px-6 py-7 transition-colors duration-500 hover:bg-surface md:grid-cols-12 md:gap-8 md:px-8 md:py-8"
+                className="group flex h-full flex-col justify-between gap-8 rounded-[22px] border border-line bg-surface p-7 transition-colors duration-500 hover:border-line-strong md:p-8"
               >
-                <h3 className="text-[clamp(1.15rem,1.6vw,1.4rem)] tracking-[-0.03em] md:col-span-4">
-                  {service.title}
-                </h3>
-                <p className="max-w-[52ch] text-[13.5px] leading-relaxed text-muted md:col-span-6">
-                  {service.body}
-                </p>
-                <span className="flex items-center gap-2 whitespace-nowrap font-mono text-[9.5px] uppercase tracking-[0.12em] text-muted transition-colors duration-500 group-hover:text-ink md:col-span-2 md:justify-end">
-                  <span className="hidden sm:inline">{service.action}</span>
+                <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-line bg-paper text-ink">
+                  {service.icon}
+                </span>
+                <div>
+                  <h3 className="text-[20px] tracking-[-0.02em]">{service.title}</h3>
+                  <p className="mt-3 text-[15.5px] leading-relaxed text-muted">
+                    {service.body}
+                  </p>
+                </div>
+                <span className="inline-flex items-center gap-2 text-[14px] text-ink">
+                  {service.cta}
                   <ArrowUpRight
-                    size={14}
-                    className="shrink-0 transition-transform duration-500 ease-smooth group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                    size={15}
+                    className="transition-transform duration-500 ease-smooth group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                   />
                 </span>
               </Link>
             </Reveal>
           ))}
-
-          <Reveal>
-            <div className="flex flex-wrap items-center justify-between gap-4 bg-surface px-6 py-5 md:px-8">
-              <p className="text-[12.5px] text-muted">
-                Most projects start with a two-week build, not a six-month
-                discovery phase.
-              </p>
-              <Link
-                href="/#contact"
-                className="group inline-flex items-center gap-2 text-[12.5px] text-ink"
-              >
-                <span className="link-line">Tell us what you&apos;re building</span>
-                <ArrowUpRight
-                  size={13}
-                  className="transition-transform duration-500 ease-smooth group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                />
-              </Link>
-            </div>
-          </Reveal>
         </div>
       </div>
     </section>

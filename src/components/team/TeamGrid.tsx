@@ -101,7 +101,7 @@ function MemberCard({
         <p className="text-[clamp(2.75rem,5vw,4rem)] leading-none tracking-[-0.06em] text-ink/15">
           {initials(member.name)}
         </p>
-        <p className="mt-2 font-mono text-[9px] uppercase tracking-[0.14em] text-muted">
+        <p className="mt-2 font-mono text-[11.5px] uppercase tracking-[0.14em] text-muted">
           Portrait pending
         </p>
       </div>
@@ -118,7 +118,7 @@ function MemberCard({
       <div className="relative aspect-[4/5] w-full overflow-hidden bg-surface-2 sm:aspect-auto sm:h-full sm:min-h-[440px]">
         {image}
         <span
-          className={`absolute left-4 top-4 rounded-full border px-2 py-1 font-mono text-[8.5px] uppercase tracking-[0.14em] backdrop-blur-sm ${
+          className={`absolute left-4 top-4 rounded-full border px-2 py-1 font-mono text-[11.5px] uppercase tracking-[0.14em] backdrop-blur-sm ${
             member.image
               ? "border-white/25 bg-ink/40 text-white/80"
               : "border-line bg-surface/85 text-muted"
@@ -130,13 +130,13 @@ function MemberCard({
 
       <div className="flex flex-col justify-between gap-7 border-t border-line bg-surface p-6 md:p-7 sm:border-l sm:border-t-0">
         <div>
-          <p className="font-mono text-[9px] uppercase tracking-[0.14em] text-muted">
+          <p className="font-mono text-[11.5px] uppercase tracking-[0.14em] text-muted">
             {member.role}
           </p>
           <h3 className="mt-3 text-[clamp(1.35rem,2vw,1.8rem)] leading-[1.05] tracking-[-0.035em]">
             {member.name}
           </h3>
-          <p className="mt-4 max-w-[32ch] text-[13px] leading-relaxed text-muted">
+          <p className="mt-4 max-w-[32ch] text-[15px] leading-relaxed text-muted">
             {member.note}
           </p>
 
@@ -145,7 +145,7 @@ function MemberCard({
               {member.focus.map((tag) => (
                 <span
                   key={tag}
-                  className="rounded-full border border-line px-2.5 py-1 font-mono text-[8.5px] uppercase tracking-[0.08em] text-muted"
+                  className="rounded-full border border-line px-2.5 py-1 font-mono text-[11.5px] uppercase tracking-[0.08em] text-muted"
                 >
                   {tag}
                 </span>
@@ -155,10 +155,10 @@ function MemberCard({
 
           {member.quote ? (
             <figure className="mt-6 border-l border-line pl-3.5">
-              <blockquote className="text-[13px] leading-relaxed text-ink/75">
+              <blockquote className="text-[15px] leading-relaxed text-ink/75">
                 &ldquo;{member.quote.text}&rdquo;
               </blockquote>
-              <figcaption className="mt-2 font-mono text-[8.5px] uppercase tracking-[0.12em] text-muted">
+              <figcaption className="mt-2 font-mono text-[11.5px] uppercase tracking-[0.12em] text-muted">
                 {member.quote.by}
               </figcaption>
             </figure>
@@ -199,7 +199,7 @@ export default function TeamGrid() {
               <div className="bento bento-ink grain bento-lift flex h-full flex-col gap-8 p-6 md:p-8">
                 <div className="flex items-center justify-between">
                   <LogoMark size={18} className="text-[var(--accent-soft)]" />
-                  <span className="font-mono text-[9px] uppercase tracking-[0.14em] text-white/30">
+                  <span className="font-mono text-[11.5px] uppercase tracking-[0.14em] text-white/30">
                     How we work
                   </span>
                 </div>
@@ -217,7 +217,7 @@ export default function TeamGrid() {
                     ].map((tag) => (
                       <span
                         key={tag}
-                        className="rounded-full border border-white/12 px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.08em] text-white/45"
+                        className="rounded-full border border-white/12 px-2.5 py-1 font-mono text-[11.5px] uppercase tracking-[0.08em] text-white/45"
                       >
                         {tag}
                       </span>
@@ -231,18 +231,18 @@ export default function TeamGrid() {
             <Reveal className="col-span-12" delay={70}>
               <div className="bento bento-lift group flex h-full flex-col gap-7 p-6 md:flex-row md:items-end md:justify-between md:p-8">
                 <div>
-                  <span className="mono-meta text-[9.5px] uppercase tracking-[0.14em]">
+                  <span className="mono-meta text-[12px] uppercase tracking-[0.14em]">
                     Open roles · 01
                   </span>
                   <h3 className="display-3 mt-4">We hire rarely.</h3>
-                  <p className="mt-2 max-w-[52ch] text-[12.5px] leading-relaxed text-muted">
+                  <p className="mt-2 max-w-[52ch] text-[14.5px] leading-relaxed text-muted">
                     No openings listed — but send work, not a CV. We read
                     everything.
                   </p>
                 </div>
                 <Link
                   href="/#contact"
-                  className="group/link inline-flex items-center gap-2 text-[13px] text-ink"
+                  className="group/link inline-flex items-center gap-2 text-[15px] text-ink"
                 >
                   <span className="link-line">hello@kodeara.in</span>
                   <ArrowUpRight

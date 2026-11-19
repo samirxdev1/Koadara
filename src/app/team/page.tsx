@@ -53,10 +53,10 @@ export default function TeamPage() {
               { k: "Response", v: "Within 1 business day" },
             ].map((stat) => (
               <div key={stat.k} className="py-2 sm:px-1">
-                <dt className="font-mono text-[9px] uppercase tracking-[0.14em] text-muted">
+                <dt className="font-mono text-[11.5px] uppercase tracking-[0.14em] text-muted">
                   {stat.k}
                 </dt>
-                <dd className="mt-1.5 text-[15px] tracking-[-0.02em]">
+                <dd className="mt-1.5 text-[16px] tracking-[-0.02em]">
                   {stat.v}
                 </dd>
               </div>

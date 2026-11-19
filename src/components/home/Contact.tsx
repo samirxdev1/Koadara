@@ -79,7 +79,7 @@ export default function Contact() {
             <div className="bento bento-ink grain col-span-12 flex flex-col justify-between gap-10 p-6 md:p-8 lg:col-span-5">
               <div>
                 <div className="flex items-center justify-between">
-                  <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-white/40">
+                  <span className="font-mono text-[12px] uppercase tracking-[0.16em] text-white/40">
                     Contact
                   </span>
                   <LogoMark size={16} className="text-[var(--accent-soft)]" />
@@ -87,7 +87,7 @@ export default function Contact() {
                 <h2 className="display-2 mt-8 max-w-[15ch] text-paper">
                   Tell us what you&apos;re building.
                 </h2>
-                <p className="mt-4 max-w-[36ch] text-[13.5px] leading-relaxed text-white/45">
+                <p className="mt-4 max-w-[36ch] text-[15.5px] leading-relaxed text-white/45">
                   A short brief is enough. We&apos;ll reply with the right
                   questions, a rough scope and an honest opinion on whether AI
                   belongs in it.
@@ -112,19 +112,19 @@ export default function Contact() {
                     key={row.label}
                     className="flex items-center justify-between gap-4 bg-[#111315] px-4 py-3"
                   >
-                    <span className="flex items-center gap-2 font-mono text-[9px] uppercase tracking-[0.12em] text-white/35">
+                    <span className="flex items-center gap-2 font-mono text-[11.5px] uppercase tracking-[0.12em] text-white/35">
                       {row.icon}
                       {row.label}
                     </span>
                     {row.href ? (
                       <a
                         href={row.href}
-                        className="text-[12px] text-white/80 transition-colors hover:text-white"
+                        className="text-[14px] text-white/80 transition-colors hover:text-white"
                       >
                         {row.value}
                       </a>
                     ) : (
-                      <span className="text-right text-[12px] text-white/70">
+                      <span className="text-right text-[14px] text-white/70">
                         {row.value}
                       </span>
                     )}
@@ -133,7 +133,7 @@ export default function Contact() {
               </div>
 
               <div className="flex flex-wrap items-center justify-between gap-4">
-                <span className="font-mono text-[9px] uppercase tracking-[0.12em] text-white/35">
+                <span className="font-mono text-[11.5px] uppercase tracking-[0.12em] text-white/35">
                   Independent studio
                 </span>
                 <div className="flex gap-4">
@@ -143,7 +143,7 @@ export default function Contact() {
                       href={social.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="group inline-flex items-center gap-1 font-mono text-[10px] text-white/40 transition-colors hover:text-white"
+                      className="group inline-flex items-center gap-1 font-mono text-[12px] text-white/40 transition-colors hover:text-white"
                     >
                       {social.label}
                       <ArrowUpRight
@@ -165,7 +165,7 @@ export default function Contact() {
                   </span>
                   <div>
                     <h3 className="display-3">Brief received.</h3>
-                    <p className="mt-2 max-w-[38ch] text-[14px] leading-relaxed text-muted">
+                    <p className="mt-2 max-w-[38ch] text-[15.5px] leading-relaxed text-muted">
                       {message}
                     </p>
                   </div>
@@ -180,10 +180,10 @@ export default function Contact() {
               ) : (
                 <form onSubmit={handleSubmit} noValidate>
                   <div className="flex items-center justify-between">
-                    <span className="mono-meta text-[10px] uppercase tracking-[0.14em]">
+                    <span className="mono-meta text-[12px] uppercase tracking-[0.14em]">
                       Project brief
                     </span>
-                    <span className="mono-meta text-[10px]">
+                    <span className="mono-meta text-[12px]">
                       * required
                     </span>
                   </div>
@@ -260,7 +260,7 @@ export default function Contact() {
                   </div>
 
                   <div className="mt-7 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-                    <p className="max-w-[34ch] text-[11.5px] leading-relaxed text-muted">
+                    <p className="max-w-[34ch] text-[13.5px] leading-relaxed text-muted">
                       No newsletter, no CRM sequence. Just a reply from the
                       person who would build it.
                     </p>
@@ -276,7 +276,7 @@ export default function Contact() {
 
                   <div aria-live="polite" className="min-h-[18px]">
                     {status === "error" ? (
-                      <p className="mt-3 text-[12px] text-[#a8392f]">
+                      <p className="mt-3 text-[14px] text-[#a8392f]">
                         {message}
                       </p>
                     ) : null}

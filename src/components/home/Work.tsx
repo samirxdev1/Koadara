@@ -119,7 +119,7 @@ export default function Work() {
           action={
             <Link
               href="/#contact"
-              className="group inline-flex items-center gap-2 text-[13px] text-ink"
+              className="group inline-flex items-center gap-2 text-[15px] text-ink"
             >
               <span className="link-line">Start a similar project</span>
               <ArrowUpRight
@@ -139,14 +139,14 @@ export default function Work() {
                 </div>
                 <div className="flex flex-1 flex-col justify-between gap-4 p-5 md:p-6">
                   <div>
-                    <h3 className="text-[16.5px] tracking-[-0.025em]">
+                    <h3 className="text-[17.5px] tracking-[-0.025em]">
                       {project.name}
                     </h3>
-                    <p className="mt-1.5 text-[13px] leading-relaxed text-muted">
+                    <p className="mt-1.5 text-[15px] leading-relaxed text-muted">
                       {project.line}
                     </p>
                   </div>
-                  <p className="font-mono text-[9.5px] uppercase tracking-[0.12em] text-ink/70">
+                  <p className="font-mono text-[12px] uppercase tracking-[0.12em] text-ink/70">
                     {project.outcome}
                   </p>
                 </div>

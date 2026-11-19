@@ -92,10 +92,10 @@ export default function Navbar() {
               className="transition-transform duration-700 ease-smooth group-hover:rotate-90"
             />
             <span className="h-4 w-px bg-line-strong" aria-hidden="true" />
-            <span className="text-[12.5px] font-semibold uppercase leading-none tracking-[0.32em]">
+            <span className="text-[14.5px] font-semibold uppercase leading-none tracking-[0.32em]">
               Kodeara
             </span>
-            <span className="mono-meta hidden text-[10px] lg:inline">
+            <span className="mono-meta hidden text-[12px] lg:inline">
               AI product studio
             </span>
           </Link>
@@ -126,7 +126,7 @@ export default function Navbar() {
                 >
                   {link.name}
                   {link.badge ? (
-                    <span className="rounded-full border border-line-strong px-1.5 py-[1px] font-mono text-[9px] uppercase tracking-[0.08em] text-muted">
+                    <span className="rounded-full border border-line-strong px-1.5 py-[1px] font-mono text-[11.5px] uppercase tracking-[0.08em] text-muted">
                       {link.badge}
                     </span>
                   ) : null}
@@ -136,7 +136,7 @@ export default function Navbar() {
           </nav>
 
           <div className="flex items-center gap-4">
-            <span className="mono-meta hidden items-center gap-2 text-[10.5px] xl:flex">
+            <span className="mono-meta hidden items-center gap-2 text-[12.5px] xl:flex">
               <span className="pulse-dot" aria-hidden="true" />
               Available · Q4
             </span>
@@ -172,7 +172,7 @@ export default function Navbar() {
                 className="flex items-center gap-3"
               >
                 <LogoMark size={20} />
-                <span className="text-[12.5px] font-semibold uppercase tracking-[0.32em]">
+                <span className="text-[14.5px] font-semibold uppercase tracking-[0.32em]">
                   Kodeara
                 </span>
               </Link>
@@ -212,7 +212,7 @@ export default function Navbar() {
                       className="flex w-full items-baseline justify-between border-b border-line py-4 text-left text-[30px] tracking-[-0.04em]"
                     >
                       {link.name}
-                      <span className="mono-meta text-[10px]">
+                      <span className="mono-meta text-[12px]">
                         0{i + 1}
                       </span>
                     </button>
@@ -223,7 +223,7 @@ export default function Navbar() {
                       className="flex items-baseline justify-between border-b border-line py-4 text-[30px] tracking-[-0.04em]"
                     >
                       {link.name}
-                      <span className="mono-meta text-[10px]">
+                      <span className="mono-meta text-[12px]">
                         0{i + 1}
                       </span>
                     </Link>

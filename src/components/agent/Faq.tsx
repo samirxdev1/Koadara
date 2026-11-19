@@ -53,7 +53,7 @@ export default function Faq() {
                 </p>
                 <Link
                   href="/#contact"
-                  className="link-line mt-6 inline-flex text-[13px] text-ink"
+                  className="link-line mt-6 inline-flex text-[15px] text-ink"
                 >
                   hello@kodeara.in
                 </Link>
@@ -67,14 +67,14 @@ export default function Faq() {
                 <Reveal key={faq.q} delay={Math.min(i, 4) * 40}>
                   <details className="group border-b border-line">
                     <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-5 [&::-webkit-details-marker]:hidden">
-                      <span className="text-[15px] tracking-[-0.02em]">
+                      <span className="text-[16px] tracking-[-0.02em]">
                         {faq.q}
                       </span>
                       <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-line text-muted transition-all duration-500 ease-smooth group-open:rotate-45 group-open:border-ink group-open:bg-ink group-open:text-paper">
                         <Plus size={13} />
                       </span>
                     </summary>
-                    <p className="max-w-[62ch] pb-6 pr-10 text-[13px] leading-relaxed text-muted">
+                    <p className="max-w-[62ch] pb-6 pr-10 text-[15px] leading-relaxed text-muted">
                       {faq.a}
                     </p>
                   </details>

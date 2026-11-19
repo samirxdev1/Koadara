@@ -46,17 +46,17 @@ export default function Footer() {
                 size={22}
                 className="text-paper transition-transform duration-700 ease-smooth group-hover:rotate-90"
               />
-              <span className="text-[13px] font-semibold uppercase tracking-[0.32em]">
+              <span className="text-[15px] font-semibold uppercase tracking-[0.32em]">
                 Kodeara
               </span>
             </Link>
-            <p className="mt-5 max-w-[30ch] text-[13px] leading-relaxed text-white/40">
+            <p className="mt-5 max-w-[30ch] text-[15px] leading-relaxed text-white/40">
               An AI product studio. We build the agents and software that run
               the business behind the website.
             </p>
             <a
               href="mailto:hello@kodeara.in"
-              className="group mt-6 inline-flex items-center gap-2 text-[13px] text-white/75 transition-colors hover:text-white"
+              className="group mt-6 inline-flex items-center gap-2 text-[15px] text-white/75 transition-colors hover:text-white"
             >
               hello@kodeara.in
               <ArrowUpRight
@@ -64,7 +64,7 @@ export default function Footer() {
                 className="transition-transform duration-500 ease-smooth group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
               />
             </a>
-            <div className="mt-6 inline-flex items-center gap-2 rounded-full border border-white/10 px-3 py-1.5 font-mono text-[9px] uppercase tracking-[0.12em] text-white/40">
+            <div className="mt-6 inline-flex items-center gap-2 rounded-full border border-white/10 px-3 py-1.5 font-mono text-[11.5px] uppercase tracking-[0.12em] text-white/40">
               <span className="relative flex h-1.5 w-1.5">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#4ade80] opacity-60" />
                 <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-[#4ade80]" />
@@ -75,7 +75,7 @@ export default function Footer() {
 
           {COLUMNS.map((column) => (
             <nav key={column.title} aria-label={column.title}>
-              <h3 className="font-mono text-[9.5px] uppercase tracking-[0.16em] text-white/30">
+              <h3 className="font-mono text-[12px] uppercase tracking-[0.16em] text-white/30">
                 {column.title}
               </h3>
               <ul className="mt-4 space-y-2.5">
@@ -86,7 +86,7 @@ export default function Footer() {
                         href={link.href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="group inline-flex items-center gap-1.5 text-[13px] text-white/50 transition-colors hover:text-white"
+                        className="group inline-flex items-center gap-1.5 text-[15px] text-white/50 transition-colors hover:text-white"
                       >
                         {link.label}
                         <ArrowUpRight
@@ -97,7 +97,7 @@ export default function Footer() {
                     ) : (
                       <Link
                         href={link.href}
-                        className="text-[13px] text-white/50 transition-colors hover:text-white"
+                        className="text-[15px] text-white/50 transition-colors hover:text-white"
                       >
                         {link.label}
                       </Link>
@@ -109,7 +109,7 @@ export default function Footer() {
           ))}
         </div>
 
-        <div className="mt-14 flex flex-col gap-3 border-t border-white/10 pt-5 font-mono text-[9.5px] uppercase tracking-[0.12em] text-white/30 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-14 flex flex-col gap-3 border-t border-white/10 pt-5 font-mono text-[12px] uppercase tracking-[0.12em] text-white/30 sm:flex-row sm:items-center sm:justify-between">
           <span>© {new Date().getFullYear()} Kodeara · All rights reserved</span>
           <span className="flex flex-wrap items-center gap-x-5 gap-y-2">
             <span>Remote-first</span>

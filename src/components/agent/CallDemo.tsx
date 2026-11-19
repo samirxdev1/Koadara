@@ -194,14 +194,14 @@ export default function CallDemo() {
         <div className="relative bento bento-ink grain overflow-hidden">
           {!armed ? (
             <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-5 bg-[#0d0e0f]/88 p-6 text-center backdrop-blur-[2px]">
-              <p className="max-w-[36ch] text-[13px] leading-relaxed text-white/55">
+              <p className="max-w-[36ch] text-[15px] leading-relaxed text-white/55">
                 A 40-second sample call, with the transcript and the CRM
                 outcome. Nothing plays until you ask.
               </p>
               <button
                 type="button"
                 onClick={() => setArmed(true)}
-                className="inline-flex items-center gap-2 rounded-full bg-paper px-5 py-2.5 text-[13px] text-ink transition-colors duration-300 hover:bg-white"
+                className="inline-flex items-center gap-2 rounded-full bg-paper px-5 py-2.5 text-[15px] text-ink transition-colors duration-300 hover:bg-white"
               >
                 <Play size={13} />
                 Play a sample call
@@ -219,7 +219,7 @@ export default function CallDemo() {
                       type="button"
                       onClick={() => selectScenario(i)}
                       aria-pressed={i === scenarioIndex}
-                      className={`rounded-full border px-3 py-1.5 font-mono text-[9.5px] uppercase tracking-[0.1em] transition-colors duration-300 ${
+                      className={`rounded-full border px-3 py-1.5 font-mono text-[12px] uppercase tracking-[0.1em] transition-colors duration-300 ${
                         i === scenarioIndex
                           ? "border-transparent bg-paper text-ink"
                           : "border-white/12 text-white/50 hover:border-white/30 hover:text-white/80"
@@ -236,17 +236,17 @@ export default function CallDemo() {
                       <LogoMark size={15} />
                     </span>
                     <div className="leading-tight">
-                      <p className="text-[13px] text-paper">Aria</p>
-                      <p className="mt-0.5 font-mono text-[9px] uppercase tracking-[0.1em] text-white/35">
+                      <p className="text-[15px] text-paper">Aria</p>
+                      <p className="mt-0.5 font-mono text-[11.5px] uppercase tracking-[0.1em] text-white/35">
                         {scenario.context}
                       </p>
                     </div>
                   </div>
                   <div className="hidden text-right sm:block">
-                    <p className="font-mono text-[9.5px] tracking-[0.08em] text-white/40">
+                    <p className="font-mono text-[12px] tracking-[0.08em] text-white/40">
                       {scenario.caller}
                     </p>
-                    <p className="mt-0.5 font-mono text-[9px] uppercase tracking-[0.1em] text-white/30">
+                    <p className="mt-0.5 font-mono text-[11.5px] uppercase tracking-[0.1em] text-white/30">
                       {scenario.duration}
                     </p>
                   </div>
@@ -258,7 +258,7 @@ export default function CallDemo() {
                     bars={44}
                     className="h-8 flex-1 text-[#c9beff]/70"
                   />
-                  <span className="hidden shrink-0 font-mono text-[8.5px] uppercase tracking-[0.1em] text-white/30 sm:block">
+                  <span className="hidden shrink-0 font-mono text-[11.5px] uppercase tracking-[0.1em] text-white/30 sm:block">
                     Live audio · EN + HI
                   </span>
                 </div>
@@ -281,7 +281,7 @@ export default function CallDemo() {
                       >
                         <div className="max-w-[88%]">
                           <p
-                            className={`mb-1 font-mono text-[8.5px] uppercase tracking-[0.12em] ${
+                            className={`mb-1 font-mono text-[11.5px] uppercase tracking-[0.12em] ${
                               isAgent
                                 ? "text-[#c9beff]/70"
                                 : "text-white/30"
@@ -290,7 +290,7 @@ export default function CallDemo() {
                             {isAgent ? "Aria · agent" : "Caller"}
                           </p>
                           <p
-                            className={`rounded-2xl border px-3.5 py-2.5 text-[13px] leading-relaxed ${
+                            className={`rounded-2xl border px-3.5 py-2.5 text-[15px] leading-relaxed ${
                               isAgent
                                 ? "rounded-tl-sm border-white/10 bg-white/[0.06] text-white/80"
                                 : "rounded-tr-sm border-transparent bg-paper text-ink"
@@ -309,7 +309,7 @@ export default function CallDemo() {
                         bars={5}
                         className="h-3 w-5 text-[#c9beff]/60"
                       />
-                      <span className="font-mono text-[9px] uppercase tracking-[0.12em] text-white/30">
+                      <span className="font-mono text-[11.5px] uppercase tracking-[0.12em] text-white/30">
                         Aria is listening…
                       </span>
                     </div>
@@ -343,11 +343,11 @@ export default function CallDemo() {
                     >
                       <RotateCcw size={13} />
                     </button>
-                    <span className="ml-1 font-mono text-[9.5px] uppercase tracking-[0.1em] text-white/30">
+                    <span className="ml-1 font-mono text-[12px] uppercase tracking-[0.1em] text-white/30">
                       {Math.min(visible, total)} / {total} turns
                     </span>
                   </div>
-                  <span className="hidden font-mono text-[9px] uppercase tracking-[0.1em] text-white/25 sm:inline">
+                  <span className="hidden font-mono text-[11.5px] uppercase tracking-[0.1em] text-white/25 sm:inline">
                     Simulated · no audio
                   </span>
                 </div>
@@ -358,11 +358,11 @@ export default function CallDemo() {
             <div className="flex flex-col justify-between gap-6 p-5 md:p-7">
               <div>
                 <div className="flex items-center justify-between">
-                  <span className="font-mono text-[9.5px] uppercase tracking-[0.14em] text-white/35">
+                  <span className="font-mono text-[12px] uppercase tracking-[0.14em] text-white/35">
                     Call outcome
                   </span>
                   <span
-                    className={`inline-flex items-center gap-1.5 rounded-full border px-2 py-1 font-mono text-[8.5px] uppercase tracking-[0.1em] transition-colors duration-500 ${
+                    className={`inline-flex items-center gap-1.5 rounded-full border px-2 py-1 font-mono text-[11.5px] uppercase tracking-[0.1em] transition-colors duration-500 ${
                       finished
                         ? "border-[#7fd39a]/30 bg-[#7fd39a]/10 text-[#7fd39a]"
                         : "border-white/12 text-white/30"
@@ -379,10 +379,10 @@ export default function CallDemo() {
                       key={row.label}
                       className="flex items-start justify-between gap-4 py-3"
                     >
-                      <span className="font-mono text-[9px] uppercase tracking-[0.1em] text-white/30">
+                      <span className="font-mono text-[11.5px] uppercase tracking-[0.1em] text-white/30">
                         {row.label}
                       </span>
-                      <span className="max-w-[62%] text-right text-[12px] leading-snug text-white/75">
+                      <span className="max-w-[62%] text-right text-[14px] leading-snug text-white/75">
                         {row.value}
                       </span>
                     </div>
@@ -395,10 +395,10 @@ export default function CallDemo() {
                   }`}
                 >
                   <div className="flex items-center justify-between">
-                    <p className="font-mono text-[8.5px] uppercase tracking-[0.12em] text-white/30">
+                    <p className="font-mono text-[11.5px] uppercase tracking-[0.12em] text-white/30">
                       Actions taken
                     </p>
-                    <span className="font-mono text-[8.5px] uppercase tracking-[0.1em] text-[#c9beff]/70">
+                    <span className="font-mono text-[11.5px] uppercase tracking-[0.1em] text-[#c9beff]/70">
                       {finished ? "Done" : "Running"}
                     </span>
                   </div>
@@ -410,7 +410,7 @@ export default function CallDemo() {
                     ].map((action) => (
                       <li
                         key={action}
-                        className="flex items-center gap-2 text-[11px] text-white/55"
+                        className="flex items-center gap-2 text-[13px] text-white/55"
                       >
                         <Check size={10} className="text-[#7fd39a]" />
                         {action}
@@ -423,7 +423,7 @@ export default function CallDemo() {
               <div className="space-y-3">
                 <a
                   href="/#contact"
-                  className="group flex items-center justify-between rounded-tile border border-white/12 px-4 py-3 text-[12.5px] text-white/80 transition-colors hover:border-white/30 hover:text-white"
+                  className="group flex items-center justify-between rounded-tile border border-white/12 px-4 py-3 text-[14.5px] text-white/80 transition-colors hover:border-white/30 hover:text-white"
                 >
                   Build one for your business
                   <ArrowUpRight
@@ -431,7 +431,7 @@ export default function CallDemo() {
                     className="transition-transform duration-500 ease-smooth group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                   />
                 </a>
-                <p className="font-mono text-[8.5px] uppercase leading-relaxed tracking-[0.08em] text-white/20">
+                <p className="font-mono text-[11.5px] uppercase leading-relaxed tracking-[0.08em] text-white/20">
                   Transcript simulated for demonstration. Pilot calls are
                   recorded, reviewed and tuned with your team.
                 </p>

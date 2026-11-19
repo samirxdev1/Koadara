@@ -46,10 +46,10 @@ export default function Features() {
                   {feature.icon}
                 </span>
                 <div>
-                  <h3 className="text-[16.5px] tracking-[-0.02em]">
+                  <h3 className="text-[17.5px] tracking-[-0.02em]">
                     {feature.title}
                   </h3>
-                  <p className="mt-2 max-w-[42ch] text-[13px] leading-relaxed text-muted">
+                  <p className="mt-2 max-w-[42ch] text-[15px] leading-relaxed text-muted">
                     {feature.body}
                   </p>
                 </div>

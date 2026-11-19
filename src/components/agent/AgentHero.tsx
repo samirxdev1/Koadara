@@ -16,11 +16,11 @@ export default function AgentHero() {
           {/* pitch */}
           <div className="bento grain col-span-12 flex flex-col justify-between p-6 md:p-9 lg:col-span-7 lg:p-10">
             <div className="flex items-center justify-between gap-4">
-              <span className="inline-flex items-center gap-2 rounded-full border border-line bg-paper px-2.5 py-1 font-mono text-[9.5px] uppercase tracking-[0.12em] text-muted">
+              <span className="inline-flex items-center gap-2 rounded-full border border-line bg-paper px-2.5 py-1 font-mono text-[12px] uppercase tracking-[0.12em] text-muted">
                 <span className="h-1 w-1 rounded-full bg-accent" />
                 Kodeara Voice
               </span>
-              <span className="mono-meta hidden text-[9.5px] uppercase tracking-[0.14em] sm:inline">
+              <span className="mono-meta hidden text-[12px] uppercase tracking-[0.14em] sm:inline">
                 Custom AI calling agent
               </span>
             </div>
@@ -69,7 +69,7 @@ export default function AgentHero() {
               </Link>
             </div>
 
-            <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-line pt-5 font-mono text-[9.5px] uppercase tracking-[0.12em] text-muted">
+            <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-line pt-5 font-mono text-[12px] uppercase tracking-[0.12em] text-muted">
               <span>No scripts to babysit</span>
               <span className="hidden h-3 w-px bg-line-strong sm:block" />
               <span>Works with your CRM & calendar</span>
@@ -85,10 +85,10 @@ export default function AgentHero() {
           >
             <div className="bento bento-ink grain relative flex min-h-[420px] flex-1 flex-col justify-between p-5 md:p-6">
               <div className="flex items-center justify-between">
-                <span className="font-mono text-[9px] uppercase tracking-[0.14em] text-white/35">
+                <span className="font-mono text-[11.5px] uppercase tracking-[0.14em] text-white/35">
                   Incoming call
                 </span>
-                <span className="flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-2 py-1 font-mono text-[8.5px] uppercase tracking-[0.1em] text-[#7fd39a]">
+                <span className="flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-2 py-1 font-mono text-[11.5px] uppercase tracking-[0.1em] text-[#7fd39a]">
                   <span className="h-1 w-1 rounded-full bg-[#7fd39a]" />
                   Answered
                 </span>
@@ -96,12 +96,12 @@ export default function AgentHero() {
 
               <div className="mt-4 flex items-center justify-between border-b border-white/10 pb-4">
                 <div>
-                  <p className="font-mono text-[10px] tracking-[0.08em] text-white/40">
+                  <p className="font-mono text-[12px] tracking-[0.08em] text-white/40">
                     +91 98•• •• 210
                   </p>
-                  <p className="mt-1 text-[15px] text-paper">Inbound · New enquiry</p>
+                  <p className="mt-1 text-[16px] text-paper">Inbound · New enquiry</p>
                 </div>
-                <span className="font-mono text-[9px] uppercase tracking-[0.1em] text-white/30">
+                <span className="font-mono text-[11.5px] uppercase tracking-[0.1em] text-white/30">
                   00:38
                 </span>
               </div>
@@ -111,8 +111,8 @@ export default function AgentHero() {
                   <LogoMark size={16} />
                 </span>
                 <div className="flex-1">
-                  <p className="text-[13px] text-paper">Aria · Kodeara agent</p>
-                  <p className="font-mono text-[9px] uppercase tracking-[0.1em] text-white/35">
+                  <p className="text-[15px] text-paper">Aria · Kodeara agent</p>
+                  <p className="font-mono text-[11.5px] uppercase tracking-[0.1em] text-white/35">
                     Speaking · interruptions enabled
                   </p>
                 </div>
@@ -120,19 +120,19 @@ export default function AgentHero() {
               </div>
 
               <div className="space-y-1.5">
-                <p className="max-w-[30ch] rounded-xl rounded-tl-sm bg-white/[0.07] px-3 py-2 text-[12px] leading-snug text-white/75">
+                <p className="max-w-[30ch] rounded-xl rounded-tl-sm bg-white/[0.07] px-3 py-2 text-[14px] leading-snug text-white/75">
                   “We have Thursday 11am or Friday 4pm — which suits you?”
                 </p>
-                <p className="ml-auto max-w-[22ch] rounded-xl rounded-tr-sm bg-paper px-3 py-2 text-[12px] leading-snug text-ink">
+                <p className="ml-auto max-w-[22ch] rounded-xl rounded-tr-sm bg-paper px-3 py-2 text-[14px] leading-snug text-ink">
                   “Thursday works. What do you need from me?”
                 </p>
               </div>
 
               <div className="mt-3 flex items-center justify-between rounded-lg border border-white/10 bg-white/[0.03] px-3 py-2">
-                <span className="font-mono text-[9px] uppercase tracking-[0.1em] text-white/40">
+                <span className="font-mono text-[11.5px] uppercase tracking-[0.1em] text-white/40">
                   Next step
                 </span>
-                <span className="text-[11.5px] text-white/80">
+                <span className="text-[13.5px] text-white/80">
                   Demo booked · Thu, 11:00
                 </span>
               </div>
@@ -142,7 +142,7 @@ export default function AgentHero() {
         </div>
 
         {/* facts */}
-        <div className="mt-3 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-line py-5 font-mono text-[9.5px] uppercase tracking-[0.12em] text-muted md:mt-4 md:gap-x-8">
+        <div className="mt-3 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-line py-5 font-mono text-[12px] uppercase tracking-[0.12em] text-muted md:mt-4 md:gap-x-8">
           {[
             "100% calls answered",
             "620 ms median response",

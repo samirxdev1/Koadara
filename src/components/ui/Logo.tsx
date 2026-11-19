@@ -43,7 +43,7 @@ export function Logo({
           markClassName
         )}
       />
-      <span className="font-sans text-[13px] font-semibold uppercase leading-none tracking-[0.3em]">
+      <span className="font-sans text-[15px] font-semibold uppercase leading-none tracking-[0.3em]">
         Kodeara
       </span>
     </span>
