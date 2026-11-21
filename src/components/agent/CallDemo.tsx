@@ -1,16 +1,8 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import {
-  ArrowUpRight,
-  Check,
-  Pause,
-  Play,
-  RotateCcw,
-  Sparkles,
-} from "lucide-react";
 import Waveform from "@/components/ui/Waveform";
-import { LogoMark } from "@/components/ui/Logo";
+import { Check, ArrowUpRight, Play } from "@/components/ui/icons";
 
 type Turn = { role: "agent" | "caller"; text: string };
 
@@ -18,7 +10,6 @@ type Scenario = {
   id: string;
   label: string;
   context: string;
-  caller: string;
   duration: string;
   turns: Turn[];
   outcome: { label: string; value: string }[];
@@ -27,97 +18,70 @@ type Scenario = {
 const SCENARIOS: Scenario[] = [
   {
     id: "sales",
-    label: "Inbound sales",
-    context: "New enquiry from the website form",
-    caller: "+91 98•• •• 210",
+    label: "New enquiry",
+    context: "Inbound call from a website enquiry",
     duration: "2:14",
     turns: [
-      { role: "agent", text: "Kodeara Voice, this is Aria. Am I speaking with Rahul?" },
-      { role: "caller", text: "Yes — I filled the form about the AI receptionist." },
-      {
-        role: "agent",
-        text: "Thanks Rahul. Are you replacing a receptionist, or adding after-hours cover?",
-      },
+      { role: "agent", text: "Good afternoon, this is Aria at Kodeara. Am I speaking with Rahul?" },
+      { role: "caller", text: "Yes — I filled the form about the calling agent." },
+      { role: "agent", text: "Thanks Rahul. Are you replacing a receptionist, or covering calls outside office hours?" },
       { role: "caller", text: "After hours mostly. We miss calls after seven." },
-      {
-        role: "agent",
-        text: "That's the usual case — we usually recover a third of those calls. Can I book 15 minutes with Samir?",
-      },
-      { role: "caller", text: "Tomorrow after four?" },
-      {
-        role: "agent",
-        text: "Booked for 4:30 tomorrow. Invite and a short summary are on their way. Anything else?",
-      },
+      { role: "agent", text: "Understood. Can I book fifteen minutes with Samir tomorrow afternoon?" },
+      { role: "caller", text: "Tomorrow after four works." },
+      { role: "agent", text: "Booked for 4:30. The invite and a short summary are on the way. Anything else?" },
       { role: "caller", text: "No, that's all. Thanks." },
     ],
     outcome: [
       { label: "Intent", value: "New business · voice agent" },
-      { label: "Fit", value: "High · 20+ staff" },
+      { label: "Caller", value: "Rahul · 20 staff" },
       { label: "Urgency", value: "This month" },
-      { label: "Next step", value: "Demo · Thu, 16:30" },
-      { label: "CRM", value: "Lead + summary pushed" },
+      { label: "Next step", value: "Demo · tomorrow 16:30" },
+      { label: "CRM", value: "Lead + summary saved" },
     ],
   },
   {
     id: "booking",
-    label: "Appointment booking",
-    context: "Rescheduling an existing appointment",
-    caller: "+91 90•• •• 884",
+    label: "Rescheduling",
+    context: "Existing customer moving an appointment",
     duration: "1:38",
     turns: [
       { role: "caller", text: "Hi, I need to move my appointment." },
       { role: "agent", text: "Of course. Can I take the phone number on the booking?" },
-      { role: "caller", text: "90…884." },
-      {
-        role: "agent",
-        text: "Found it — Tuesday at 10 with Dr. Mehta. What day works better for you?",
-      },
+      { role: "caller", text: "Nine zero… eight eight four." },
+      { role: "agent", text: "Found it — Tuesday at 10 with Dr. Mehta. Which day works better?" },
       { role: "caller", text: "Thursday morning, if possible." },
-      {
-        role: "agent",
-        text: "Thursday 9:40 is open. Shall I move it and send the confirmation?",
-      },
+      { role: "agent", text: "Thursday 9:40 is open. Shall I move it and send the confirmation?" },
       { role: "caller", text: "Yes please." },
-      {
-        role: "agent",
-        text: "Moved. You'll get a WhatsApp confirmation in a moment.",
-      },
+      { role: "agent", text: "Moved. You will get a WhatsApp confirmation in a moment." },
     ],
     outcome: [
       { label: "Intent", value: "Reschedule appointment" },
       { label: "Caller", value: "Existing patient" },
       { label: "Urgency", value: "This week" },
-      { label: "Next step", value: "Thu, 09:40 · confirmed" },
+      { label: "Next step", value: "Thursday 09:40" },
       { label: "CRM", value: "Calendar updated" },
     ],
   },
   {
     id: "support",
-    label: "Support triage",
+    label: "Order support",
     context: "Delayed delivery on an existing order",
-    caller: "+91 97•• •• 641",
     duration: "1:52",
     turns: [
       { role: "caller", text: "My order hasn't arrived and it's been a week." },
       { role: "agent", text: "Sorry about that. Can I get the order number?" },
-      { role: "caller", text: "4821." },
-      {
-        role: "agent",
-        text: "Thanks. It's with the courier, delayed by two days. I can raise a priority trace or refund the shipping.",
-      },
+      { role: "caller", text: "Four eight two one." },
+      { role: "agent", text: "Thanks. It is with the courier, delayed by two days. I can raise a priority trace or refund the shipping." },
       { role: "caller", text: "Raise the trace, and send updates on WhatsApp." },
-      {
-        role: "agent",
-        text: "Done. Trace raised, WhatsApp updates on. A human follows up if it isn't moving by tomorrow.",
-      },
+      { role: "agent", text: "Done — trace raised and WhatsApp updates on. A person follows up if it has not moved by tomorrow." },
       { role: "caller", text: "Perfect, thank you." },
     ],
     outcome: [
       { label: "Intent", value: "Delivery delay" },
       { label: "Order", value: "#4821" },
-      { label: "Sentiment", value: "Recovered · 0.71" },
+      { label: "Urgency", value: "Today" },
       { label: "Next step", value: "Priority trace raised" },
-      { label: "CRM", value: "Ticket created · notified" },
+      { label: "CRM", value: "Ticket created" },
     ],
   },
 ];
@@ -137,6 +101,7 @@ export default function CallDemo() {
     [visible, total]
   );
 
+  // Respect reduced motion: show the whole transcript, never autoplay.
   useEffect(() => {
     if (
       typeof window !== "undefined" &&
@@ -165,7 +130,7 @@ export default function CallDemo() {
   function selectScenario(index: number) {
     setScenarioIndex(index);
     setVisible(2);
-    setPlaying(true);
+    setPlaying(armed);
   }
 
   function restart() {
@@ -174,126 +139,115 @@ export default function CallDemo() {
   }
 
   return (
-    <section id="demo" ref={sectionRef} className="section scroll-mt-24 border-t border-line">
+    <section
+      id="demo"
+      ref={sectionRef}
+      className="section scroll-mt-20 border-b border-line"
+    >
       <div className="shell">
-        <div className="mb-8 flex flex-col gap-6 border-b border-line pb-7 md:mb-10 md:flex-row md:items-end md:justify-between md:gap-12 md:pb-8">
-          <div>
-            <div className="eyebrow flex items-center gap-2.5">
-              <span>Sample call</span>
-            </div>
-            <h2 className="display-2 mt-4 max-w-[20ch]">
-              Hear how a call actually goes.
-            </h2>
+        <div className="grid gap-6 md:grid-cols-12 md:items-end">
+          <div className="md:col-span-7">
+            <p className="label">Sample call</p>
+            <h2 className="h2 mt-4">Hear how a call actually goes.</h2>
           </div>
-          <p className="lede max-w-sm md:text-right">
-            Three real patterns we deploy. Play a scenario, watch the transcript
-            and see what lands in your CRM.
+          <p className="body text-muted md:col-span-5">
+            Three scenarios we build most often. Play one, read the transcript
+            and see what reaches your CRM at the end.
           </p>
         </div>
 
-        <div className="relative bento bento-ink grain overflow-hidden">
+        <div className="card mt-10 overflow-hidden">
           {!armed ? (
-            <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-5 bg-[#0d0e0f]/88 p-6 text-center backdrop-blur-[2px]">
-              <p className="max-w-[36ch] text-[15px] leading-relaxed text-white/55">
-                A 40-second sample call, with the transcript and the CRM
-                outcome. Nothing plays until you ask.
-              </p>
+            <div className="flex flex-col items-center justify-center gap-6 px-6 py-16 text-center md:py-20">
+              <span className="flex h-12 w-12 items-center justify-center rounded-full border border-line text-accent">
+                <Play size={16} />
+              </span>
+              <div>
+                <p className="text-[19px] font-semibold tracking-[-0.01em]">
+                  A sample call, start to finish
+                </p>
+                <p className="body-sm mx-auto mt-2 max-w-[46ch] text-muted">
+                  Three scenarios, the transcript and what lands in your CRM.
+                  Nothing plays until you press play.
+                </p>
+              </div>
               <button
                 type="button"
                 onClick={() => setArmed(true)}
-                className="inline-flex items-center gap-2 rounded-full bg-paper px-5 py-2.5 text-[15px] text-ink transition-colors duration-300 hover:bg-white"
+                className="btn btn-primary"
               >
-                <Play size={13} />
+                <Play size={14} />
                 Play a sample call
               </button>
+              <p className="text-[13px] text-muted">
+                Transcript simulated for demonstration.
+              </p>
             </div>
-          ) : null}
-          <div className="grid lg:grid-cols-[1.35fr_1fr]">
-            {/* transcript player */}
-            <div className="flex flex-col justify-between border-b border-white/10 p-5 md:p-7 lg:border-b-0 lg:border-r">
-              <div>
-                <div className="flex flex-wrap items-center gap-1.5">
-                  {SCENARIOS.map((item, i) => (
-                    <button
-                      key={item.id}
-                      type="button"
-                      onClick={() => selectScenario(i)}
-                      aria-pressed={i === scenarioIndex}
-                      className={`rounded-full border px-3 py-1.5 font-mono text-[12px] uppercase tracking-[0.1em] transition-colors duration-300 ${
-                        i === scenarioIndex
-                          ? "border-transparent bg-paper text-ink"
-                          : "border-white/12 text-white/50 hover:border-white/30 hover:text-white/80"
-                      }`}
-                    >
-                      {item.label}
-                    </button>
-                  ))}
-                </div>
+          ) : (
+          <div className="grid lg:grid-cols-[1.4fr_1fr]">
+            <div className="border-b border-line p-5 md:p-7 lg:border-b-0 lg:border-r">
+              <div className="flex flex-wrap gap-2">
+                {SCENARIOS.map((item, i) => (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => selectScenario(i)}
+                    aria-pressed={i === scenarioIndex}
+                    className={`min-h-[40px] rounded-lg border px-3 text-[14px] transition-colors ${
+                      i === scenarioIndex
+                        ? "border-ink bg-ink text-paper"
+                        : "border-line text-muted hover:border-line-strong hover:text-ink"
+                    }`}
+                  >
+                    {item.label}
+                  </button>
+                ))}
+              </div>
 
-                <div className="mt-5 flex items-center justify-between gap-4 border-b border-white/10 pb-4">
-                  <div className="flex items-center gap-3">
-                    <span className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-white/[0.06] text-[var(--accent-soft)]">
-                      <LogoMark size={15} />
-                    </span>
-                    <div className="leading-tight">
-                      <p className="text-[15px] text-paper">Aria</p>
-                      <p className="mt-0.5 font-mono text-[11.5px] uppercase tracking-[0.1em] text-white/35">
-                        {scenario.context}
-                      </p>
-                    </div>
-                  </div>
-                  <div className="hidden text-right sm:block">
-                    <p className="font-mono text-[12px] tracking-[0.08em] text-white/40">
-                      {scenario.caller}
-                    </p>
-                    <p className="mt-0.5 font-mono text-[11.5px] uppercase tracking-[0.1em] text-white/30">
-                      {scenario.duration}
-                    </p>
-                  </div>
+              <div className="mt-6 flex items-start justify-between gap-4 border-b border-line pb-4">
+                <div>
+                  <p className="text-[15px] font-medium">Aria · Kodeara agent</p>
+                  <p className="body-sm text-muted">{scenario.context}</p>
                 </div>
+                <span className="shrink-0 text-[13px] tabular-nums text-muted">
+                  {scenario.duration}
+                </span>
+              </div>
 
-                {/* live audio band */}
-                <div className="mt-4 flex items-center gap-4 rounded-tile border border-white/10 bg-white/[0.03] px-4 py-3">
-                  <Waveform
-                    bars={44}
-                    className="h-8 flex-1 text-[#c9beff]/70"
-                  />
-                  <span className="hidden shrink-0 font-mono text-[11.5px] uppercase tracking-[0.1em] text-white/30 sm:block">
-                    Live audio · EN + HI
-                  </span>
-                </div>
+              <div className="mt-4 flex items-center gap-4 rounded-lg border border-line bg-surface-2 px-4 py-3">
+                <Waveform bars={36} className="h-7 flex-1 text-accent" />
+                <span className="hidden shrink-0 text-[12px] font-medium uppercase tracking-[0.06em] text-muted sm:block">
+                  English + Hindi
+                </span>
+              </div>
 
-                {/* transcript */}
-                <div
-                  className="mt-3 flex min-h-[190px] flex-1 flex-col justify-end gap-2.5 md:min-h-[215px]"
-                  aria-label="Simulated call transcript"
-                >
-                  {scenario.turns
-                    .map((turn, index) => ({ ...turn, index }))
-                    .filter((turn) => turn.index < visible)
-                    .slice(-4)
-                    .map((turn) => {
+              <div
+                className="mt-4 flex min-h-[210px] flex-col justify-end gap-3 md:min-h-[240px]"
+                aria-label="Simulated call transcript"
+                aria-live="polite"
+              >
+                {scenario.turns
+                  .map((turn, index) => ({ ...turn, index }))
+                  .filter((turn) => turn.index < visible)
+                  .slice(-4)
+                  .map((turn) => {
                     const isAgent = turn.role === "agent";
                     return (
                       <div
                         key={turn.index}
-                        className={`line-enter flex ${isAgent ? "justify-start" : "justify-end"}`}
+                        className={`line-enter flex ${
+                          isAgent ? "justify-start" : "justify-end"
+                        }`}
                       >
-                        <div className="max-w-[88%]">
-                          <p
-                            className={`mb-1 font-mono text-[11.5px] uppercase tracking-[0.12em] ${
-                              isAgent
-                                ? "text-[#c9beff]/70"
-                                : "text-white/30"
-                            }`}
-                          >
-                            {isAgent ? "Aria · agent" : "Caller"}
+                        <div className="max-w-[86%]">
+                          <p className="mb-1.5 text-[12px] font-medium uppercase tracking-[0.06em] text-muted">
+                            {isAgent ? "Aria" : "Caller"}
                           </p>
                           <p
-                            className={`rounded-2xl border px-3.5 py-2.5 text-[15px] leading-relaxed ${
+                            className={`body-sm rounded-lg px-4 py-3 ${
                               isAgent
-                                ? "rounded-tl-sm border-white/10 bg-white/[0.06] text-white/80"
-                                : "rounded-tr-sm border-transparent bg-paper text-ink"
+                                ? "rounded-tl-sm bg-surface-2 text-ink"
+                                : "rounded-tr-sm bg-ink text-paper"
                             }`}
                           >
                             {turn.text}
@@ -303,106 +257,79 @@ export default function CallDemo() {
                     );
                   })}
 
-                  {!finished && playing ? (
-                    <div className="flex items-center gap-2 pl-1 pt-1">
-                      <Waveform
-                        bars={5}
-                        className="h-3 w-5 text-[#c9beff]/60"
-                      />
-                      <span className="font-mono text-[11.5px] uppercase tracking-[0.12em] text-white/30">
-                        Aria is listening…
-                      </span>
-                    </div>
-                  ) : null}
-                </div>
+                {!finished && playing ? (
+                  <p className="flex items-center gap-2 pt-1 text-[12px] font-medium uppercase tracking-[0.06em] text-muted">
+                    <Waveform bars={4} className="h-3 w-4 text-accent" />
+                    Aria is listening
+                  </p>
+                ) : null}
               </div>
 
-              {/* controls */}
               <div className="mt-5">
-                <div className="h-px w-full overflow-hidden bg-white/10">
+                <div className="h-1 w-full overflow-hidden rounded-full bg-surface-2">
                   <div
-                    className="h-px bg-[var(--accent-soft)] transition-[width] duration-700 ease-smooth"
+                    className="h-1 bg-accent transition-[width] duration-700 ease-smooth"
                     style={{ width: `${progress}%` }}
                   />
                 </div>
-                <div className="mt-3 flex items-center justify-between gap-4">
+                <div className="mt-4 flex items-center justify-between gap-4">
                   <div className="flex items-center gap-2">
                     <button
                       type="button"
                       onClick={() => setPlaying((p) => !p)}
-                      className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 text-paper transition-colors hover:border-white/40"
+                      className="btn btn-ghost btn-sm"
                       aria-label={playing ? "Pause simulation" : "Play simulation"}
                     >
-                      {playing ? <Pause size={13} /> : <Play size={13} />}
+                      {playing ? "Pause" : "Play"}
                     </button>
                     <button
                       type="button"
                       onClick={restart}
-                      className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 text-white/60 transition-colors hover:border-white/40 hover:text-paper"
-                      aria-label="Restart simulation"
+                      className="btn btn-ghost btn-sm"
                     >
-                      <RotateCcw size={13} />
+                      Restart
                     </button>
-                    <span className="ml-1 font-mono text-[12px] uppercase tracking-[0.1em] text-white/30">
-                      {Math.min(visible, total)} / {total} turns
-                    </span>
                   </div>
-                  <span className="hidden font-mono text-[11.5px] uppercase tracking-[0.1em] text-white/25 sm:inline">
-                    Simulated · no audio
+                  <span className="text-[13px] text-muted">
+                    {Math.min(visible, total)} / {total} turns
                   </span>
                 </div>
               </div>
             </div>
 
-            {/* outcome panel */}
-            <div className="flex flex-col justify-between gap-6 p-5 md:p-7">
+            <div className="flex flex-col justify-between gap-6 bg-surface-2 p-5 md:p-7">
               <div>
-                <div className="flex items-center justify-between">
-                  <span className="font-mono text-[12px] uppercase tracking-[0.14em] text-white/35">
-                    Call outcome
-                  </span>
+                <div className="flex items-center justify-between gap-3">
+                  <span className="label">Call outcome</span>
                   <span
-                    className={`inline-flex items-center gap-1.5 rounded-full border px-2 py-1 font-mono text-[11.5px] uppercase tracking-[0.1em] transition-colors duration-500 ${
+                    className={`inline-flex items-center gap-1.5 rounded-lg border px-2 py-1 text-[12px] font-medium ${
                       finished
-                        ? "border-[#7fd39a]/30 bg-[#7fd39a]/10 text-[#7fd39a]"
-                        : "border-white/12 text-white/30"
+                        ? "border-accent/40 bg-accent-soft text-accent-text"
+                        : "border-line text-muted"
                     }`}
                   >
-                    {finished ? <Check size={9} /> : <Sparkles size={9} />}
+                    {finished ? <Check size={12} /> : null}
                     {finished ? "Resolved by AI" : "In progress"}
                   </span>
                 </div>
 
-                <div className="mt-5 divide-y divide-white/8">
-                  {scenario.outcome.slice(0, 3).map((row) => (
+                <dl className="mt-5 divide-y divide-line border-t border-line">
+                  {scenario.outcome.map((row) => (
                     <div
                       key={row.label}
                       className="flex items-start justify-between gap-4 py-3"
                     >
-                      <span className="font-mono text-[11.5px] uppercase tracking-[0.1em] text-white/30">
-                        {row.label}
-                      </span>
-                      <span className="max-w-[62%] text-right text-[14px] leading-snug text-white/75">
+                      <dt className="body-sm text-muted">{row.label}</dt>
+                      <dd className="max-w-[60%] text-right text-[15px] leading-snug">
                         {row.value}
-                      </span>
+                      </dd>
                     </div>
                   ))}
-                </div>
+                </dl>
 
-                <div
-                  className={`mt-4 rounded-tile border border-white/10 bg-white/[0.03] p-4 transition-opacity duration-700 ${
-                    finished ? "opacity-100" : "opacity-45"
-                  }`}
-                >
-                  <div className="flex items-center justify-between">
-                    <p className="font-mono text-[11.5px] uppercase tracking-[0.12em] text-white/30">
-                      Actions taken
-                    </p>
-                    <span className="font-mono text-[11.5px] uppercase tracking-[0.1em] text-[#c9beff]/70">
-                      {finished ? "Done" : "Running"}
-                    </span>
-                  </div>
-                  <ul className="mt-2.5 space-y-1.5">
+                <div className="mt-5 rounded-lg border border-line bg-surface p-4">
+                  <p className="label">Actions taken</p>
+                  <ul className="mt-3 space-y-2">
                     {[
                       "Calendar invite sent",
                       "CRM record created",
@@ -410,9 +337,9 @@ export default function CallDemo() {
                     ].map((action) => (
                       <li
                         key={action}
-                        className="flex items-center gap-2 text-[13px] text-white/55"
+                        className="flex items-center gap-2 text-[14px] text-muted"
                       >
-                        <Check size={10} className="text-[#7fd39a]" />
+                        <Check size={14} className="text-accent" />
                         {action}
                       </li>
                     ))}
@@ -420,24 +347,22 @@ export default function CallDemo() {
                 </div>
               </div>
 
-              <div className="space-y-3">
+              <div>
                 <a
                   href="/#contact"
-                  className="group flex items-center justify-between rounded-tile border border-white/12 px-4 py-3 text-[14.5px] text-white/80 transition-colors hover:border-white/30 hover:text-white"
+                  className="inline-flex items-center gap-2 text-[15px] font-medium text-ink underline decoration-line-strong underline-offset-4 hover:decoration-ink"
                 >
                   Build one for your business
-                  <ArrowUpRight
-                    size={14}
-                    className="transition-transform duration-500 ease-smooth group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                  />
+                  <ArrowUpRight size={15} />
                 </a>
-                <p className="font-mono text-[11.5px] uppercase leading-relaxed tracking-[0.08em] text-white/20">
-                  Transcript simulated for demonstration. Pilot calls are
-                  recorded, reviewed and tuned with your team.
+                <p className="mt-3 text-[13px] leading-relaxed text-muted">
+                  Transcript simulated to show the shape of a call. Pilot calls
+                  are recorded and reviewed with your team.
                 </p>
               </div>
             </div>
           </div>
+          )}
         </div>
       </div>
     </section>

@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect } from "react";
-import Link from "next/link";
-import { RotateCcw, ArrowLeft } from "lucide-react";
+import Button from "@/components/ui/Button";
+import { SITE } from "@/constants/site";
 
 export default function ErrorBoundary({
   error,
@@ -16,31 +16,31 @@ export default function ErrorBoundary({
   }, [error]);
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-paper px-5">
-      <div className="bento w-full max-w-lg p-7 md:p-9">
-        <div className="eyebrow flex items-center gap-2.5">
-          <span>500</span>
-          <span className="h-px w-6 bg-line-strong" aria-hidden="true" />
-          <span>Unexpected error</span>
-        </div>
-        <h1 className="display-2 mt-5">Something broke on our side.</h1>
-        <p className="lede mt-3">
-          The page failed to load. Try again — and if it keeps happening, email
-          hello@kodeara.in and we&apos;ll look into it.
+    <main className="flex min-h-[80vh] items-center">
+      <div className="shell py-20">
+        <p className="label">Unexpected error</p>
+        <h1 className="h2 mt-4">Something broke on our side.</h1>
+        <p className="body mt-4 max-w-[52ch] text-muted">
+          The page did not load. Try again, and if it keeps happening email{" "}
+          <a
+            href={`mailto:${SITE.email}`}
+            className="text-ink underline decoration-line-strong underline-offset-4"
+          >
+            {SITE.email}
+          </a>
+          .
         </p>
-        <div className="mt-7 flex flex-wrap gap-2.5">
+        <div className="mt-8 flex flex-col gap-3 sm:flex-row">
           <button type="button" onClick={reset} className="btn btn-primary">
-            <RotateCcw size={14} />
             Try again
           </button>
-          <Link href="/" className="btn btn-ghost">
-            <ArrowLeft size={14} />
+          <Button href="/" variant="secondary">
             Back home
-          </Link>
+          </Button>
         </div>
         {error.digest ? (
-          <p className="mono-meta mt-7 border-t border-line pt-4">
-            Reference · {error.digest}
+          <p className="body-sm mt-8 border-t border-line pt-4 text-muted">
+            Reference: {error.digest}
           </p>
         ) : null}
       </div>

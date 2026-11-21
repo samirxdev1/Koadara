@@ -1,73 +1,49 @@
 import Link from "next/link";
-import { ArrowUpRight, Blocks, Headphones, PenTool } from "lucide-react";
 import Reveal from "@/components/ui/Reveal";
-
-const SERVICES = [
-  {
-    icon: <Headphones size={20} />,
-    title: "AI calling agents",
-    body: "A voice agent that answers, qualifies and books — trained on your process and synced to your CRM.",
-    href: "/ai-calling-agent",
-    cta: "See how it works",
-  },
-  {
-    icon: <Blocks size={20} />,
-    title: "Product engineering",
-    body: "Web apps, SaaS platforms and internal tools, built end to end by the people who designed them.",
-    href: "/#work",
-    cta: "See selected work",
-  },
-  {
-    icon: <PenTool size={20} />,
-    title: "Interface design",
-    body: "Design systems and product UI that stay usable as the product grows — shipped as code, not screenshots.",
-    href: "/#contact",
-    cta: "Start a project",
-  },
-];
+import SectionHeading from "@/components/ui/SectionHeading";
+import { ArrowRight } from "@/components/ui/icons";
+import { SERVICES } from "@/constants/site";
 
 export default function Services() {
   return (
-    <section id="capabilities" className="scroll-mt-24 py-16 md:py-24">
+    <section id="services" className="section scroll-mt-20 border-b border-line">
       <div className="shell">
-        <div className="max-w-[52ch]">
-          <p className="text-[13px] uppercase tracking-[0.14em] text-muted">What we do</p>
-          <h2 className="mt-4 text-[clamp(2rem,3.6vw,3rem)] leading-[1.02] tracking-[-0.04em]">
-            Three things, done properly.
-          </h2>
-          <p className="mt-5 text-[17px] leading-relaxed text-muted">
-            No departments and no handoffs. The same people carry a project from
-            the first sketch to production.
-          </p>
-        </div>
+        <SectionHeading
+          label="What we build"
+          title="Four things, done properly."
+          intro="Most of our work is one of these four. If yours is not on the list, say so on WhatsApp — we will tell you honestly whether we are the right studio."
+        />
 
-        <div className="mt-12 grid gap-4 md:grid-cols-3 md:gap-5">
-          {SERVICES.map((service, index) => (
-            <Reveal key={service.title} delay={index * 70}>
-              <Link
-                href={service.href}
-                className="group flex h-full flex-col justify-between gap-8 rounded-[22px] border border-line bg-surface p-7 transition-colors duration-500 hover:border-line-strong md:p-8"
-              >
-                <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-line bg-paper text-ink">
-                  {service.icon}
-                </span>
-                <div>
-                  <h3 className="text-[20px] tracking-[-0.02em]">{service.title}</h3>
-                  <p className="mt-3 text-[15.5px] leading-relaxed text-muted">
-                    {service.body}
-                  </p>
+        <ol className="mt-12 border-t border-line">
+          {SERVICES.map((service, i) => (
+            <Reveal as="li" key={service.number} delay={i * 60}>
+              <div className="group grid gap-3 border-b border-line py-7 md:grid-cols-12 md:gap-8 md:py-9">
+                <p className="text-[13px] font-medium tabular-nums text-muted md:col-span-1">
+                  {service.number}
+                </p>
+
+                <h3 className="h3 md:col-span-4">{service.title}</h3>
+
+                <p className="body max-w-[54ch] text-muted md:col-span-6">
+                  {service.outcome}
+                </p>
+
+                <div className="md:col-span-1 md:text-right">
+                  {service.href ? (
+                    <Link
+                      href={service.href}
+                      className="inline-flex min-h-[44px] items-center gap-1.5 text-[15px] font-medium text-ink underline decoration-line-strong underline-offset-4 transition-colors hover:decoration-ink"
+                    >
+                      <span aria-hidden="true">View</span>
+                      <ArrowRight size={15} />
+                      <span className="sr-only">{service.linkLabel}</span>
+                    </Link>
+                  ) : null}
                 </div>
-                <span className="inline-flex items-center gap-2 text-[14px] text-ink">
-                  {service.cta}
-                  <ArrowUpRight
-                    size={15}
-                    className="transition-transform duration-500 ease-smooth group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                  />
-                </span>
-              </Link>
+              </div>
             </Reveal>
           ))}
-        </div>
+        </ol>
       </div>
     </section>
   );
