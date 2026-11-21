@@ -2,24 +2,22 @@ import type { Metadata } from "next";
 import AgentHero from "@/components/agent/AgentHero";
 import CallDemo from "@/components/agent/CallDemo";
 import Features from "@/components/agent/Features";
-import HowItWorks from "@/components/agent/HowItWorks";
-import Integrations from "@/components/agent/Integrations";
 import Pricing from "@/components/agent/Pricing";
 import Faq from "@/components/agent/Faq";
 import AgentCta from "@/components/agent/AgentCta";
 import Footer from "@/components/layout/Footer";
 
 export const metadata: Metadata = {
-  title: "AI Calling Agent",
+  title: "AI calling agent",
   description:
-    "A custom AI calling agent that answers every call, qualifies leads and writes the outcome back to your CRM. Built and tuned by Kodeara — live in 14 days.",
+    "An AI calling agent that answers in Hindi or English, books the appointment and sends the summary to WhatsApp. Built around your business by Kodeara.",
   alternates: {
     canonical: "/ai-calling-agent",
   },
   openGraph: {
-    title: "Kodeara Voice — custom AI calling agent",
+    title: "Kodeara — AI calling agent",
     description:
-      "Every call answered. Every lead qualified. A custom voice agent built on your knowledge, calendar and CRM.",
+      "An AI caller that answers in Hindi or English, books the slot and sends the summary to your WhatsApp.",
     url: "https://kodeara.in/ai-calling-agent",
     type: "website",
     images: [
@@ -27,7 +25,7 @@ export const metadata: Metadata = {
         url: "/og.png",
         width: 1200,
         height: 630,
-        alt: "Kodeara Voice — a custom AI calling agent.",
+        alt: "Kodeara — AI calling agent.",
       },
     ],
   },
@@ -35,19 +33,19 @@ export const metadata: Metadata = {
 
 export default function AiCallingAgentPage() {
   return (
-    <main id="top" className="overflow-x-clip">
+    <main id="main">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify({
             "@context": "https://schema.org",
             "@type": "Service",
-            name: "Kodeara Voice — custom AI calling agent",
+            name: "Kodeara AI calling agent",
             serviceType: "AI voice agent",
             provider: { "@type": "Organization", name: "Kodeara" },
-            areaServed: "Worldwide",
+            areaServed: "IN",
             description:
-              "A custom AI calling agent that answers inbound calls, makes outbound follow-ups, qualifies leads and syncs outcomes to your CRM and calendar.",
+              "An AI calling agent that answers inbound calls, makes outbound follow-ups, qualifies enquiries and writes the outcome to your CRM and calendar.",
             url: "https://kodeara.in/ai-calling-agent",
           }),
         }}
@@ -55,8 +53,6 @@ export default function AiCallingAgentPage() {
       <AgentHero />
       <CallDemo />
       <Features />
-      <HowItWorks />
-      <Integrations />
       <Pricing />
       <Faq />
       <AgentCta />

@@ -1,43 +1,42 @@
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
-import Reveal from "@/components/ui/Reveal";
 
+/**
+ * Left-aligned section header: small caps label, heading, optional intro.
+ * Used across the site so every section starts on the same grid.
+ */
 export default function SectionHeading({
-  index,
   label,
   title,
-  description,
-  action,
+  intro,
+  aside,
   className,
 }: {
-  index: string;
-  label: string;
+  label?: string;
   title: ReactNode;
-  description?: ReactNode;
-  action?: ReactNode;
+  intro?: ReactNode;
+  aside?: ReactNode;
   className?: string;
 }) {
   return (
-    <Reveal
+    <div
       className={cn(
-        "mb-8 border-b border-line pb-7 md:mb-10 md:pb-8",
+        "grid gap-6 md:grid-cols-12 md:items-end md:gap-10",
         className
       )}
     >
-      <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between md:gap-12">
-        <div className="max-w-2xl">
-          <div className="eyebrow flex items-center gap-2.5">
-            <span>{index}</span>
-            <span className="h-px w-6 bg-line-strong" aria-hidden="true" />
-            <span>{label}</span>
-          </div>
-          <h2 className="display-2 mt-4">{title}</h2>
-        </div>
-        <div className="flex flex-col items-start gap-5 md:max-w-sm md:items-end md:text-right">
-          {description ? <p className="lede">{description}</p> : null}
-          {action}
-        </div>
+      <div className="md:col-span-7">
+        {label ? <p className="label">{label}</p> : null}
+        <h2 className={cn("h2", label && "mt-4")}>{title}</h2>
       </div>
-    </Reveal>
+      {(intro || aside) && (
+        <div className="md:col-span-5 md:pb-1">
+          {intro ? (
+            <p className="body max-w-[46ch] text-muted">{intro}</p>
+          ) : null}
+          {aside}
+        </div>
+      )}
+    </div>
   );
 }

@@ -1,51 +1,37 @@
+import Link from "next/link";
 import { cn } from "@/lib/utils";
 
-/** The Kodeara mark — same four-point star used across the brand. */
-export function LogoMark({
-  size = 22,
-  className,
-}: {
-  size?: number;
-  className?: string;
-}) {
+const STAR = "M12 2.4 13.5 9.2 20 12 13.5 14.8 12 21.6 10.5 14.8 4 12 10.5 9.2Z";
+
+export function LogoMark({ size = 18 }: { size?: number }) {
   return (
-    <svg
-      width={size}
-      height={size}
-      viewBox="0 0 24 24"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      aria-hidden="true"
-      className={cn("shrink-0", className)}
-    >
-      <path
-        d="M12 2L12.5 9.5L20 10L12.5 10.5L12 18L11.5 10.5L4 10L11.5 9.5L12 2Z"
-        fill="currentColor"
-      />
+    <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true">
+      <path d={STAR} fill="currentColor" />
     </svg>
   );
 }
 
-/** Mark + wordmark lockup. */
-export function Logo({
+export default function Logo({
   className,
-  markClassName,
+  showName = true,
 }: {
   className?: string;
-  markClassName?: string;
+  showName?: boolean;
 }) {
   return (
-    <span className={cn("inline-flex items-center gap-2.5", className)}>
-      <LogoMark
-        size={20}
-        className={cn(
-          "transition-transform duration-700 ease-smooth group-hover:rotate-90",
-          markClassName
-        )}
-      />
-      <span className="font-sans text-[13px] font-semibold uppercase leading-none tracking-[0.3em]">
-        Kodeara
+    <Link
+      href="/"
+      aria-label="Kodeara — home"
+      className={cn("group inline-flex items-center gap-3", className)}
+    >
+      <span className="flex h-9 w-9 items-center justify-center rounded-[10px] bg-ink text-paper">
+        <LogoMark size={17} />
       </span>
-    </span>
+      {showName ? (
+        <span className="text-[15px] font-semibold uppercase tracking-[0.16em] text-ink">
+          Kodeara
+        </span>
+      ) : null}
+    </Link>
   );
 }
