@@ -1,23 +1,50 @@
+import type { Metadata } from "next";
+import { buildMetadata } from "@/lib/seo";
+import { faqSchema, graph } from "@/lib/schema";
+import JsonLd from "@/components/seo/JsonLd";
 import Hero from "@/components/home/Hero";
-import Capabilities from "@/components/home/Capabilities";
-import AgentSpotlight from "@/components/home/AgentSpotlight";
+import ServiceGroups from "@/components/home/ServiceGroups";
+import Products from "@/components/home/Products";
+import Process from "@/components/home/Process";
 import Work from "@/components/home/Work";
-import Studio from "@/components/home/Studio";
-import Testimonials from "@/components/home/Testimonials";
+import TeamTeaser from "@/components/home/TeamTeaser";
+import FaqSection, { HOME_FAQS } from "@/components/home/FaqSection";
 import Contact from "@/components/home/Contact";
-import Footer from "@/components/layout/Footer";
 
-export default function Home() {
+export const metadata: Metadata = {
+  ...buildMetadata({
+    title: "Kodeara — AI and software systems for growing businesses",
+    description:
+      "Technology company in Gujarat building websites, software and AI automation — plus our own AI calling agent and WhatsApp automation products.",
+    path: "/",
+    eyebrow: "Technology studio · Gujarat, India",
+    keywords: [
+      "website development company in Gujarat",
+      "software development company Gujarat",
+      "AI automation agency India",
+      "AI calling agent for business India",
+      "WhatsApp automation for business",
+    ],
+  }),
+  // The root layout appends "· Kodeara"; the home page is the brand itself.
+  title: {
+    absolute: "Kodeara — AI and software systems for growing businesses",
+  },
+};
+
+export default function HomePage() {
   return (
-    <main id="top" className="overflow-x-clip">
+    <>
+      <JsonLd data={graph(faqSchema(HOME_FAQS))} />
+
       <Hero />
-      <Capabilities />
-      <AgentSpotlight />
+      <ServiceGroups />
+      <Products />
+      <Process />
       <Work />
-      <Studio />
-      <Testimonials />
+      <TeamTeaser />
+      <FaqSection />
       <Contact />
-      <Footer />
-    </main>
+    </>
   );
 }

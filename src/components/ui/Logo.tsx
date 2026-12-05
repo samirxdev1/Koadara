@@ -1,6 +1,7 @@
 import { cn } from "@/lib/utils";
+import { site } from "@/config/site";
 
-/** The Kodeara mark — same four-point star used across the brand. */
+/** The Kodeara mark — the four-point star used across the brand. */
 export function LogoMark({
   size = 22,
   className,
@@ -16,6 +17,7 @@ export function LogoMark({
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       aria-hidden="true"
+      focusable="false"
       className={cn("shrink-0", className)}
     >
       <path
@@ -30,21 +32,17 @@ export function LogoMark({
 export function Logo({
   className,
   markClassName,
+  name = site.name,
 }: {
   className?: string;
   markClassName?: string;
+  name?: string;
 }) {
   return (
     <span className={cn("inline-flex items-center gap-2.5", className)}>
-      <LogoMark
-        size={20}
-        className={cn(
-          "transition-transform duration-700 ease-smooth group-hover:rotate-90",
-          markClassName
-        )}
-      />
-      <span className="font-sans text-[13px] font-semibold uppercase leading-none tracking-[0.3em]">
-        Kodeara
+      <LogoMark size={18} className={cn("text-accent", markClassName)} />
+      <span className="font-display text-[14px] font-semibold uppercase leading-none tracking-[0.26em]">
+        {name}
       </span>
     </span>
   );

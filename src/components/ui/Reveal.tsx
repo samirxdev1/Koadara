@@ -1,64 +1,64 @@
-"use client";
+import type { CSSProperties, ElementType, ReactNode } from "react";
 
-import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
-import { cn } from "@/lib/utils";
+type RevealProps = {
+  children: ReactNode;
+  className?: string;
+  /** Stagger offset in milliseconds. */
+  delay?: number;
+  /** Rendered element — defaults to a div. */
+  as?: ElementType;
+  style?: CSSProperties;
+  id?: string;
+};
 
 /**
- * Scroll-reveal wrapper. Content is visible without JS and motion is
- * disabled entirely for reduced-motion users.
+ * Server-rendered scroll-reveal marker. Adds `data-reveal`; the single GSAP
+ * client layer (MotionRoot) picks it up. Without JS, the markup is plain and
+ * fully visible.
  */
 export default function Reveal({
   children,
-  delay = 0,
   className,
+  delay = 0,
+  as: Tag = "div",
   style,
-}: {
-  children: ReactNode;
-  delay?: number;
-  className?: string;
-  style?: CSSProperties;
-}) {
-  const ref = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      el.classList.add("is-in");
-      return;
-    }
-
-    // Already in view on first paint (above the fold): reveal immediately.
-    const rect = el.getBoundingClientRect();
-    if (rect.top < window.innerHeight * 0.92) {
-      const raf = requestAnimationFrame(() => el.classList.add("is-in"));
-      return () => cancelAnimationFrame(raf);
-    }
-
-    const io = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            el.classList.add("is-in");
-            io.disconnect();
-          }
-        });
-      },
-      { threshold: 0.08, rootMargin: "0px 0px -6% 0px" }
-    );
-
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
-
+  id,
+}: RevealProps) {
+  const Component = Tag as ElementType;
   return (
-    <div
-      ref={ref}
-      className={cn("reveal", className)}
-      style={{ ...style, "--d": `${delay}ms` } as CSSProperties}
+    <Component
+      id={id}
+      className={className}
+      style={style}
+      data-reveal=""
+      data-reveal-delay={delay > 0 ? delay : undefined}
     >
       {children}
-    </div>
+    </Component>
+  );
+}
+
+type StaggerProps = {
+  children: ReactNode;
+  className?: string;
+  /** Seconds between each direct child. */
+  step?: number;
+  as?: ElementType;
+  id?: string;
+};
+
+/** Container whose direct children reveal in sequence. */
+export function Stagger({
+  children,
+  className,
+  step = 0.08,
+  as: Tag = "div",
+  id,
+}: StaggerProps) {
+  const Component = Tag as ElementType;
+  return (
+    <Component id={id} className={className} data-stagger={String(step)}>
+      {children}
+    </Component>
   );
 }

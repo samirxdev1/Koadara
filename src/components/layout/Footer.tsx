@@ -1,134 +1,180 @@
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { CTA, SERVICES, site, whatsappHref } from "@/config/site";
 import { LogoMark } from "@/components/ui/Logo";
+import {
+  ArrowUpRight,
+  Github,
+  Instagram,
+  Linkedin,
+  Mail,
+  Whatsapp,
+  XTwitter,
+} from "@/components/icons";
+import type { ComponentType } from "react";
+import type { IconProps } from "@/components/icons";
 
-const COLUMNS = [
-  {
-    title: "Product",
-    links: [
-      { label: "AI Calling Agent", href: "/ai-calling-agent" },
-      { label: "Live demo", href: "/ai-calling-agent#demo" },
-      { label: "Pricing", href: "/ai-calling-agent#pricing" },
-      { label: "Capabilities", href: "/#capabilities" },
-    ],
-  },
-  {
-    title: "Studio",
-    links: [
-      { label: "Selected work", href: "/#work" },
-      { label: "How we work", href: "/#studio" },
-      { label: "Team", href: "/team" },
-      { label: "Contact", href: "/#contact" },
-    ],
-  },
-  {
-    title: "Elsewhere",
-    links: [
-      { label: "X / Twitter", href: "https://x.com/kodeara_in", external: true },
-      { label: "GitHub", href: "https://github.com/kodeara", external: true },
-      {
-        label: "Instagram",
-        href: "https://www.instagram.com/kodeara/",
-        external: true,
-      },
-      { label: "hello@kodeara.in", href: "mailto:hello@kodeara.in" },
-    ],
-  },
+const WA = whatsappHref(`Hi ${site.name}, I'd like to talk about a project.`);
+
+const SOCIAL_ICONS: Record<string, ComponentType<IconProps>> = {
+  "X / Twitter": XTwitter,
+  GitHub: Github,
+  Instagram: Instagram,
+  LinkedIn: Linkedin,
+};
+
+const COMPANY_LINKS = [
+  { label: "About us", href: "/about" },
+  { label: "Our team", href: "/team" },
+  { label: "Blog", href: "/blog" },
+  { label: "Contact", href: "/contact" },
+];
+
+const PRODUCT_LINKS = [
+  { label: "AI Calling Agent", href: "/products/ai-calling-agent" },
+  { label: "WhatsApp Automation", href: "/products/whatsapp-automation" },
 ];
 
 export default function Footer() {
+  const year = new Date().getFullYear();
+
   return (
-    <footer className="relative overflow-hidden bg-ink text-paper">
-      <div className="shell relative z-10 pb-6 pt-16 md:pt-20">
-        <div className="grid gap-12 md:grid-cols-[1.5fr_1fr_1fr_1fr]">
-          <div>
-            <Link href="/" className="group inline-flex items-center gap-3">
+    <footer className="mt-4 bg-text text-bg">
+      <div className="shell border-t border-white/10 pb-3 pt-16 md:pt-20">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-12 md:grid-cols-12">
+          <div className="col-span-2 md:col-span-5">
+            <Link
+              href="/"
+              aria-label={`${site.name} — home`}
+              className="group inline-flex items-center gap-2.5"
+            >
               <LogoMark
-                size={22}
-                className="text-paper transition-transform duration-700 ease-smooth group-hover:rotate-90"
+                size={18}
+                className="text-accent-soft transition-transform duration-700 ease-smooth group-hover:rotate-90"
               />
-              <span className="text-[13px] font-semibold uppercase tracking-[0.32em]">
-                Kodeara
+              <span className="font-display text-[13px] font-semibold uppercase tracking-[0.26em]">
+                {site.name}
               </span>
             </Link>
-            <p className="mt-5 max-w-[30ch] text-[13px] leading-relaxed text-white/40">
-              An AI product studio. We build the agents and software that run
-              the business behind the website.
+            <p className="mt-5 max-w-[34ch] text-[13.5px] leading-relaxed text-white/50">
+              {site.tagline}. Based in {site.city}, {site.region} — working
+              remotely with businesses across India and abroad.
             </p>
             <a
-              href="mailto:hello@kodeara.in"
-              className="group mt-6 inline-flex items-center gap-2 text-[13px] text-white/75 transition-colors hover:text-white"
+              href={`mailto:${site.email}`}
+              className="group mt-6 inline-flex items-center gap-2 text-[13.5px] text-white/80 transition-colors hover:text-white"
             >
-              hello@kodeara.in
+              <Mail size={15} />
+              {site.email}
               <ArrowUpRight
                 size={13}
-                className="transition-transform duration-500 ease-smooth group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                className="opacity-0 transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100"
               />
             </a>
-            <div className="mt-6 inline-flex items-center gap-2 rounded-full border border-white/10 px-3 py-1.5 font-mono text-[9px] uppercase tracking-[0.12em] text-white/40">
-              <span className="relative flex h-1.5 w-1.5">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#4ade80] opacity-60" />
-                <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-[#4ade80]" />
-              </span>
-              Accepting projects · Q4 2026
-            </div>
+            <p className="mono mt-4 inline-flex items-center gap-2 text-white/45">
+              <span className="pulse-dot" aria-hidden="true" />
+              {site.timezone} · remote-first
+            </p>
           </div>
 
-          {COLUMNS.map((column) => (
-            <nav key={column.title} aria-label={column.title}>
-              <h3 className="font-mono text-[9.5px] uppercase tracking-[0.16em] text-white/30">
-                {column.title}
-              </h3>
-              <ul className="mt-4 space-y-2.5">
-                {column.links.map((link) => (
-                  <li key={link.label}>
-                    {"external" in link && link.external ? (
-                      <a
-                        href={link.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="group inline-flex items-center gap-1.5 text-[13px] text-white/50 transition-colors hover:text-white"
-                      >
-                        {link.label}
-                        <ArrowUpRight
-                          size={11}
-                          className="opacity-0 transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100"
-                        />
-                      </a>
-                    ) : (
-                      <Link
-                        href={link.href}
-                        className="text-[13px] text-white/50 transition-colors hover:text-white"
-                      >
-                        {link.label}
-                      </Link>
-                    )}
+          <nav aria-label="Services" className="md:col-span-3">
+            <h2 className="label text-white/35">Services</h2>
+            <ul className="mt-4 space-y-2.5">
+              {SERVICES.map((service) => (
+                <li key={service.slug}>
+                  <Link
+                    href={`/services/${service.slug}`}
+                    className="text-[13.5px] text-white/60 transition-colors hover:text-white"
+                  >
+                    {service.title}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <nav aria-label="Products" className="md:col-span-2">
+            <h2 className="label text-white/35">Products</h2>
+            <ul className="mt-4 space-y-2.5">
+              {PRODUCT_LINKS.map((link) => (
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    className="text-[13.5px] text-white/60 transition-colors hover:text-white"
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+              {COMPANY_LINKS.map((link) => (
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    className="text-[13.5px] text-white/60 transition-colors hover:text-white"
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <div className="md:col-span-2">
+            <h2 className="label text-white/35">Connect</h2>
+            <ul className="mt-4 space-y-2.5">
+              <li>
+                <a
+                  href={WA ?? CTA.primary.href}
+                  {...(WA ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                  className="inline-flex items-center gap-2 text-[13.5px] text-white/60 transition-colors hover:text-white"
+                >
+                  <Whatsapp size={14} />
+                  WhatsApp
+                </a>
+              </li>
+              <li>
+                <Link
+                  href={CTA.primary.href}
+                  className="text-[13.5px] text-white/60 transition-colors hover:text-white"
+                >
+                  {CTA.primary.label}
+                </Link>
+              </li>
+              {site.socials.map((social) => {
+                const IconComponent = SOCIAL_ICONS[social.label] ?? ArrowUpRight;
+                return (
+                  <li key={social.href}>
+                    <a
+                      href={social.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 text-[13.5px] text-white/60 transition-colors hover:text-white"
+                    >
+                      <IconComponent size={14} />
+                      {social.label}
+                    </a>
                   </li>
-                ))}
-              </ul>
-            </nav>
-          ))}
+                );
+              })}
+            </ul>
+          </div>
         </div>
 
-        <div className="mt-14 flex flex-col gap-3 border-t border-white/10 pt-5 font-mono text-[9.5px] uppercase tracking-[0.12em] text-white/30 sm:flex-row sm:items-center sm:justify-between">
-          <span>© {new Date().getFullYear()} Kodeara · All rights reserved</span>
-          <span className="flex flex-wrap items-center gap-x-5 gap-y-2">
-            <span>Remote-first</span>
-            <span className="hidden h-3 w-px bg-white/15 sm:block" />
-            <a href="#top" className="transition-colors hover:text-white/70">
-              Back to top ↑
-            </a>
-          </span>
+        <div className="mt-14 flex flex-col gap-3 border-t border-white/10 pt-5 sm:flex-row sm:items-center sm:justify-between">
+          <p className="mono text-white/35">
+            © {year} {site.name}. All rights reserved.
+          </p>
+          <p className="mono text-white/35">
+            {site.domain} · Built and maintained in-house.
+          </p>
         </div>
       </div>
 
-      {/* Oversized wordmark */}
       <div
         aria-hidden="true"
-        className="pointer-events-none select-none px-4 pb-2 md:px-6"
+        className="pointer-events-none select-none overflow-hidden px-3"
       >
-        <p className="whitespace-nowrap text-center text-[clamp(64px,17.5vw,250px)] font-medium leading-[0.78] tracking-[-0.06em] text-white/[0.055]">
-          KODEARA
+        <p className="whitespace-nowrap text-center font-display text-[clamp(56px,17vw,240px)] font-semibold leading-[0.78] tracking-[-0.05em] text-white/[0.05]">
+          {site.name.toUpperCase()}
         </p>
       </div>
     </footer>

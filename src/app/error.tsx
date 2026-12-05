@@ -2,7 +2,8 @@
 
 import { useEffect } from "react";
 import Link from "next/link";
-import { RotateCcw, ArrowLeft } from "lucide-react";
+import { ArrowLeft, Rotate } from "@/components/icons";
+import { site } from "@/config/site";
 
 export default function ErrorBoundary({
   error,
@@ -16,34 +17,41 @@ export default function ErrorBoundary({
   }, [error]);
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-paper px-5">
-      <div className="bento w-full max-w-lg p-7 md:p-9">
-        <div className="eyebrow flex items-center gap-2.5">
-          <span>500</span>
-          <span className="h-px w-6 bg-line-strong" aria-hidden="true" />
-          <span>Unexpected error</span>
-        </div>
-        <h1 className="display-2 mt-5">Something broke on our side.</h1>
-        <p className="lede mt-3">
-          The page failed to load. Try again — and if it keeps happening, email
-          hello@kodeara.in and we&apos;ll look into it.
-        </p>
-        <div className="mt-7 flex flex-wrap gap-2.5">
-          <button type="button" onClick={reset} className="btn btn-primary">
-            <RotateCcw size={14} />
-            Try again
-          </button>
-          <Link href="/" className="btn btn-ghost">
-            <ArrowLeft size={14} />
-            Back home
-          </Link>
-        </div>
-        {error.digest ? (
-          <p className="mono-meta mt-7 border-t border-line pt-4">
-            Reference · {error.digest}
+    <section className="flex min-h-[78vh] items-center pt-[68px] md:pt-[76px]">
+      <div className="shell py-16">
+        <div className="card max-w-xl p-7 md:p-10">
+          <div className="flex items-center gap-2.5">
+            <span className="label text-text">500</span>
+            <span aria-hidden="true" className="opacity-40">
+              /
+            </span>
+            <span className="label">Unexpected error</span>
+          </div>
+          <h1 className="display-2 mt-5">Something broke on our side.</h1>
+          <p className="lede mt-4">
+            The page failed to load. Try again — and if it keeps happening, email{" "}
+            <a href={`mailto:${site.email}`} className="link-line text-text">
+              {site.email}
+            </a>{" "}
+            and we will look into it.
           </p>
-        ) : null}
+          <div className="mt-8 flex flex-wrap items-center gap-3">
+            <button type="button" onClick={reset} className="btn btn-primary">
+              <Rotate size={15} />
+              Try again
+            </button>
+            <Link href="/" className="btn btn-ghost">
+              <ArrowLeft size={15} />
+              Back home
+            </Link>
+          </div>
+          {error.digest ? (
+            <p className="mono mt-8 border-t border-border pt-4">
+              Reference · {error.digest}
+            </p>
+          ) : null}
+        </div>
       </div>
-    </main>
+    </section>
   );
 }
