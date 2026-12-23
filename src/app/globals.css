@@ -13,12 +13,12 @@
 @layer base {
   :root {
     /* ---- surface + text -------------------------------------------------- */
-    --bg: #f1f0ea; /* brand paper */
-    --surface: #fbfaf7;
-    --soft: #e8e6dd;
-    --text: #101218; /* near-black, cooled toward the logo indigo */
+    --bg: #f5f4ef;
+    --surface: #ffffff;
+    --soft: #ece8fd;
+    --text: #101218;
     --muted: #5c5f6b;
-    --border: #ddd9ce;
+    --border: #e4e2da;
     --border-strong: #c4c0b2;
 
     /* ---- brand ----------------------------------------------------------- */
@@ -31,12 +31,12 @@
     --accent-ink: #ffffff;
 
     /* ---- rgb channels (for Tailwind alpha) ------------------------------- */
-    --bg-rgb: 241 240 234;
-    --surface-rgb: 251 250 247;
-    --soft-rgb: 232 230 221;
+    --bg-rgb: 245 244 239;
+    --surface-rgb: 255 255 255;
+    --soft-rgb: 236 232 253;
     --text-rgb: 16 18 24;
     --muted-rgb: 92 95 107;
-    --border-rgb: 221 217 206;
+    --border-rgb: 228 226 218;
     --border-strong-rgb: 196 192 178;
     --primary-rgb: 43 47 74;
     --primary-hover-rgb: 29 32 54;
@@ -160,7 +160,7 @@
     font-size: clamp(2.6rem, 7vw, 5.4rem);
     line-height: 0.94;
     letter-spacing: -0.05em;
-    font-weight: 600;
+    font-weight: 400;
   }
   .display-2 {
     font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
@@ -178,7 +178,7 @@
   }
 
   .lede {
-    font-size: clamp(0.95rem, 1.15vw, 1.0625rem);
+    font-size: clamp(1rem, 1.2vw, 1.125rem);
     line-height: 1.65;
     color: var(--muted);
   }
@@ -268,8 +268,8 @@
     background: var(--soft);
   }
   .card-ink {
-    background: var(--text);
-    border-color: #24262c;
+    background: #2b2f4a;
+    border-color: #3a3e5a;
     color: var(--bg);
   }
   .card-ink .label,
@@ -534,11 +534,7 @@
   /* Content is hidden only once JS has flagged the document (.js-motion),
      so the page is fully readable with JavaScript disabled. */
   .js-motion [data-reveal],
-  .js-motion [data-stagger] > * {
-    opacity: 0;
-    transform: translateY(22px);
-    will-change: transform, opacity;
-  }
+  .js-motion [data-stagger] > * { opacity: 1; transform: none; }
   @media (prefers-reduced-motion: reduce) {
     .js-motion [data-reveal],
     .js-motion [data-stagger] > * {
@@ -693,6 +689,9 @@
     transform: scaleX(1);
     transform-origin: left;
   }
+
+  .reveal-mask { overflow: hidden; }
+  .split-word { display: inline-block; }
 }
 
 /* ==========================================================================

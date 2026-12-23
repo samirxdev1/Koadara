@@ -3,7 +3,7 @@ import { site, SERVICES, PRODUCTS, type ServiceSlug } from "@/config/site";
 export const SITE_URL = site.url;
 export const ORG_ID = `${site.url}/#organization`;
 export const WEBSITE_ID = `${site.url}/#website`;
-export const LOGO_URL = `${site.url}/icon.png`;
+export const LOGO_URL = `${site.url}/logo.png`;
 
 /** Organisation — remote-first, so `address` is intentionally omitted. */
 export function organizationSchema() {
@@ -75,12 +75,6 @@ export function softwareApplicationSchema(slug: string) {
     description: product.summary,
     url: `${site.url}${product.href}`,
     publisher: { "@id": ORG_ID },
-    offers: {
-      "@type": "Offer",
-      priceCurrency: "INR",
-      price: "0",
-      description: "Custom scoped — request a quote",
-    },
   };
 }
 

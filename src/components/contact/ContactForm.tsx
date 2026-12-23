@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { CTA, site, whatsappHref } from "@/config/site";
+import { site, whatsappHref } from "@/config/site";
 import { ArrowUpRight, Check, Whatsapp } from "@/components/icons";
 
 const PROJECT_TYPES = [
@@ -100,14 +100,14 @@ export default function ContactForm() {
           </p>
         </div>
         <div className="flex flex-wrap gap-3">
-          <a
-            href={WA ?? CTA.primary.href}
+          {WA ? <a
+            href={WA}
             {...(WA ? { target: "_blank", rel: "noopener noreferrer" } : {})}
             className="btn btn-ghost btn-sm"
           >
             <Whatsapp size={15} />
             Chat on WhatsApp
-          </a>
+          </a> : null}
           <button
             type="button"
             onClick={() => {

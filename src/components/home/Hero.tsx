@@ -24,7 +24,7 @@ export default function Hero() {
             </Reveal>
 
             <Reveal delay={60}>
-              <h1 className="display-1 mt-7 max-w-[16ch]">
+              <h1 data-hero-title className="display-1 mt-7 max-w-[16ch]">
                 We build the software and AI systems your business runs on.
               </h1>
             </Reveal>
@@ -42,16 +42,7 @@ export default function Hero() {
                   {CTA.primary.label}
                   <ArrowUpRight size={15} />
                 </Link>
-                <a
-                  href={WA ?? CTA.primary.href}
-                  {...(WA
-                    ? { target: "_blank", rel: "noopener noreferrer" }
-                    : {})}
-                  className="btn btn-ghost"
-                >
-                  <Whatsapp size={16} />
-                  Chat on WhatsApp
-                </a>
+                {WA ? <a href={WA} target="_blank" rel="noopener noreferrer" className="btn btn-ghost"><Whatsapp size={16} />Chat on WhatsApp</a> : <Link href="/products" className="btn btn-ghost">Explore our products<ArrowUpRight size={16} /></Link>}
               </div>
             </Reveal>
 
@@ -78,7 +69,7 @@ export default function Hero() {
             <Reveal delay={140}>
               <AiCallConsole />
               <p className="mono mt-3 text-[11px]">
-                Live view of our AI Calling Agent · see all{" "}
+                Sample call · AI Calling Agent · see all{" "}
                 <Link
                   href="/products"
                   className="link-line text-text"
@@ -90,39 +81,6 @@ export default function Hero() {
           </div>
         </div>
 
-        {/* ── Index of the three practices ── */}
-        <Reveal delay={120}>
-          <ul className="mt-14 grid grid-cols-1 border-t border-border sm:grid-cols-3">
-            {[
-              { label: "Build", href: "/services/website-development" },
-              { label: "Automate with AI", href: "/services/ai-automation" },
-              { label: "Create", href: "/services/graphic-design" },
-            ].map((group, index) => (
-              <li
-                key={group.label}
-                className="border-b border-border sm:border-b-0 sm:border-r sm:last:border-r-0"
-              >
-                <Link
-                  href={group.href}
-                  className="group flex min-h-[44px] items-center justify-between gap-4 px-1 py-5 sm:px-5"
-                >
-                  <span className="flex items-baseline gap-3">
-                    <span className="mono tabular-nums text-muted">
-                      0{index + 1}
-                    </span>
-                    <span className="font-display text-[19px] tracking-[-0.02em] transition-transform duration-500 ease-smooth group-hover:translate-x-1">
-                      {group.label}
-                    </span>
-                  </span>
-                  <ArrowUpRight
-                    size={16}
-                    className="text-muted transition-colors group-hover:text-accent"
-                  />
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </Reveal>
       </div>
     </section>
   );

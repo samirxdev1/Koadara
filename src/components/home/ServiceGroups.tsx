@@ -73,8 +73,7 @@ function BuildCard({
       <div className="mt-12">
         <h4 className="display-3">{service.title}</h4>
         <p className="mt-3 max-w-[44ch] text-[13.5px] leading-relaxed text-muted">
-          {service.summary} We scope it against your keyword:{" "}
-          <span className="text-text">{service.keyword}</span>.
+          {service.summary}
         </p>
       </div>
 

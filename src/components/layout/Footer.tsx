@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { CTA, SERVICES, site, whatsappHref } from "@/config/site";
-import { LogoMark } from "@/components/ui/Logo";
+import { Logo } from "@/components/ui/Logo";
 import {
   ArrowUpRight,
   Github,
@@ -38,7 +38,7 @@ export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="mt-4 bg-text text-bg">
+    <footer className="mt-4 bg-primary text-bg">
       <div className="shell border-t border-white/10 pb-3 pt-16 md:pt-20">
         <div className="grid grid-cols-2 gap-x-6 gap-y-12 md:grid-cols-12">
           <div className="col-span-2 md:col-span-5">
@@ -47,13 +47,7 @@ export default function Footer() {
               aria-label={`${site.name} — home`}
               className="group inline-flex items-center gap-2.5"
             >
-              <LogoMark
-                size={18}
-                className="text-accent-soft transition-transform duration-700 ease-smooth group-hover:rotate-90"
-              />
-              <span className="font-display text-[13px] font-semibold uppercase tracking-[0.26em]">
-                {site.name}
-              </span>
+              <Logo className="text-bg" />
             </Link>
             <p className="mt-5 max-w-[34ch] text-[13.5px] leading-relaxed text-white/50">
               {site.tagline}. Based in {site.city}, {site.region} — working
@@ -121,16 +115,16 @@ export default function Footer() {
           <div className="md:col-span-2">
             <h2 className="label text-white/35">Connect</h2>
             <ul className="mt-4 space-y-2.5">
-              <li>
+              {WA ? <li>
                 <a
-                  href={WA ?? CTA.primary.href}
-                  {...(WA ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                  href={WA}
+                  target="_blank" rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 text-[13.5px] text-white/60 transition-colors hover:text-white"
                 >
                   <Whatsapp size={14} />
                   WhatsApp
                 </a>
-              </li>
+              </li> : null}
               <li>
                 <Link
                   href={CTA.primary.href}

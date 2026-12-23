@@ -80,7 +80,7 @@ export default function Products() {
                   </Link>
                 </div>
 
-                <div className="lg:pl-4">
+                <div data-parallax className="lg:pl-4">
                   <AiCallConsole />
                 </div>
               </div>
@@ -134,7 +134,7 @@ export default function Products() {
                   </Link>
                 </div>
 
-                <div className="bg-soft/60 rounded-[16px] p-6 lg:order-1">
+                <div data-parallax className="bg-soft/60 rounded-[16px] p-6 lg:order-1">
                   <WhatsAppMockup />
                   <p className="mono mt-4 text-center">
                     Illustrative preview · not a customer conversation

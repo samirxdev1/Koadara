@@ -110,14 +110,14 @@ export default function ProductPage({ params }: { params: Params }) {
               {CTA.primary.label}
               <ArrowUpRight size={15} />
             </Link>
-            <a
-              href={WA ?? CTA.primary.href}
+            {WA ? <a
+              href={WA}
               {...(WA ? { target: "_blank", rel: "noopener noreferrer" } : {})}
               className="btn btn-ghost"
             >
               <Whatsapp size={16} />
               Chat on WhatsApp
-            </a>
+            </a> : null}
           </>
         }
         aside={

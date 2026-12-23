@@ -1,30 +1,17 @@
 import { cn } from "@/lib/utils";
 import { site } from "@/config/site";
+import Image from "next/image";
 
-/** The Kodeara mark — the four-point star used across the brand. */
+/** The supplied Kodeara artwork, used without alteration. */
 export function LogoMark({
-  size = 22,
+  size = 40,
   className,
 }: {
   size?: number;
   className?: string;
 }) {
   return (
-    <svg
-      width={size}
-      height={size}
-      viewBox="0 0 24 24"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      aria-hidden="true"
-      focusable="false"
-      className={cn("shrink-0", className)}
-    >
-      <path
-        d="M12 2L12.5 9.5L20 10L12.5 10.5L12 18L11.5 10.5L4 10L11.5 9.5L12 2Z"
-        fill="currentColor"
-      />
-    </svg>
+    <Image src="/logo.png" alt="" width={size} height={size} priority data-brand-mark className={cn("shrink-0 rounded-full", className)} />
   );
 }
 
@@ -40,8 +27,8 @@ export function Logo({
 }) {
   return (
     <span className={cn("inline-flex items-center gap-2.5", className)}>
-      <LogoMark size={18} className={cn("text-accent", markClassName)} />
-      <span className="font-display text-[14px] font-semibold uppercase leading-none tracking-[0.26em]">
+      <LogoMark size={40} className={markClassName} />
+      <span className="font-display text-[20px] font-semibold leading-none tracking-[-0.04em]">
         {name}
       </span>
     </span>

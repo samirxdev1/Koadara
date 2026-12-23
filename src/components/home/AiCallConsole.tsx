@@ -1,4 +1,9 @@
+"use client";
+
 import Waveform from "@/components/ui/Waveform";
+import gsap from "gsap";
+import { useGSAP } from "@gsap/react";
+import { useRef } from "react";
 
 /**
  * Hero visual — a live AI-call console, built entirely from markup + CSS.
@@ -26,12 +31,18 @@ const TRANSCRIPT = [
 ];
 
 export default function AiCallConsole() {
+  const root = useRef<HTMLDivElement>(null);
+  useGSAP(() => {
+    const lines = gsap.utils.toArray<HTMLElement>("[data-transcript-line]");
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    gsap.fromTo(lines, { opacity: 0.25 }, { opacity: 1, duration: 0.28, stagger: 1.05, repeat: -1, repeatDelay: 0.35 });
+  }, { scope: root });
   return (
-    <div className="card card-ink card-grain relative p-4 md:p-5">
+    <div ref={root} className="card card-ink card-grain relative p-4 md:p-5">
       <div className="flex items-center justify-between">
         <span className="inline-flex items-center gap-2">
           <span className="pulse-dot" aria-hidden="true" />
-          <span className="label text-white/55">Inbound · live</span>
+          <span className="label text-white/55">Sample call</span>
         </span>
         <span className="mono tabular-nums text-white/40">02:14</span>
       </div>
@@ -46,7 +57,7 @@ export default function AiCallConsole() {
 
       <ul className="mt-4 space-y-2.5">
         {TRANSCRIPT.map((entry) => (
-          <li key={entry.at} className="flex items-start gap-3">
+          <li key={entry.at} data-transcript-line className="flex items-start gap-3">
             <span className="mono mt-0.5 w-9 shrink-0 tabular-nums text-white/30">
               {entry.at}
             </span>

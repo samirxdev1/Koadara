@@ -19,7 +19,7 @@ import Footer from "@/components/layout/Footer";
 const display = Space_Grotesk({
   subsets: ["latin"],
   variable: "--font-display",
-  weight: ["400", "500", "600", "700"],
+  weight: ["300", "400", "500", "600", "700"],
   display: "swap",
   fallback: ["ui-sans-serif", "system-ui", "sans-serif"],
 });
@@ -53,8 +53,8 @@ export const metadata: Metadata = {
   ],
   formatDetection: { telephone: false, address: false, email: false },
   icons: {
-    icon: [{ url: "/favicon.ico" }, { url: "/icon.png", type: "image/png" }],
-    apple: "/apple-icon.png",
+    icon: [{ url: "/favicon.ico" }, { url: "/logo.png", type: "image/png" }],
+    apple: "/logo.png",
   },
   robots: {
     index: true,
@@ -64,7 +64,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f1f0ea",
+  themeColor: "#f5f4ef",
   colorScheme: "light",
   width: "device-width",
   initialScale: 1,

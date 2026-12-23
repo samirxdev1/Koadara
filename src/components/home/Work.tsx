@@ -308,7 +308,7 @@ export default function Work() {
               <article className="card card-lift group flex h-full flex-col">
                 <div className="relative flex flex-1 items-center overflow-hidden border-b border-border bg-soft/50 p-4 md:p-6">
                   <div className="grid-dots pointer-events-none absolute inset-0 opacity-50" />
-                  <div className="relative w-full transition-transform duration-700 ease-smooth group-hover:scale-[1.015]">
+                  <div data-work-preview className="relative w-full transition-transform duration-700 ease-smooth group-hover:scale-[1.015]">
                     {project.preview}
                   </div>
                 </div>

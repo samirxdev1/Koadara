@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { CTA, primaryNav, site, whatsappHref } from "@/config/site";
 import { cn } from "@/lib/utils";
-import { LogoMark } from "@/components/ui/Logo";
+import { Logo } from "@/components/ui/Logo";
 import { ArrowUpRight, ChevronDown, Close, Menu, Whatsapp } from "@/components/icons";
 
 const WA = whatsappHref(
@@ -72,13 +72,7 @@ export default function Navbar() {
             aria-label={`${site.name} — home`}
             className="group flex items-center gap-2.5"
           >
-            <LogoMark
-              size={18}
-              className="text-accent transition-transform duration-700 ease-smooth group-hover:rotate-90"
-            />
-            <span className="font-display text-[13px] font-semibold uppercase leading-none tracking-[0.26em]">
-              {site.name}
-            </span>
+            <Logo />
           </Link>
 
           <nav aria-label="Primary" className="hidden items-center gap-7 lg:flex">
@@ -139,14 +133,7 @@ export default function Navbar() {
           </nav>
 
           <div className="flex items-center gap-2">
-            <a
-              href={WA ?? CTA.primary.href}
-              {...(WA ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-              className="btn btn-ghost btn-sm hidden md:inline-flex"
-            >
-              <Whatsapp size={15} />
-              Chat on WhatsApp
-            </a>
+            {WA ? <a href={WA} target="_blank" rel="noopener noreferrer" className="btn btn-ghost btn-sm hidden md:inline-flex"><Whatsapp size={15} />Chat on WhatsApp</a> : null}
             <Link
               href={CTA.primary.href}
               className="btn btn-primary btn-sm hidden sm:inline-flex"
@@ -182,10 +169,7 @@ export default function Navbar() {
           >
           <div className="shell flex h-[68px] shrink-0 items-center justify-between">
             <span className="flex items-center gap-2.5">
-              <LogoMark size={18} className="text-accent" />
-              <span className="font-display text-[13px] font-semibold uppercase tracking-[0.26em]">
-                {site.name}
-              </span>
+              <Logo />
             </span>
             <button
               type="button"
@@ -242,14 +226,14 @@ export default function Navbar() {
                 {CTA.primary.label}
                 <ArrowUpRight size={15} />
               </Link>
-              <a
-                href={WA ?? CTA.primary.href}
+              {WA ? <a
+                href={WA}
                 {...(WA ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                 className="btn btn-ghost w-full"
               >
                 <Whatsapp size={16} />
                 Chat on WhatsApp
-              </a>
+              </a> : null}
               <a
                 href={`mailto:${site.email}`}
                 className="mono mt-2 text-center text-[12px]"

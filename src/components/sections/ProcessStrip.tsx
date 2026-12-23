@@ -49,7 +49,7 @@ export default function ProcessStrip({
   action?: ReactNode;
 }) {
   return (
-    <section className="section border-t border-border">
+    <section data-process className="section border-t border-border">
       <div className="shell">
         <SectionHead
           index={index}
@@ -65,6 +65,7 @@ export default function ProcessStrip({
           }
         />
 
+        <div className="relative mb-7 h-px bg-border" aria-hidden="true"><span data-process-progress className="absolute inset-y-0 left-0 w-full origin-left scale-x-0 bg-accent" /><span className="absolute -top-[5px] left-0 h-3 w-3 rotate-45 border border-accent bg-bg" /></div>
         <ol className="grid grid-cols-1 gap-px overflow-hidden border-t border-border md:grid-cols-2 lg:grid-cols-4">
           {PROCESS_STEPS.map((step, i) => (
             <Reveal key={step.index} delay={i * 60} as="li">

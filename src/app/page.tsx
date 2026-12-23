@@ -10,6 +10,7 @@ import Work from "@/components/home/Work";
 import TeamTeaser from "@/components/home/TeamTeaser";
 import FaqSection, { HOME_FAQS } from "@/components/home/FaqSection";
 import Contact from "@/components/home/Contact";
+import Statement from "@/components/home/Statement";
 
 export const metadata: Metadata = {
   ...buildMetadata({
@@ -38,6 +39,7 @@ export default function HomePage() {
       <JsonLd data={graph(faqSchema(HOME_FAQS))} />
 
       <Hero />
+      <Statement />
       <ServiceGroups />
       <Products />
       <Process />
